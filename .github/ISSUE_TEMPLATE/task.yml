@@ -1,0 +1,18 @@
+name: Task
+description: Track a work item
+title: "[Task]: "
+labels: []
+assignees: []
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: textarea
+    id: validation-criteria
+    attributes:
+      label: Validation criteria
+    validations:
+      required: true

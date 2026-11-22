@@ -1,0 +1,15 @@
+*.img
+*.ext4
+*.qcow2
+*.iso
+vmlinux*
+*.key
+*.pem
+.env
+.env.*
+*.log
+__pycache__/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
