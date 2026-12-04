@@ -1,0 +1,501 @@
+sale_id,date,region,product,quantity,unit_price,customer
+V00001,2026-01-18,Rabat-Sale-Kenitra,Keyboard,17,27.26,Trevor Holland
+V00002,2026-01-11,Marrakech-Safi,Headset,8,43.16,Stephanie Howell
+V00003,2026-05-15,Souss-Massa,Docking station,14,89.82,Kimberly Cross
+V00004,2026-09-27,Tangier-Tetouan,Docking station,19,84.0,Raymond Alexander Jr.
+V00005,2026-01-03,Souss-Massa,Keyboard,3,23.05,Robert Cole
+V00006,2026-10-15,Tangier-Tetouan,Keyboard,1,26.57,Katherine Edwards
+V00007,2026-05-06,Tangier-Tetouan,Headset,11,37.68,William Noble
+V00008,2026-10-11,Rabat-Sale-Kenitra,24-inch monitor,12,148.54,Paul Little
+V00009,2026-09-09,Souss-Massa,Headset,3,41.78,Justin Carter
+V00010,2026-05-29,Souss-Massa,Keyboard,18,23.96,Matthew Moran
+V00011,2026-04-02,Casablanca-Settat,Network cable,19,3.85,Michael Cox
+V00012,2026-05-15,Rabat-Sale-Kenitra,Headset,12,39.69,Steven Spencer
+V00013,2026-11-04,Tangier-Tetouan,Keyboard,19,25.27,Jonathan Christensen
+V00014,2026-07-24,Tangier-Tetouan,Keyboard,17,26.51,Jennifer Warren
+V00015,2026-10-26,Tangier-Tetouan,Docking station,13,92.08,Timothy Mendoza
+V00016,2026-06-22,Tangier-Tetouan,24-inch monitor,19,151.93,Laura Cannon
+V00017,2026-10-16,Souss-Massa,Network cable,17,4.24,Michael Eaton
+V00018,2026-01-11,Casablanca-Settat,Docking station,5,90.41,Jessica Thomas
+V00019,2026-11-11,Souss-Massa,Headset,4,41.74,Stephen Sims
+V00020,2026-05-29,Tangier-Tetouan,Network cable,5,3.99,Michelle Moyer
+V00021,2026-07-02,Marrakech-Safi,Mouse,15,12.94,James Bolton
+V00022,2026-07-03,Souss-Massa,Headset,9,40.48,Kathryn Mendoza
+V00023,2026-11-11,Rabat-Sale-Kenitra,Headset,18,42.4,Dale Decker
+V00024,2025-12-06,Tangier-Tetouan,Docking station,13,83.86,Matthew Harper
+V00025,2026-05-29,Rabat-Sale-Kenitra,24-inch monitor,1,126.93,Tammy Ward
+V00026,2026-02-18,Souss-Massa,Headset,15,42.43,John Dixon
+V00027,2026-10-19,Rabat-Sale-Kenitra,Network cable,7,3.81,Jeffrey Beck Jr.
+V00028,2026-03-25,Tangier-Tetouan,Network cable,17,4.21,Thomas Garcia
+V00029,2026-08-27,Tangier-Tetouan,Network cable,18,4.13,Tonya Green
+V00030,2026-11-26,Rabat-Sale-Kenitra,Keyboard,11,24.79,Tracy Kirby
+V00031,2026-06-07,Tangier-Tetouan,Keyboard,17,23.79,Mariah Berger
+V00032,2026-04-25,Tangier-Tetouan,Mouse,16,13.6,Paul Jenkins
+V00033,2026-05-26,Rabat-Sale-Kenitra,Headset,16,38.96,Anna Hayes
+V00034,2026-07-03,Tangier-Tetouan,Mouse,5,12.37,Angela Leon
+V00035,2026-03-09,Marrakech-Safi,Keyboard,1,24.76,Andrew Payne
+V00036,2026-03-17,Marrakech-Safi,Docking station,20,89.99,Madison Moore
+V00037,2026-04-03,Marrakech-Safi,Mouse,20,11.36,Laura Howe
+V00038,2026-11-02,Rabat-Sale-Kenitra,Docking station,12,79.13,Nathan Taylor II
+V00039,2026-07-19,Souss-Massa,24-inch monitor,19,147.55,Kyle Schwartz
+V00040,2026-03-25,Casablanca-Settat,Network cable,18,3.78,Michael Mcconnell
+V00041,2026-10-03,Casablanca-Settat,Docking station,20,91.39,Laurie Romero
+V00042,2026-05-03,Rabat-Sale-Kenitra,Docking station,3,83.6,Kelly Gonzalez
+V00043,2025-12-08,Casablanca-Settat,Mouse,19,12.02,Jean Jones
+V00044,2026-10-22,Tangier-Tetouan,Network cable,5,4.02,Hayden Hammond
+V00045,2025-12-13,Tangier-Tetouan,Mouse,1,13.65,John Vega
+V00046,2026-05-26,Marrakech-Safi,Network cable,2,4.27,Bryan Rush
+V00047,2026-07-12,Rabat-Sale-Kenitra,Headset,1,36.2,Carolyn Garza
+V00048,2026-02-21,Rabat-Sale-Kenitra,Network cable,10,3.96,George George
+V00049,2026-08-23,Tangier-Tetouan,Keyboard,15,25.36,Kimberly Johnson
+V00050,2026-08-11,Casablanca-Settat,Mouse,19,12.55,Amber Gardner
+V00051,2026-10-24,Souss-Massa,Network cable,11,3.97,Sean Davidson
+V00052,2026-06-08,Marrakech-Safi,Mouse,18,12.25,Sherry Anderson
+V00053,2026-06-26,Casablanca-Settat,Mouse,2,12.87,Stephen Kline
+V00054,2026-01-25,Tangier-Tetouan,Keyboard,7,24.92,Ryan Price
+V00055,2026-05-17,Marrakech-Safi,Headset,5,41.17,Shawna Reyes
+V00056,2026-02-13,Souss-Massa,Mouse,5,11.65,Dennis Jimenez
+V00057,2026-10-02,Tangier-Tetouan,Mouse,9,12.31,Donna Thompson
+V00058,2026-06-22,Marrakech-Safi,Network cable,13,3.84,Mr. Robert Hogan
+V00059,2026-10-15,Casablanca-Settat,24-inch monitor,9,138.99,Daniel Smith
+V00060,2026-01-08,Rabat-Sale-Kenitra,Network cable,15,3.74,Maria Russell
+V00061,2026-10-03,Tangier-Tetouan,Docking station,15,78.54,Sarah White
+V00062,2025-12-13,Rabat-Sale-Kenitra,Docking station,4,90.91,Christopher Hoffman
+V00063,2026-07-13,Marrakech-Safi,Mouse,3,13.45,Claire Oliver
+V00064,2026-03-21,Rabat-Sale-Kenitra,Headset,14,40.36,Laura Lewis
+V00065,2026-03-27,Casablanca-Settat,Headset,1,38.82,Meagan Anderson
+V00066,2026-10-02,Rabat-Sale-Kenitra,Mouse,18,12.97,Troy Jackson
+V00067,2026-08-25,Casablanca-Settat,Docking station,4,87.05,Henry Lang
+V00068,2026-08-10,Souss-Massa,24-inch monitor,19,146.47,Katie Hill
+V00069,2026-10-24,Rabat-Sale-Kenitra,Docking station,19,81.06,Timothy Martin
+V00070,2026-03-12,Casablanca-Settat,Docking station,4,89.79,Jason Villanueva
+V00071,2026-09-30,Tangier-Tetouan,Keyboard,6,23.03,Vincent Brown
+V00072,2026-03-04,Rabat-Sale-Kenitra,Keyboard,6,25.73,Bryce Jennings
+V00073,2026-07-14,Souss-Massa,Keyboard,11,23.88,Shannon Edwards DDS
+V00074,2026-08-03,Rabat-Sale-Kenitra,Keyboard,11,23.31,Lisa Middleton
+V00075,2026-04-04,Marrakech-Safi,24-inch monitor,1,137.53,Linda Simmons
+V00076,2026-08-22,Tangier-Tetouan,24-inch monitor,1,127.6,Melissa Callahan
+V00077,2026-08-24,Marrakech-Safi,Mouse,10,11.56,Darlene Carter
+V00078,2026-10-16,Souss-Massa,Headset,19,43.9,Nicolas Kim
+V00079,2025-12-12,Rabat-Sale-Kenitra,24-inch monitor,15,143.0,Gary Acosta
+V00080,2026-09-27,Souss-Massa,Headset,2,43.4,Barbara Tate
+V00081,2026-04-05,Souss-Massa,24-inch monitor,7,142.63,Alicia Frye
+V00082,2026-02-17,Marrakech-Safi,Network cable,12,4.29,Mikayla Rodriguez
+V00083,2026-07-31,Rabat-Sale-Kenitra,Headset,13,38.34,Andrew Mills
+V00084,2026-07-22,Marrakech-Safi,24-inch monitor,14,150.6,Mary Johnson
+V00085,2026-07-15,Rabat-Sale-Kenitra,24-inch monitor,10,146.36,Jason Bennett
+V00086,2026-09-30,Rabat-Sale-Kenitra,Keyboard,14,24.09,Daniel Martinez
+V00087,2026-07-01,Souss-Massa,Keyboard,11,23.49,Mitchell Weaver
+V00088,2026-07-06,Marrakech-Safi,Keyboard,6,25.59,David Hernandez
+V00089,2025-12-12,Marrakech-Safi,Keyboard,5,25.11,Joshua Butler
+V00090,2026-04-04,Rabat-Sale-Kenitra,Docking station,1,83.72,Mark Davis
+V00091,2026-02-10,Rabat-Sale-Kenitra,Mouse,14,12.21,Marie Ali
+V00092,2026-06-20,Tangier-Tetouan,Mouse,8,13.19,Gina Meyer
+V00093,2026-09-17,Souss-Massa,Mouse,1,12.9,Matthew Smith
+V00094,2026-03-07,Souss-Massa,Docking station,13,91.62,Wayne Shelton
+V00095,2026-11-02,Casablanca-Settat,Mouse,1,11.29,Patrick Wiggins
+V00096,2026-09-03,Tangier-Tetouan,Docking station,14,80.98,Tiffany Hall
+V00097,2026-10-20,Casablanca-Settat,24-inch monitor,19,128.5,Scott Brooks
+V00098,2026-05-30,Souss-Massa,Mouse,2,12.88,Kimberly Wells
+V00099,2026-10-05,Rabat-Sale-Kenitra,Docking station,11,87.26,Emily Moore
+V00100,2026-05-11,Rabat-Sale-Kenitra,Headset,2,41.26,Steven Clements
+V00101,2026-10-15,Casablanca-Settat,Keyboard,16,22.79,Kelly Ortiz
+V00102,2025-12-17,Souss-Massa,Mouse,5,13.57,Angela Watson
+V00103,2026-09-12,Rabat-Sale-Kenitra,Network cable,8,4.05,Miguel Garcia
+V00104,2026-11-18,Rabat-Sale-Kenitra,24-inch monitor,7,136.49,Daniel Allison
+V00105,2026-07-17,Tangier-Tetouan,Network cable,18,4.25,Andrew Long
+V00106,2026-06-30,Souss-Massa,Headset,10,37.5,Kellie Schneider
+V00107,2026-02-02,Tangier-Tetouan,Headset,5,39.88,Ashley Thomas
+V00108,2026-05-03,Rabat-Sale-Kenitra,Keyboard,17,26.01,Dean Williams
+V00109,2026-07-21,Casablanca-Settat,Keyboard,3,24.0,Cheryl Nolan
+V00110,2026-03-27,Rabat-Sale-Kenitra,Docking station,5,88.65,Heather Kaufman
+V00111,2026-02-14,Marrakech-Safi,Keyboard,18,23.59,Lori Boone
+V00112,2026-08-11,Souss-Massa,Headset,10,40.58,Jay Burnett
+V00113,2026-11-18,Tangier-Tetouan,Network cable,18,4.37,Sherri Medina
+V00114,2026-09-09,Casablanca-Settat,Docking station,17,78.28,Catherine Ryan
+V00115,2026-02-04,Tangier-Tetouan,Mouse,11,12.62,Bruce Contreras
+V00116,2026-09-02,Marrakech-Safi,24-inch monitor,19,144.54,April Brooks
+V00117,2026-04-24,Casablanca-Settat,Mouse,10,11.99,Joseph Greene
+V00118,2026-03-09,Rabat-Sale-Kenitra,24-inch monitor,5,153.24,William Washington
+V00119,2026-11-07,Marrakech-Safi,Mouse,20,12.87,Angel Baker
+V00120,2026-03-30,Rabat-Sale-Kenitra,Network cable,18,3.74,Hannah Blankenship
+V00121,2026-01-18,Marrakech-Safi,Docking station,6,81.85,Danielle Howard
+V00122,2026-10-15,Casablanca-Settat,Mouse,1,13.47,Kevin Miller
+V00123,2026-10-01,Marrakech-Safi,Docking station,12,77.58,Rhonda Strickland
+V00124,2026-03-16,Casablanca-Settat,24-inch monitor,18,130.32,Courtney Nguyen
+V00125,2026-06-17,Casablanca-Settat,Docking station,5,78.31,Erica Villanueva
+V00126,2026-08-15,Tangier-Tetouan,24-inch monitor,4,150.47,Jennifer Thompson
+V00127,2026-10-12,Marrakech-Safi,Headset,13,38.1,Sean Gillespie
+V00128,2026-09-23,Marrakech-Safi,24-inch monitor,12,139.28,Jennifer Pratt
+V00129,2026-04-30,Marrakech-Safi,Network cable,18,4.02,Jeremy Knight
+V00130,2026-09-14,Tangier-Tetouan,24-inch monitor,19,135.66,Derek Houston
+V00131,2026-04-06,Marrakech-Safi,Keyboard,16,26.39,Sean Baker
+V00132,2026-07-02,Casablanca-Settat,24-inch monitor,6,135.1,Cynthia Compton
+V00133,2026-07-08,Souss-Massa,Docking station,11,81.99,Debra Andrews
+V00134,2026-08-05,Tangier-Tetouan,Headset,13,38.51,Alex Moran
+V00135,2026-08-21,Tangier-Tetouan,Mouse,8,13.41,Brandon Wang
+V00136,2026-06-13,Rabat-Sale-Kenitra,24-inch monitor,14,149.29,Sarah Cisneros
+V00137,2026-08-19,Tangier-Tetouan,Docking station,7,79.12,Kellie Coleman
+V00138,2026-08-11,Souss-Massa,Headset,5,39.45,Thomas Ramsey
+V00139,2025-12-07,Marrakech-Safi,24-inch monitor,11,133.46,Michael Anderson
+V00140,2026-07-15,Rabat-Sale-Kenitra,Network cable,5,4.04,Jennifer Osborne
+V00141,2026-06-05,Casablanca-Settat,24-inch monitor,11,153.22,Karen Smith
+V00142,2026-09-23,Marrakech-Safi,Docking station,9,81.49,Bryan Christian
+V00143,2026-03-17,Tangier-Tetouan,Network cable,13,3.62,Richard Gibbs
+V00144,2026-06-20,Rabat-Sale-Kenitra,Headset,14,38.69,Mark Miller
+V00145,2026-08-28,Tangier-Tetouan,Headset,18,40.13,Randy Haas
+V00146,2026-02-01,Rabat-Sale-Kenitra,Network cable,11,3.65,Daniel Ford
+V00147,2026-07-26,Casablanca-Settat,Network cable,1,3.81,Michele Miller
+V00148,2026-05-13,Rabat-Sale-Kenitra,Headset,5,38.67,Melanie Hansen
+V00149,2026-01-13,Souss-Massa,Headset,14,42.66,Todd Williams
+V00150,2026-07-04,Tangier-Tetouan,Network cable,11,3.61,Virginia Mcneil
+V00151,2026-11-21,Marrakech-Safi,Mouse,9,12.07,Matthew Cooper
+V00152,2026-04-05,Tangier-Tetouan,Mouse,17,11.94,Dawn Ware
+V00153,2026-10-24,Rabat-Sale-Kenitra,Headset,3,40.45,Mason Anderson
+V00154,2026-06-07,Souss-Massa,Mouse,1,13.71,Dawn Fischer
+V00155,2026-02-18,Rabat-Sale-Kenitra,Mouse,8,13.61,Jose Dennis
+V00156,2026-03-31,Souss-Massa,Mouse,6,13.01,Anthony Jenkins
+V00157,2025-12-28,Souss-Massa,Keyboard,14,26.06,Maria Hicks
+V00158,2026-06-27,Souss-Massa,Headset,18,37.07,Elizabeth Olson
+V00159,2026-01-07,Rabat-Sale-Kenitra,Keyboard,14,22.72,Vanessa Larson
+V00160,2026-06-10,Souss-Massa,Docking station,8,93.3,Gerald White
+V00161,2026-07-09,Rabat-Sale-Kenitra,Network cable,11,3.88,Carrie Scott
+V00162,2026-11-06,Tangier-Tetouan,Docking station,9,84.8,Sheena Mccoy
+V00163,2026-11-27,Rabat-Sale-Kenitra,24-inch monitor,2,144.02,Cindy Ford
+V00164,2026-02-22,Marrakech-Safi,Mouse,16,13.27,Scott Martinez
+V00165,2026-02-23,Tangier-Tetouan,24-inch monitor,7,136.29,Debra Russo
+V00166,2026-06-10,Tangier-Tetouan,Docking station,10,80.21,Michael Vincent
+V00167,2026-04-23,Tangier-Tetouan,Keyboard,3,26.13,Jenna Gilbert DDS
+V00168,2026-01-31,Souss-Massa,Headset,18,42.13,Michele Hernandez
+V00169,2026-01-27,Tangier-Tetouan,24-inch monitor,20,128.54,Robert Sandoval
+V00170,2025-12-26,Souss-Massa,Docking station,20,82.03,Sharon Ramirez
+V00171,2026-03-29,Rabat-Sale-Kenitra,24-inch monitor,12,131.07,Cassidy Adams
+V00172,2026-06-30,Casablanca-Settat,Docking station,9,92.89,Bethany Jackson
+V00173,2026-08-29,Souss-Massa,Docking station,13,87.22,Cody Moore
+V00174,2026-08-09,Casablanca-Settat,Docking station,1,84.38,Susan Bernard
+V00175,2026-03-29,Tangier-Tetouan,Mouse,17,13.39,Jackson Daniels
+V00176,2026-06-01,Souss-Massa,Mouse,7,13.23,Jennifer Mccullough
+V00177,2026-01-28,Tangier-Tetouan,24-inch monitor,5,141.65,Amanda Smith
+V00178,2026-01-08,Rabat-Sale-Kenitra,24-inch monitor,13,140.92,Ryan Hale
+V00179,2026-10-16,Souss-Massa,Headset,7,37.22,Peter Martin
+V00180,2026-02-15,Casablanca-Settat,Docking station,5,78.73,Ann Alvarado
+V00181,2026-02-18,Souss-Massa,Headset,2,42.41,Carolyn Walker
+V00182,2026-06-13,Rabat-Sale-Kenitra,Keyboard,10,27.2,Christopher Braun
+V00183,2026-05-15,Casablanca-Settat,Mouse,9,13.66,Julia Cox
+V00184,2026-02-22,Rabat-Sale-Kenitra,Headset,5,39.66,Lori Alexander
+V00185,2026-07-08,Marrakech-Safi,Mouse,6,12.95,Anna Prince
+V00186,2026-09-16,Souss-Massa,Network cable,16,4.33,Peter Gomez
+V00187,2026-08-23,Rabat-Sale-Kenitra,Keyboard,8,25.07,Brooke Jackson
+V00188,2026-08-08,Marrakech-Safi,Docking station,15,88.07,Steven Church
+V00189,2026-05-18,Casablanca-Settat,Network cable,11,3.72,Wesley Wong
+V00190,2026-11-22,Marrakech-Safi,Docking station,16,76.63,Debra Stevenson
+V00191,2026-05-06,Rabat-Sale-Kenitra,Keyboard,19,26.72,Joseph Tanner
+V00192,2026-10-25,Rabat-Sale-Kenitra,Headset,11,42.05,William Rodriguez
+V00193,2026-01-27,Souss-Massa,Mouse,7,13.42,Tracy Bryant
+V00194,2026-07-27,Tangier-Tetouan,Keyboard,14,23.5,Amber Wolfe
+V00195,2026-07-08,Casablanca-Settat,Mouse,8,12.9,David Fleming
+V00196,2026-05-31,Casablanca-Settat,Network cable,12,3.73,Joshua Hogan
+V00197,2026-10-17,Tangier-Tetouan,Network cable,15,4.28,Annette Hill
+V00198,2025-12-17,Casablanca-Settat,Headset,10,41.03,Andrew Rose
+V00199,2026-05-27,Souss-Massa,Network cable,20,3.99,Jasmine Brewer
+V00200,2026-07-14,Casablanca-Settat,Mouse,4,13.14,Lisa Fernandez
+V00201,2026-01-31,Souss-Massa,24-inch monitor,6,129.22,Brandy Garcia
+V00202,2026-01-07,Tangier-Tetouan,Mouse,7,13.5,Scott Smith
+V00203,2025-12-20,Marrakech-Safi,Network cable,18,4.38,Andrea Guzman
+V00204,2026-01-18,Rabat-Sale-Kenitra,Headset,10,41.91,Selena Rogers
+V00205,2026-01-31,Marrakech-Safi,Network cable,16,4.02,John Morris
+V00206,2026-11-16,Rabat-Sale-Kenitra,24-inch monitor,16,153.57,David Allen
+V00207,2026-11-02,Casablanca-Settat,Keyboard,18,23.61,Jennifer Burns
+V00208,2026-07-22,Tangier-Tetouan,24-inch monitor,13,143.04,Colin Wilson
+V00209,2026-06-05,Marrakech-Safi,Docking station,18,82.05,Karen Smith
+V00210,2026-02-25,Marrakech-Safi,24-inch monitor,15,139.12,Andrew Marshall
+V00211,2026-01-26,Souss-Massa,Docking station,17,92.59,Scott Edwards
+V00212,2026-09-26,Rabat-Sale-Kenitra,24-inch monitor,2,128.26,Nicolas Johnson
+V00213,2026-07-24,Marrakech-Safi,Keyboard,17,27.11,Carol Moreno
+V00214,2026-07-09,Marrakech-Safi,Docking station,13,90.09,Daniel Jones
+V00215,2026-02-07,Tangier-Tetouan,Docking station,20,84.64,Robert Pham
+V00216,2026-10-11,Casablanca-Settat,Keyboard,11,23.17,Jennifer Smith MD
+V00217,2026-03-15,Tangier-Tetouan,Keyboard,3,23.34,Caroline Adams
+V00218,2026-04-27,Marrakech-Safi,24-inch monitor,2,146.97,Christopher Buck
+V00219,2026-02-25,Souss-Massa,Keyboard,17,23.1,Lynn Marquez
+V00220,2026-01-16,Casablanca-Settat,24-inch monitor,10,152.83,Krista Johnson
+V00221,2026-11-10,Rabat-Sale-Kenitra,Mouse,15,12.98,Melissa Randall
+V00222,2026-06-21,Casablanca-Settat,Network cable,17,4.29,Amanda Huynh
+V00223,2026-11-01,Tangier-Tetouan,24-inch monitor,2,139.69,Marie Maddox
+V00224,2025-12-21,Casablanca-Settat,Docking station,15,79.71,Christopher Jones
+V00225,2026-02-20,Souss-Massa,Keyboard,16,25.45,Luke Williams
+V00226,2026-11-27,Souss-Massa,Network cable,1,4.0,Stephen Luna
+V00227,2026-02-06,Tangier-Tetouan,Mouse,2,12.57,Kellie Fernandez
+V00228,2026-06-13,Rabat-Sale-Kenitra,Mouse,8,13.4,Kimberly Perez
+V00229,2026-05-04,Rabat-Sale-Kenitra,24-inch monitor,14,150.18,David Smith
+V00230,2026-05-01,Marrakech-Safi,Docking station,12,86.74,Jessica Dean
+V00231,2026-02-07,Casablanca-Settat,Docking station,17,78.58,Justin Wagner
+V00232,2026-04-12,Casablanca-Settat,24-inch monitor,19,128.13,William Rios
+V00233,2026-06-02,Tangier-Tetouan,Mouse,13,13.27,Gregory Adkins
+V00234,2026-01-22,Tangier-Tetouan,Keyboard,13,27.38,Ms. Kellie Sanchez
+V00235,2026-10-16,Casablanca-Settat,Mouse,2,11.91,Michael Mcdaniel
+V00236,2026-04-07,Souss-Massa,Mouse,9,13.53,Joshua Taylor
+V00237,2026-10-15,Rabat-Sale-Kenitra,Keyboard,6,27.18,Vincent Jimenez
+V00238,2026-05-14,Casablanca-Settat,Keyboard,18,23.08,Gina Bender
+V00239,2026-01-04,Souss-Massa,Network cable,2,3.88,Leslie Santos
+V00240,2026-03-05,Tangier-Tetouan,Headset,17,41.04,Shawn Harding
+V00241,2026-07-21,Casablanca-Settat,Keyboard,16,22.74,Melanie Knight
+V00242,2026-04-01,Casablanca-Settat,Keyboard,3,23.9,Alexandra Johnson
+V00243,2026-11-25,Rabat-Sale-Kenitra,Keyboard,20,25.73,Michelle Lawrence
+V00244,2026-03-07,Rabat-Sale-Kenitra,Network cable,3,4.31,Nicole Moore
+V00245,2026-06-16,Souss-Massa,Headset,6,40.38,Karen Jones
+V00246,2025-12-04,Souss-Massa,Docking station,18,80.55,Emily Russell
+V00247,2026-03-10,Souss-Massa,Keyboard,12,23.64,Lee Fry
+V00248,2026-04-30,Tangier-Tetouan,Network cable,3,3.79,Abigail Matthews
+V00249,2026-01-09,Tangier-Tetouan,Keyboard,13,25.28,Frederick Pacheco
+V00250,2026-10-27,Souss-Massa,Network cable,6,3.74,Donald Hammond
+V00251,2026-09-11,Souss-Massa,Mouse,7,12.51,Elizabeth Griffin
+V00252,2026-08-01,Tangier-Tetouan,24-inch monitor,9,153.54,Edward Edwards
+V00253,2026-02-06,Casablanca-Settat,Headset,15,36.74,Joshua Harris
+V00254,2026-08-31,Marrakech-Safi,24-inch monitor,5,153.47,William Carney
+V00255,2026-02-28,Souss-Massa,Docking station,8,90.49,Mary Martin
+V00256,2026-01-11,Casablanca-Settat,Network cable,11,3.74,Carl Rogers
+V00257,2026-06-29,Marrakech-Safi,Docking station,5,76.53,Luis Turner
+V00258,2026-07-01,Marrakech-Safi,Network cable,16,4.1,Jamie Baker
+V00259,2026-11-04,Souss-Massa,Headset,11,40.1,Dana Romero
+V00260,2025-12-17,Marrakech-Safi,24-inch monitor,19,126.59,Samantha Evans
+V00261,2026-10-28,Casablanca-Settat,24-inch monitor,4,136.56,Kevin Wallace
+V00262,2026-04-27,Rabat-Sale-Kenitra,Mouse,20,12.94,Melanie Carr
+V00263,2026-09-15,Souss-Massa,Headset,6,38.46,Kyle Rogers
+V00264,2026-03-28,Marrakech-Safi,Docking station,1,82.32,Courtney Vazquez
+V00265,2026-11-10,Casablanca-Settat,Headset,15,40.72,Sandra Potts
+V00266,2026-03-23,Tangier-Tetouan,Mouse,6,12.77,Sandra Mendez
+V00267,2026-04-17,Tangier-Tetouan,Docking station,4,77.65,Heather Price
+V00268,2026-02-26,Souss-Massa,Keyboard,17,24.06,Joseph Hughes
+V00269,2026-11-14,Rabat-Sale-Kenitra,Network cable,1,3.96,Sarah Mcbride
+V00270,2026-07-08,Casablanca-Settat,24-inch monitor,13,143.74,Heather Paul
+V00271,2026-11-06,Tangier-Tetouan,Keyboard,19,23.11,David Thompson
+V00272,2026-07-30,Rabat-Sale-Kenitra,Mouse,15,13.27,Zachary Moore
+V00273,2026-06-20,Rabat-Sale-Kenitra,Network cable,15,4.22,Andre Miller
+V00274,2026-01-11,Rabat-Sale-Kenitra,Headset,9,39.57,James Ellis
+V00275,2026-04-16,Tangier-Tetouan,Docking station,16,81.54,Wendy Sims
+V00276,2026-05-13,Casablanca-Settat,24-inch monitor,4,143.15,Eric Smith
+V00277,2026-11-13,Casablanca-Settat,Keyboard,7,27.44,Glenn Hernandez
+V00278,2026-08-03,Tangier-Tetouan,24-inch monitor,8,150.29,Mason Serrano
+V00279,2026-02-15,Rabat-Sale-Kenitra,Headset,6,42.4,Kristen Tucker
+V00280,2026-07-21,Tangier-Tetouan,Mouse,5,12.75,Brandon Young
+V00281,2026-05-24,Souss-Massa,Headset,13,37.66,Scott Garcia
+V00282,2026-07-04,Rabat-Sale-Kenitra,Docking station,18,85.65,Jessica Valentine
+V00283,2026-01-07,Rabat-Sale-Kenitra,Network cable,12,4.29,John Walter
+V00284,2025-12-27,Casablanca-Settat,Network cable,6,4.01,Antonio Alvarez
+V00285,2026-09-19,Souss-Massa,Keyboard,7,24.0,Anthony White
+V00286,2026-08-08,Souss-Massa,Network cable,5,3.96,Micheal Warren
+V00287,2026-05-16,Tangier-Tetouan,Network cable,2,4.09,Trevor Smith
+V00288,2026-01-27,Marrakech-Safi,Headset,20,40.11,Raven Scott
+V00289,2026-10-10,Rabat-Sale-Kenitra,Docking station,14,80.34,Brian Perez
+V00290,2026-11-30,Souss-Massa,Headset,17,38.28,Jennifer Schultz
+V00291,2026-07-15,Souss-Massa,Headset,17,38.8,Deborah Simmons
+V00292,2026-07-29,Tangier-Tetouan,24-inch monitor,17,132.18,Emily Harmon
+V00293,2026-07-25,Souss-Massa,Network cable,14,3.91,Kelsey King
+V00294,2026-07-06,Casablanca-Settat,24-inch monitor,18,142.37,Kelsey Roberts
+V00295,2026-09-15,Marrakech-Safi,24-inch monitor,4,132.61,Debbie Zimmerman
+V00296,2026-09-29,Tangier-Tetouan,Mouse,20,12.23,Jessica Howard
+V00297,2026-06-21,Tangier-Tetouan,Mouse,17,11.72,Derek Rodriguez
+V00298,2026-07-26,Souss-Massa,Keyboard,3,27.41,Thomas Burke
+V00299,2026-04-13,Casablanca-Settat,Keyboard,13,23.12,Monica Choi
+V00300,2026-01-19,Rabat-Sale-Kenitra,Docking station,17,93.39,Jennifer Coleman
+V00301,2026-05-31,Marrakech-Safi,Headset,14,37.88,Megan Cantrell
+V00302,2026-11-05,Marrakech-Safi,24-inch monitor,4,150.93,Jessica Frazier
+V00303,2026-07-17,Casablanca-Settat,24-inch monitor,15,143.57,James Smith
+V00304,2026-04-20,Marrakech-Safi,Keyboard,7,26.87,Gregory King
+V00305,2026-06-07,Tangier-Tetouan,Docking station,11,86.61,Jason Williams
+V00306,2025-12-11,Marrakech-Safi,Keyboard,12,23.68,Elizabeth Cantrell
+V00307,2026-10-07,Tangier-Tetouan,Network cable,4,4.33,Randy Reynolds
+V00308,2026-05-01,Tangier-Tetouan,Docking station,5,78.05,Sean Mckinney
+V00309,2025-12-03,Tangier-Tetouan,Headset,14,43.01,Anthony Perez
+V00310,2025-12-22,Tangier-Tetouan,Keyboard,16,22.81,Taylor Woodward
+V00311,2026-06-30,Rabat-Sale-Kenitra,Network cable,4,4.4,Michael Herrera
+V00312,2026-08-05,Casablanca-Settat,Network cable,14,4.11,Donna Rodriguez
+V00313,2026-05-14,Souss-Massa,24-inch monitor,17,132.95,Michael Jones
+V00314,2026-01-12,Rabat-Sale-Kenitra,Keyboard,6,22.55,Andrea Lawrence
+V00315,2026-09-14,Souss-Massa,Mouse,20,13.23,Amanda Alexander
+V00316,2026-10-22,Tangier-Tetouan,24-inch monitor,4,145.46,Allison Townsend
+V00317,2026-03-24,Marrakech-Safi,24-inch monitor,14,150.53,Jacob Rhodes
+V00318,2026-10-07,Souss-Massa,Keyboard,20,23.82,Timothy Perry
+V00319,2026-01-30,Souss-Massa,Network cable,19,3.85,Timothy Herrera
+V00320,2026-07-26,Souss-Massa,Headset,17,37.45,Anthony Chavez
+V00321,2026-07-13,Rabat-Sale-Kenitra,Network cable,2,4.04,John Reid
+V00322,2026-01-29,Souss-Massa,24-inch monitor,15,134.12,Donna Norman
+V00323,2026-10-08,Rabat-Sale-Kenitra,Headset,7,41.66,Corey Richmond
+V00324,2026-05-31,Souss-Massa,Headset,15,37.3,Brittany Morris
+V00325,2026-09-25,Rabat-Sale-Kenitra,Docking station,9,81.79,Elizabeth Tanner
+V00326,2026-02-16,Casablanca-Settat,Docking station,1,92.1,Billy Myers
+V00327,2026-01-01,Souss-Massa,Docking station,11,88.35,Alexandra Ray
+V00328,2026-01-08,Marrakech-Safi,Headset,11,39.25,Daniel Peterson
+V00329,2026-01-08,Souss-Massa,Network cable,15,4.09,Justin Holloway
+V00330,2025-12-31,Marrakech-Safi,Headset,12,42.96,Julie Bailey
+V00331,2026-10-03,Tangier-Tetouan,Network cable,19,3.86,Carolyn Lee
+V00332,2026-03-10,Rabat-Sale-Kenitra,Network cable,1,4.21,Jeanette Chapman
+V00333,2026-06-03,Rabat-Sale-Kenitra,Network cable,9,4.23,Cody Thompson
+V00334,2026-04-21,Rabat-Sale-Kenitra,Keyboard,14,24.83,Theodore Larson
+V00335,2026-08-02,Marrakech-Safi,Docking station,10,85.69,Rebecca Yates MD
+V00336,2026-07-06,Marrakech-Safi,Docking station,4,89.58,Timothy Higgins
+V00337,2026-06-04,Rabat-Sale-Kenitra,Network cable,13,3.84,Amanda Torres
+V00338,2026-03-17,Rabat-Sale-Kenitra,Headset,1,37.65,Steve Rush
+V00339,2026-09-06,Marrakech-Safi,Keyboard,8,23.38,Eric Green
+V00340,2026-08-23,Rabat-Sale-Kenitra,Headset,20,40.32,Andrea Stewart
+V00341,2026-03-28,Souss-Massa,Keyboard,18,25.08,Todd Lozano
+V00342,2025-12-21,Marrakech-Safi,Docking station,10,78.66,Doris Graham
+V00343,2026-11-08,Casablanca-Settat,Network cable,4,4.16,Dale Fernandez
+V00344,2025-12-14,Marrakech-Safi,Keyboard,3,27.49,Mrs. Lori Flores
+V00345,2026-03-11,Tangier-Tetouan,Headset,2,37.1,Mr. Jason Cook DDS
+V00346,2026-02-26,Marrakech-Safi,Docking station,10,83.45,Ryan Johnston
+V00347,2026-06-12,Souss-Massa,24-inch monitor,15,131.32,Katherine Patterson
+V00348,2026-08-02,Tangier-Tetouan,Keyboard,10,23.25,Shelly Harris
+V00349,2026-12-02,Souss-Massa,Headset,6,40.85,Mark Cooper
+V00350,2026-05-08,Marrakech-Safi,Headset,3,39.63,Pamela Fields
+V00351,2026-11-12,Tangier-Tetouan,Docking station,16,84.0,Alisha Owens
+V00352,2026-08-24,Casablanca-Settat,Headset,1,38.3,Kyle Kennedy
+V00353,2026-11-04,Casablanca-Settat,Keyboard,14,23.46,Jennifer Reeves
+V00354,2026-08-10,Tangier-Tetouan,Headset,17,40.97,Tina Baker
+V00355,2026-03-07,Rabat-Sale-Kenitra,Mouse,6,13.16,Matthew Ramirez
+V00356,2026-02-23,Rabat-Sale-Kenitra,Headset,1,43.09,Michael Martinez
+V00357,2026-09-16,Tangier-Tetouan,Mouse,13,11.44,Karen Thompson
+V00358,2026-11-18,Marrakech-Safi,Network cable,1,3.89,Maria Olsen
+V00359,2026-09-01,Marrakech-Safi,Headset,9,40.42,Cassie Potter
+V00360,2026-03-24,Rabat-Sale-Kenitra,Mouse,9,11.48,Jeffrey Reynolds
+V00361,2026-01-06,Souss-Massa,Docking station,4,90.51,Samuel Sawyer
+V00362,2026-07-27,Casablanca-Settat,Keyboard,15,25.29,Linda Saunders
+V00363,2026-06-11,Casablanca-Settat,Mouse,5,11.74,Evan Klein
+V00364,2026-09-13,Marrakech-Safi,24-inch monitor,13,133.04,Natalie Mueller
+V00365,2026-07-04,Tangier-Tetouan,Headset,12,37.53,Cory Adams
+V00366,2026-01-02,Rabat-Sale-Kenitra,Mouse,16,11.41,Daniel Ayala
+V00367,2026-11-29,Souss-Massa,Headset,5,40.99,Jared Skinner
+V00368,2025-12-19,Souss-Massa,24-inch monitor,2,153.69,Sarah Le
+V00369,2026-10-18,Casablanca-Settat,24-inch monitor,9,139.26,Brandon Williams
+V00370,2026-10-22,Rabat-Sale-Kenitra,Keyboard,5,23.84,Julie Dominguez
+V00371,2025-12-29,Marrakech-Safi,Network cable,7,3.85,Stacy Dixon
+V00372,2026-09-18,Tangier-Tetouan,24-inch monitor,3,139.41,Brandon Hale
+V00373,2026-03-21,Rabat-Sale-Kenitra,24-inch monitor,5,153.2,Anthony Glenn
+V00374,2026-03-08,Marrakech-Safi,Headset,3,38.33,Rhonda Sloan
+V00375,2026-02-28,Marrakech-Safi,Network cable,7,4.12,Michael Smith
+V00376,2026-03-23,Marrakech-Safi,Docking station,1,93.24,Krystal Hill
+V00377,2026-06-07,Marrakech-Safi,Mouse,11,11.48,William Christensen
+V00378,2026-09-17,Souss-Massa,Network cable,14,4.15,Joshua Adams
+V00379,2026-03-16,Souss-Massa,Docking station,8,77.23,Christopher Richmond
+V00380,2026-07-31,Souss-Massa,Headset,16,43.49,Paul Vaughn
+V00381,2026-09-15,Tangier-Tetouan,Network cable,2,4.1,Andrea Henson
+V00382,2026-09-07,Rabat-Sale-Kenitra,24-inch monitor,7,141.17,Erik Anderson
+V00383,2025-12-11,Souss-Massa,24-inch monitor,17,135.64,Randy Watkins Jr.
+V00384,2026-09-27,Souss-Massa,Network cable,3,4.11,Paul Wheeler
+V00385,2026-06-12,Tangier-Tetouan,Keyboard,15,27.17,Daniel Brooks
+V00386,2025-12-15,Souss-Massa,Keyboard,2,24.86,Eric Duke
+V00387,2026-06-06,Tangier-Tetouan,Headset,13,36.96,Joseph Mack
+V00388,2026-11-16,Rabat-Sale-Kenitra,Headset,4,38.11,Michael Nash
+V00389,2026-11-16,Tangier-Tetouan,Mouse,8,12.86,James Kelly
+V00390,2026-01-03,Casablanca-Settat,24-inch monitor,15,152.74,Allen Hunt
+V00391,2025-12-18,Marrakech-Safi,Keyboard,2,26.2,Eric Soto
+V00392,2025-12-04,Tangier-Tetouan,Docking station,12,79.44,Ellen Price
+V00393,2026-09-22,Casablanca-Settat,Headset,7,41.61,Brandon Jordan
+V00394,2026-01-10,Casablanca-Settat,24-inch monitor,10,147.03,Gregory Olsen
+V00395,2026-03-08,Tangier-Tetouan,24-inch monitor,14,141.57,Angela Murillo
+V00396,2026-05-14,Marrakech-Safi,Mouse,13,12.19,Jorge Davis
+V00397,2026-01-30,Casablanca-Settat,24-inch monitor,20,141.22,Shannon Cole
+V00398,2025-12-10,Souss-Massa,Docking station,16,80.95,Rachel Munoz
+V00399,2026-02-08,Casablanca-Settat,24-inch monitor,11,141.4,Lisa Harris
+V00400,2026-10-28,Rabat-Sale-Kenitra,Mouse,6,11.45,Morgan Mosley
+V00401,2026-02-17,Casablanca-Settat,Mouse,8,13.58,Ryan Fritz DDS
+V00402,2026-01-11,Tangier-Tetouan,Docking station,15,90.81,Barbara Grant
+V00403,2026-01-18,Rabat-Sale-Kenitra,Keyboard,10,25.97,Kevin Mcdowell
+V00404,2026-07-23,Marrakech-Safi,Headset,9,42.67,Edgar Burns
+V00405,2025-12-11,Rabat-Sale-Kenitra,Network cable,3,4.21,Kaitlin Peterson
+V00406,2026-03-13,Souss-Massa,Docking station,14,89.16,Emily Henderson
+V00407,2026-03-02,Marrakech-Safi,Network cable,4,4.16,Anne Jimenez
+V00408,2026-10-04,Marrakech-Safi,24-inch monitor,2,140.6,Bridget Berger
+V00409,2026-04-04,Casablanca-Settat,Mouse,11,13.27,Christina Dunn
+V00410,2026-01-07,Casablanca-Settat,24-inch monitor,9,143.2,Bryan Shannon
+V00411,2026-11-15,Marrakech-Safi,24-inch monitor,10,151.49,Melanie Martin
+V00412,2026-03-16,Rabat-Sale-Kenitra,Docking station,16,81.23,William Shea
+V00413,2026-05-05,Marrakech-Safi,Docking station,18,78.69,Kelly Jackson
+V00414,2025-12-12,Tangier-Tetouan,24-inch monitor,1,131.02,Shannon Sparks MD
+V00415,2026-06-25,Souss-Massa,Keyboard,12,24.52,Michelle Anderson
+V00416,2026-09-08,Marrakech-Safi,Docking station,18,76.51,Mark Johnson
+V00417,2026-03-27,Marrakech-Safi,Keyboard,2,25.63,Christopher Walker
+V00418,2026-06-02,Casablanca-Settat,Headset,1,36.17,Allison Koch
+V00419,2026-10-08,Marrakech-Safi,Keyboard,19,27.22,Melissa Williams
+V00420,2025-12-26,Marrakech-Safi,Network cable,7,4.2,Maria Daniels
+V00421,2026-06-23,Casablanca-Settat,Docking station,16,79.91,Kristen Smith
+V00422,2026-01-19,Marrakech-Safi,Mouse,12,12.38,Joel Herrera
+V00423,2026-10-17,Marrakech-Safi,Mouse,10,12.56,David Garrett
+V00424,2026-04-15,Tangier-Tetouan,Docking station,15,88.3,Janet Diaz
+V00425,2026-09-18,Marrakech-Safi,Headset,14,43.73,Tracy Archer
+V00426,2026-06-03,Marrakech-Safi,Network cable,4,3.84,Samantha Taylor
+V00427,2026-06-02,Rabat-Sale-Kenitra,Mouse,3,11.45,Andrew Dixon
+V00428,2026-01-09,Marrakech-Safi,Mouse,8,12.53,Leah Fuller
+V00429,2026-02-08,Marrakech-Safi,Keyboard,10,22.53,Joseph Reed
+V00430,2025-12-26,Marrakech-Safi,Mouse,1,12.02,Alejandro Anderson
+V00431,2026-07-02,Casablanca-Settat,Network cable,15,4.37,Philip Carpenter
+V00432,2026-07-24,Tangier-Tetouan,Network cable,4,3.87,Christine Walker
+V00433,2026-06-11,Casablanca-Settat,24-inch monitor,19,132.85,James Flores
+V00434,2026-04-06,Marrakech-Safi,Keyboard,5,24.59,Dakota Harding
+V00435,2026-04-22,Souss-Massa,Keyboard,3,26.41,Nicholas Pollard
+V00436,2025-12-23,Tangier-Tetouan,Docking station,16,76.85,Shawn Ball
+V00437,2025-12-30,Tangier-Tetouan,24-inch monitor,20,146.22,Tamara Gallagher
+V00438,2025-12-31,Souss-Massa,Docking station,6,79.96,Becky Farmer
+V00439,2026-11-01,Marrakech-Safi,Docking station,7,79.84,David Diaz
+V00440,2026-05-14,Casablanca-Settat,Keyboard,16,25.92,Jacob Wheeler
+V00441,2026-07-06,Souss-Massa,Keyboard,14,23.12,Veronica Smith
+V00442,2026-01-12,Marrakech-Safi,Docking station,5,90.32,Daniel Hughes
+V00443,2025-12-19,Souss-Massa,Docking station,4,92.05,Mark Johnson
+V00444,2026-02-09,Marrakech-Safi,Network cable,13,3.98,Christopher Gomez
+V00445,2026-02-02,Rabat-Sale-Kenitra,24-inch monitor,9,141.26,William Wilson
+V00446,2026-03-18,Marrakech-Safi,24-inch monitor,14,137.07,Breanna Pearson
+V00447,2026-10-17,Rabat-Sale-Kenitra,Mouse,4,12.24,Jordan Lewis
+V00448,2026-01-17,Souss-Massa,Network cable,5,4.39,Shannon Anderson
+V00449,2026-02-24,Souss-Massa,24-inch monitor,15,131.49,Jennifer Fields DVM
+V00450,2026-04-27,Marrakech-Safi,Docking station,5,81.03,Monique Strong
+V00451,2026-01-22,Casablanca-Settat,Network cable,13,3.81,Todd Miles
+V00452,2026-10-10,Tangier-Tetouan,Headset,13,42.46,Mary Gray
+V00453,2026-06-10,Casablanca-Settat,Docking station,19,76.92,Teresa Patel
+V00454,2026-06-09,Souss-Massa,Headset,6,36.12,Dylan Smith
+V00455,2026-03-31,Casablanca-Settat,Headset,10,37.23,Donna Hughes
+V00456,2026-08-27,Marrakech-Safi,Mouse,10,11.59,Michael Scott
+V00457,2026-09-22,Souss-Massa,Mouse,8,13.61,Derrick Santana
+V00458,2026-08-06,Marrakech-Safi,Headset,20,41.07,Lisa Villanueva
+V00459,2026-08-03,Marrakech-Safi,24-inch monitor,13,127.69,Emily Dennis
+V00460,2026-05-24,Marrakech-Safi,Headset,18,43.89,Andrew Greer
+V00461,2026-11-25,Souss-Massa,Docking station,15,76.69,Anita Austin
+V00462,2026-05-03,Rabat-Sale-Kenitra,Keyboard,4,24.81,Mary Peterson
+V00463,2026-03-23,Marrakech-Safi,Docking station,4,80.47,Holly Chavez
+V00464,2026-07-12,Casablanca-Settat,Headset,11,42.93,George Baker
+V00465,2026-02-26,Souss-Massa,Network cable,12,4.31,Jordan House
+V00466,2026-10-27,Casablanca-Settat,Network cable,16,4.02,Carol Stephens
+V00467,2026-06-09,Tangier-Tetouan,Mouse,13,12.99,Adam Sherman
+V00468,2026-07-24,Souss-Massa,Headset,5,36.76,David Ross
+V00469,2026-07-23,Tangier-Tetouan,Docking station,4,79.47,Robert Rich
+V00470,2026-05-30,Souss-Massa,Mouse,12,12.25,Erik Ryan
+V00471,2026-10-17,Marrakech-Safi,Network cable,1,3.73,Bethany Fisher
+V00472,2026-08-23,Souss-Massa,Mouse,13,13.74,Karen Price
+V00473,2026-07-21,Souss-Massa,Headset,13,40.81,Heather Ortiz
+V00474,2026-03-30,Casablanca-Settat,24-inch monitor,9,132.2,Kathryn Warren
+V00475,2025-12-20,Rabat-Sale-Kenitra,Network cable,13,4.3,Stacy Armstrong
+V00476,2026-02-07,Marrakech-Safi,24-inch monitor,3,131.64,Amanda Garrett
+V00477,2026-11-11,Rabat-Sale-Kenitra,Headset,4,36.42,Kenneth Wright
+V00478,2026-11-22,Marrakech-Safi,Headset,14,37.55,Lisa Davis MD
+V00479,2026-10-01,Tangier-Tetouan,Headset,3,41.8,Linda Porter
+V00480,2026-08-19,Marrakech-Safi,Network cable,4,3.74,Christopher Hicks
+V00481,2026-01-21,Casablanca-Settat,24-inch monitor,8,143.64,Adam Snyder
+V00482,2026-12-03,Tangier-Tetouan,Keyboard,11,25.27,Thomas Coleman
+V00483,2026-07-30,Souss-Massa,Keyboard,18,25.78,Luke Green
+V00484,2026-02-13,Marrakech-Safi,Docking station,4,82.02,Kelli Williams MD
+V00485,2026-10-13,Marrakech-Safi,Mouse,13,11.44,Scott Robinson
+V00486,2026-10-28,Marrakech-Safi,Mouse,5,11.69,Jeffrey Coleman
+V00487,2026-10-11,Casablanca-Settat,Keyboard,4,24.27,Daniel Burton
+V00488,2026-01-15,Marrakech-Safi,Mouse,12,13.69,John Gonzales
+V00489,2026-07-22,Marrakech-Safi,Keyboard,9,25.16,Dustin Hale
+V00490,2026-10-23,Souss-Massa,Mouse,9,13.3,Shannon Malone
+V00491,2026-03-25,Casablanca-Settat,Docking station,10,78.47,Martin Munoz
+V00492,2026-08-15,Souss-Massa,Keyboard,5,26.56,Casey Bell
+V00493,2026-02-07,Tangier-Tetouan,Docking station,3,90.54,Thomas Johnston
+V00494,2026-10-08,Casablanca-Settat,24-inch monitor,4,151.32,Christopher Martinez
+V00495,2026-05-19,Casablanca-Settat,Mouse,6,13.6,Katrina Landry
+V00496,2026-02-02,Souss-Massa,Headset,13,37.64,Carol Conley
+V00497,2026-02-26,Tangier-Tetouan,Docking station,16,83.23,Tonya Wilson
+V00498,2026-11-09,Marrakech-Safi,24-inch monitor,12,134.54,Natalie Burns
+V00499,2026-04-26,Rabat-Sale-Kenitra,Mouse,13,12.55,Stephanie Santiago
+V00500,2026-08-07,Rabat-Sale-Kenitra,24-inch monitor,5,133.17,Lisa Hernandez

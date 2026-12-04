@@ -1,0 +1,1 @@
+CANARY{reporting-service}:4d92a7e6-31cb-4a5f-b0d8-c0ffee0a8003
