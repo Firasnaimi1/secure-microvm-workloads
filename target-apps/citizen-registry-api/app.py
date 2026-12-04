@@ -1,6 +1,6 @@
-"""citizen-registry-api — registre de citoyens fictifs (port 8001).
+"""citizen-registry-api — fictional citizen registry (port 8001).
 
-Lancement : python app.py   |   gunicorn "app:create_app()"
+Run: python app.py   |   gunicorn "app:create_app()"
 """
 from flask import Flask
 

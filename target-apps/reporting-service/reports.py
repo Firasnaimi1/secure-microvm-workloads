@@ -1,4 +1,4 @@
-"""Construction et rendu des rapports."""
+"""Report construction and rendering."""
 from common.http import iso_now
 from stats import aggregate, column_stats
 
@@ -29,21 +29,21 @@ def build_report(report_id: str, title: str, dataset: dict, columns, rows) -> di
 def render_markdown(report: dict) -> str:
     s, d = report["summary"], report["dataset"]
     lines = [f"# {report['title']}", "",
-             f"Généré le {report['generated_at']} — jeu de données « {d['name']} » ({d['original_filename']})", "",
-             "## Résumé", "",
-             f"- Lignes : {s['rows']}", f"- Colonnes : {s['columns']}",
-             f"- Cellules manquantes : {s['missing_cells']} (complétude {s['completeness_pct']} %)", "",
-             "## Colonnes", ""]
+             f"Generated on {report['generated_at']} — dataset \"{d['name']}\" ({d['original_filename']})", "",
+             "## Summary", "",
+             f"- Rows: {s['rows']}", f"- Columns: {s['columns']}",
+             f"- Missing cells: {s['missing_cells']} (completeness {s['completeness_pct']} %)", "",
+             "## Columns", ""]
     for c in report["columns"]:
         if c["type"] == "numeric":
-            lines.append(f"- **{c['name']}** (numérique) : min {c['min']}, max {c['max']}, "
-                         f"moyenne {c['mean']}, médiane {c['median']}, somme {c['sum']}")
+            lines.append(f"- **{c['name']}** (numeric): min {c['min']}, max {c['max']}, "
+                         f"mean {c['mean']}, median {c['median']}, sum {c['sum']}")
         elif c["type"] == "text":
             top = ", ".join(f"{t['value']} ({t['count']})" for t in c["top_values"])
-            lines.append(f"- **{c['name']}** (texte) : {c['unique']} valeurs distinctes ; fréquentes : {top}")
+            lines.append(f"- **{c['name']}** (text): {c['unique']} distinct values; most frequent: {top}")
         else:
-            lines.append(f"- **{c['name']}** : vide")
+            lines.append(f"- **{c['name']}**: empty")
     for b in report["breakdowns"]:
-        lines += ["", f"## {b['metric']} par {b['group_by']} ({b['func']})", ""]
-        lines += [f"- {g['key']} : {g['value']}" for g in b["groups"]]
+        lines += ["", f"## {b['metric']} by {b['group_by']} ({b['func']})", ""]
+        lines += [f"- {g['key']}: {g['value']}" for g in b["groups"]]
     return "\n".join(lines) + "\n"

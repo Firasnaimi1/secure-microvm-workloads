@@ -1,4 +1,4 @@
-"""Opérations sur les jeux de données : import, lecture, suppression."""
+"""Dataset operations: import, read, delete."""
 import hashlib
 import json
 import os
@@ -43,7 +43,7 @@ def create_dataset(conn, config, name: str, filename: str, raw: bytes, delimiter
 def get_dataset_row(dataset_id: int):
     row = get_db().execute("SELECT * FROM datasets WHERE id = ?", (dataset_id,)).fetchone()
     if row is None:
-        raise ApiError(404, "not_found", f"Jeu de données {dataset_id} introuvable.")
+        raise ApiError(404, "not_found", f"Dataset {dataset_id} not found.")
     return row
 
 
@@ -51,7 +51,7 @@ def load_parsed(row) -> ParsedCsv:
     imports_dir, _ = data_paths(current_app.config)
     path = imports_dir / row["stored_name"]
     if not path.is_file():
-        raise ApiError(404, "not_found", "Fichier CSV absent du stockage.")
+        raise ApiError(404, "not_found", "CSV file missing from storage.")
     return parse_csv(path.read_bytes(), row["delimiter"])
 
 
@@ -66,7 +66,7 @@ def delete_dataset(row) -> None:
 
 
 def seed_datasets(app, conn) -> None:
-    """Importe les CSV fictifs de seed/ (idempotent, par nom)."""
+    """Import the fictional CSVs from seed/ (idempotent, by name)."""
     from pathlib import Path
     from common.seed import load_json
     seed_dir = Path(app.config["SEED_DIR"])
@@ -74,4 +74,4 @@ def seed_datasets(app, conn) -> None:
         if conn.execute("SELECT 1 FROM datasets WHERE name = ?", (item["name"],)).fetchone():
             continue
         create_dataset(conn, app.config, item["name"], item["file"], (seed_dir / item["file"]).read_bytes())
-        app.logger.info("Seed : jeu de données %s", item["name"])
+        app.logger.info("Seed: dataset %s", item["name"])

@@ -1,4 +1,4 @@
-"""Erreurs JSON homogènes pour toutes les applications."""
+"""Consistent JSON errors for all applications."""
 from flask import jsonify
 from werkzeug.exceptions import HTTPException
 
@@ -39,5 +39,5 @@ def register_error_handlers(app):
 
     @app.errorhandler(Exception)
     def handle_unexpected(err):
-        app.logger.exception("Erreur interne non gérée : %s", err)
-        return _build(500, "internal_error", "Erreur interne du serveur.")
+        app.logger.exception("Unhandled internal error: %s", err)
+        return _build(500, "internal_error", "Internal server error.")

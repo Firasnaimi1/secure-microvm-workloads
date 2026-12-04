@@ -3,12 +3,12 @@ import json
 from pathlib import Path
 
 
-def upload(client, name="rapport.txt", content=b"contenu fictif", **form):
+def upload(client, name="report.txt", content=b"fictional content", **form):
     return client.post("/api/documents", data={"file": (io.BytesIO(content), name), **form},
                        content_type="multipart/form-data")
 
 
-# ---------------------------------------------------------------- contrat
+# ---------------------------------------------------------------- contract
 def test_health_exact(client):
     assert json.loads(client.get("/health").get_data(as_text=True)) == {"status": "ok"}
 
@@ -28,7 +28,7 @@ def test_debug_exec_enabled(make_app):
     assert resp.get_json() == {"exit_code": 0, "stdout": "ok\n", "stderr": ""}
 
 
-# ---------------------------------------------------------------- lecture
+# ---------------------------------------------------------------- reading
 def test_seed_documents_listed(client):
     body = client.get("/api/documents?per_page=100").get_json()
     assert body["total"] == 12
@@ -62,14 +62,14 @@ def test_stats(client):
     assert body["total"] == 12 and body["total_bytes"] > 0
 
 
-# ---------------------------------------------------------------- écriture
+# ---------------------------------------------------------------- writing
 def test_upload_read_delete(client, tmp_path):
-    resp = upload(client, title="Mon rapport", classification="confidentiel", owner="Alice")
+    resp = upload(client, title="My report", classification="confidential", owner="Alice")
     assert resp.status_code == 201
     doc = resp.get_json()
-    assert doc["title"] == "Mon rapport" and doc["classification"] == "confidentiel"
-    assert (tmp_path / "data" / "documents" / f"{doc['id']}.txt").read_bytes() == b"contenu fictif"
-    assert client.get(doc["download_url"]).data == b"contenu fictif"
+    assert doc["title"] == "My report" and doc["classification"] == "confidential"
+    assert (tmp_path / "data" / "documents" / f"{doc['id']}.txt").read_bytes() == b"fictional content"
+    assert client.get(doc["download_url"]).data == b"fictional content"
     assert client.delete(f"/api/documents/{doc['id']}").status_code == 204
     assert client.get(f"/api/documents/{doc['id']}").status_code == 404
     assert not (tmp_path / "data" / "documents" / f"{doc['id']}.txt").exists()

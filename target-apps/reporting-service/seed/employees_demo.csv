@@ -1,0 +1,121 @@
+employee_id;name;department;age;monthly_salary;hire_date
+E0001;John Jackson;Legal;49;13812;2018-06-24
+E0002;Kathleen Mason;IT;62;10132;2019-11-29
+E0003;Michael Robinson;Logistics;62;21063;2017-06-22
+E0004;Scott Johnson;Human Resources;38;19568;2019-03-11
+E0005;Deanna Smith;Legal;47;6294;2026-07-09
+E0006;Edward Salazar;Human Resources;51;7890;2024-10-09
+E0007;Andrew Strong;Finance;61;12456;2019-03-29
+E0008;Sara Patel;Legal;25;16846;2017-07-09
+E0009;Sylvia Johnson;Human Resources;23;14327;2022-08-31
+E0010;Joseph Wilson;Logistics;47;16944;2016-10-04
+E0011;Valerie Rodriguez;Legal;22;23705;2025-07-28
+E0012;Robert Watson;Legal;25;16067;2012-08-24
+E0013;Michael Spencer;Legal;38;12210;2026-02-04
+E0014;John Daniel;Finance;35;21673;2013-02-21
+E0015;Sandra Osborne;Legal;60;10462;2022-07-01
+E0016;Thomas Smith;Legal;56;20864;2012-12-24
+E0017;Michael Kerr;Legal;28;5332;2017-08-30
+E0018;Theresa Mcmillan;Logistics;60;18149;2017-03-04
+E0019;Jacob Haney;Human Resources;38;14382;2020-03-23
+E0020;Michael Montgomery;Legal;60;14999;2022-09-23
+E0021;Benjamin Barnett;IT;37;20059;2017-11-23
+E0022;Scott Williams;Finance;23;15268;2022-08-07
+E0023;Sara Meza;Legal;56;13000;2026-03-30
+E0024;Martin Hanson;Finance;48;17746;2024-06-21
+E0025;Kevin Rivera;IT;52;16109;2026-11-30
+E0026;Edwin Walker;Legal;54;24421;2022-07-30
+E0027;Marvin Brewer;Legal;44;7614;2024-10-22
+E0028;Francis Vang;Legal;41;22899;2019-01-10
+E0029;Stephanie Roberts;IT;53;23423;2016-06-29
+E0030;Derek Higgins;Logistics;33;6457;2012-02-13
+E0031;Derek Obrien;Finance;58;19114;2012-09-09
+E0032;Jaclyn Boyd;Finance;33;6110;2017-12-10
+E0033;Nicole Ayala;Logistics;62;22456;2024-10-08
+E0034;Joseph Morris;Legal;48;23797;2025-01-24
+E0035;Zachary Lara;Human Resources;37;21311;2019-02-04
+E0036;Deborah Newman;IT;29;5219;2018-09-16
+E0037;Jacob Conner;IT;58;21961;2012-04-24
+E0038;Michael Moore;Logistics;53;18356;2022-12-15
+E0039;Marc Barrett;IT;23;10769;2022-12-03
+E0040;Daniel Jones;Logistics;30;10476;2022-05-03
+E0041;Angela Hill;IT;53;5553;2023-09-20
+E0042;Donald Hayes;IT;62;18904;2018-06-27
+E0043;Stephen Peters;Logistics;31;22083;2022-11-14
+E0044;Keith Medina;Human Resources;41;11104;2017-03-02
+E0045;Shannon Nelson;Legal;55;9700;2020-10-05
+E0046;Austin Wilcox;IT;46;10022;2023-01-01
+E0047;Mrs. Veronica Collier;Human Resources;39;12120;2022-05-18
+E0048;Jenny Perez;IT;51;19386;2016-07-10
+E0049;Kevin Foley;Human Resources;49;17613;2018-01-25
+E0050;Monica Huerta;Human Resources;35;10426;2013-10-21
+E0051;Monica Schaefer;Finance;29;19152;2017-11-16
+E0052;Joseph Ellison;Legal;50;19669;2014-05-25
+E0053;Diana Hughes;Logistics;32;7774;2016-12-16
+E0054;Sean Holder;Human Resources;27;17201;2012-02-21
+E0055;Russell Kelley;Finance;40;14812;2014-02-08
+E0056;Evelyn Tran;Legal;60;17914;2025-09-05
+E0057;Jacob Garrett;Legal;30;16499;2024-11-27
+E0058;Megan Nichols;Finance;26;22425;2026-01-21
+E0059;Mr. Johnny King;Logistics;58;6159;2021-09-14
+E0060;Jennifer Estrada;Finance;35;10515;2020-04-04
+E0061;Kimberly Valenzuela;IT;30;19159;2017-10-16
+E0062;Gerald Patterson;Legal;54;18654;2024-08-25
+E0063;Vincent Carter;Logistics;32;10451;2020-12-04
+E0064;Ryan Small;Legal;27;12209;2023-11-05
+E0065;Michele Graves;Logistics;34;8890;2018-11-30
+E0066;Joshua Cummings MD;Finance;58;13949;2015-02-13
+E0067;Steven Green;Legal;27;17170;2017-02-04
+E0068;Jordan Burns;IT;30;17255;2016-05-08
+E0069;Tara Russell;Finance;61;10931;2016-08-29
+E0070;Curtis Smith;IT;53;14637;2021-07-25
+E0071;Christopher Taylor;Finance;43;17624;2012-11-07
+E0072;Gabriel Peterson;Human Resources;53;23646;2017-03-30
+E0073;Karen Vasquez;Logistics;34;20386;2020-07-17
+E0074;Rebecca Benson;IT;53;18244;2017-12-03
+E0075;Brandon Rodriguez;Finance;40;15690;2026-08-05
+E0076;Steven White;Finance;49;6132;2022-04-28
+E0077;Nicolas Schmidt;Legal;38;15307;2014-04-25
+E0078;Troy Brennan;IT;26;7544;2016-09-11
+E0079;Caleb Simon;Human Resources;45;14403;2015-07-10
+E0080;Bryan Nguyen;Legal;24;23766;2015-06-19
+E0081;Mr. Colin Sullivan DDS;Legal;45;22470;2025-04-20
+E0082;Elizabeth Jones;Human Resources;43;6507;2019-11-16
+E0083;Danny Martin;IT;51;13795;2024-10-12
+E0084;Chad Andersen;Logistics;42;8776;2024-12-23
+E0085;Stacy Freeman;Human Resources;56;8833;2013-11-17
+E0086;Nicholas Nelson;IT;29;11784;2026-10-20
+E0087;Alexis Walker;Finance;26;17218;2012-08-05
+E0088;Jennifer Thompson;Legal;24;13448;2014-08-23
+E0089;Timothy Carey;IT;57;11494;2026-01-16
+E0090;Elijah Lewis;Legal;54;7348;2017-08-26
+E0091;Sierra Hunt;Logistics;43;18793;2024-11-28
+E0092;Jordan Walsh;IT;22;7306;2023-10-05
+E0093;Felicia Wells;IT;29;23859;2026-10-04
+E0094;Dorothy Harrington;Human Resources;40;13617;2017-06-22
+E0095;Janet Jackson;Human Resources;46;7116;2022-12-27
+E0096;William Cox;Human Resources;28;16626;2014-06-21
+E0097;Nathan Evans;Legal;44;13104;2014-05-08
+E0098;Steve Miller;Logistics;62;9388;2023-06-18
+E0099;Stacey Hughes;IT;25;10628;2018-08-14
+E0100;Lori Kidd;Human Resources;40;23728;2021-02-16
+E0101;Steven Francis;IT;62;24998;2012-12-06
+E0102;Robert Williams;Finance;26;23025;2024-01-13
+E0103;Joshua Hampton;Logistics;61;6936;2017-12-11
+E0104;Elizabeth Smith;Human Resources;59;24784;2017-10-21
+E0105;Robert Dixon;Human Resources;37;7480;2012-10-15
+E0106;Ryan Johnson;Human Resources;33;12243;2013-01-31
+E0107;James Oneill;Legal;62;12545;2017-07-03
+E0108;Christopher Jackson;Finance;46;23555;2026-05-05
+E0109;Joshua Zuniga;Legal;58;15448;2012-09-28
+E0110;Carolyn Ross;IT;48;22188;2017-10-04
+E0111;Robert Stone;Human Resources;40;9625;2020-10-21
+E0112;David Pratt;Human Resources;51;14944;2015-06-24
+E0113;Willie Kirk;Human Resources;54;5378;2021-12-30
+E0114;April Coleman;Human Resources;59;13751;2022-06-03
+E0115;Robert Wood;Logistics;54;6480;2015-11-23
+E0116;Emily Conley;Legal;45;16972;2025-06-07
+E0117;Jonathan Parker;Logistics;44;19330;2017-11-16
+E0118;Tyler Cunningham;Finance;42;10939;2025-08-13
+E0119;Heather Walters;Logistics;39;15588;2024-06-10
+E0120;Carol Merritt;Legal;26;22065;2021-02-09

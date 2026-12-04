@@ -1,4 +1,4 @@
-"""Journaux vers la sortie standard uniquement."""
+"""Logs to standard output only."""
 import logging
 import sys
 
@@ -9,6 +9,6 @@ def setup_logging(app, level: str = "INFO") -> None:
     root = logging.getLogger()
     root.handlers[:] = [handler]
     root.setLevel(getattr(logging, level, logging.INFO))
-    # Flask ajoute un handler stderr par défaut : on le retire (tout part sur stdout).
+    # Flask adds a default stderr handler: remove it (everything goes to stdout).
     app.logger.handlers.clear()
     app.logger.propagate = True

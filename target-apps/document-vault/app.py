@@ -1,6 +1,6 @@
-"""document-vault — dépôt de documents confidentiels fictifs (port 8002).
+"""document-vault — fictional confidential document repository (port 8002).
 
-Lancement : python app.py   |   gunicorn "app:create_app()"
+Run: python app.py   |   gunicorn "app:create_app()"
 """
 from flask import Flask
 

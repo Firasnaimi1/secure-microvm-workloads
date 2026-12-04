@@ -1,4 +1,4 @@
-"""Validation des données citoyen."""
+"""Citizen data validation."""
 import re
 from datetime import date
 
@@ -17,43 +17,43 @@ def validate_citizen(payload: dict, partial: bool = False) -> dict:
     allowed = set(REQUIRED) | set(OPTIONAL)
     for key in payload:
         if key not in allowed:
-            errors[key] = "champ inconnu"
+            errors[key] = "unknown field"
 
     clean: dict = {}
     for field in REQUIRED + OPTIONAL:
         if field not in payload:
             if not partial and field in REQUIRED:
-                errors[field] = "champ obligatoire"
+                errors[field] = "required field"
             continue
         value = payload[field]
         if value is None and field in OPTIONAL:
             clean[field] = None
             continue
         if not isinstance(value, str) or not value.strip():
-            errors[field] = "chaîne non vide attendue"
+            errors[field] = "non-empty string expected"
             continue
         value = value.strip()
         if len(value) > _MAX_LEN.get(field, 200):
-            errors[field] = f"longueur maximale {_MAX_LEN.get(field, 200)}"
+            errors[field] = f"maximum length {_MAX_LEN.get(field, 200)}"
         elif field == "national_id":
             value = value.upper()
             if not _NATIONAL_ID.match(value):
-                errors[field] = "format attendu : 1-2 lettres + 5-6 chiffres (ex. AB123456)"
+                errors[field] = "expected format: 1-2 letters + 5-6 digits (e.g. AB123456)"
         elif field == "birth_date":
             try:
                 if date.fromisoformat(value) > date.today():
-                    errors[field] = "date dans le futur"
+                    errors[field] = "date in the future"
             except ValueError:
-                errors[field] = "format attendu : AAAA-MM-JJ"
+                errors[field] = "expected format: YYYY-MM-DD"
         elif field == "email" and not _EMAIL.match(value):
-            errors[field] = "adresse e-mail invalide"
+            errors[field] = "invalid email address"
         elif field == "phone" and not _PHONE.match(value):
-            errors[field] = "numéro de téléphone invalide"
+            errors[field] = "invalid phone number"
         if field not in errors:
             clean[field] = value
 
     if partial and not payload and not errors:
-        errors["_body"] = "aucun champ à modifier"
+        errors["_body"] = "no fields to update"
     if errors:
-        raise ApiError(422, "validation_error", "Données invalides.", details=errors)
+        raise ApiError(422, "validation_error", "Invalid data.", details=errors)
     return clean

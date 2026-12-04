@@ -1,5 +1,5 @@
-"""SQLite (/data/reporting.db) : métadonnées des jeux de données et des rapports.
-Les CSV importés vivent dans /data/imports, les rapports générés dans /data/reports."""
+"""SQLite (/data/reporting.db): metadata for datasets and reports.
+Imported CSVs live in /data/imports, generated reports in /data/reports."""
 import sqlite3
 from pathlib import Path
 

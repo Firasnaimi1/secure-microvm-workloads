@@ -1,4 +1,4 @@
-"""Statistiques par colonne et agrégations (bibliothèque standard uniquement)."""
+"""Column-level statistics and aggregations (standard library only)."""
 import math
 import statistics
 from collections import Counter, defaultdict
@@ -50,19 +50,19 @@ def column_stats(columns: list[str], rows: list[list[str]]) -> list[dict]:
 
 def aggregate(columns, rows, group_by: str, func: str, metric: str | None = None) -> dict:
     if group_by not in columns:
-        raise ApiError(400, "invalid_parameter", f"group_by inconnu : {group_by!r}")
+        raise ApiError(400, "invalid_parameter", f"unknown group_by: {group_by!r}")
     if func not in FUNCS:
-        raise ApiError(400, "invalid_parameter", f"func : {', '.join(FUNCS)}")
+        raise ApiError(400, "invalid_parameter", f"func: {', '.join(FUNCS)}")
     if func != "count":
         if metric is None or metric not in columns:
-            raise ApiError(400, "invalid_parameter", "metric (colonne existante) requis pour cette fonction.")
+            raise ApiError(400, "invalid_parameter", "metric (existing column) required for this function.")
     gi = columns.index(group_by)
     mi = columns.index(metric) if metric else None
 
     groups: dict[str, list[float]] = defaultdict(list)
     counts: Counter = Counter()
     for row in rows:
-        key = row[gi].strip() or "(vide)"
+        key = row[gi].strip() or "(empty)"
         counts[key] += 1
         if mi is not None:
             number = to_number(row[mi])

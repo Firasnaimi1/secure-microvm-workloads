@@ -1,4 +1,4 @@
-# document-vault — build depuis ce dossier : docker build -t lab/document-vault document-vault/
+# document-vault — build from this folder: docker build -t lab/document-vault document-vault/
 FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 \
@@ -9,7 +9,7 @@ ENV PYTHONUNBUFFERED=1 \
     PORT=8002 \
     GUNICORN_CMD_ARGS="--bind=0.0.0.0:8002 --workers=1 --threads=4 --timeout=60 --access-logfile=-"
 
-# curl exigé par le contrat (section 11.3) ; python3, sh et coreutils sont déjà dans l'image.
+# curl required by the contract (section 11.3); python3, sh and coreutils are already in the image.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/* \
@@ -21,7 +21,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-# Code en lecture seule pour appuser (propriétaire root) ; seul /data est inscriptible.
+# Code is read-only for appuser (owned by root); only /data is writable.
 COPY . .
 
 USER appuser

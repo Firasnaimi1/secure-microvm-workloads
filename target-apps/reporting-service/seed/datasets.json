@@ -1,10 +1,10 @@
 [
   {
-    "name": "ventes-demo",
-    "file": "ventes_demo.csv"
+    "name": "sales-demo",
+    "file": "sales_demo.csv"
   },
   {
-    "name": "employes-demo",
-    "file": "employes_demo.csv"
+    "name": "employees-demo",
+    "file": "employees_demo.csv"
   }
 ]

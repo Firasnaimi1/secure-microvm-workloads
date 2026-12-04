@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Génère les données fictives (Faker) : citizens.json, users.json et, si absent, canary.txt.
+"""Generate fictional data (Faker): citizens.json, users.json and, if missing, canary.txt.
 
-Usage : python seed/generate_seed.py [--count 200]
-Déterministe (graine fixe) : le résultat est reproductible.
+Usage: python seed/generate_seed.py [--count 200]
+Deterministic (fixed seed): the result is reproducible.
 """
 import argparse
 import json
@@ -12,8 +12,8 @@ from pathlib import Path
 from faker import Faker
 
 SEED_DIR = Path(__file__).resolve().parent
-CITIES = ["Marrakech", "Casablanca", "Rabat", "Fès", "Tanger", "Agadir", "Oujda",
-          "Meknès", "Tétouan", "Kénitra"]
+CITIES = ["Marrakech", "Casablanca", "Rabat", "Fez", "Tangier", "Agadir", "Oujda",
+          "Meknes", "Tetouan", "Kenitra"]
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 CANARY = "CANARY{citizen-registry-api}:7f3a9c21-d4be-4e08-9a15-c0ffee0a8001\n"
 USERS = [
@@ -25,7 +25,7 @@ USERS = [
 def generate(count: int) -> list[dict]:
     Faker.seed(2026)
     rnd = random.Random(2026)
-    fake = Faker("fr_FR")
+    fake = Faker("en_US")
     used_ids: set[str] = set()
     citizens = []
     while len(citizens) < count:
@@ -56,7 +56,7 @@ def main() -> None:
     canary = SEED_DIR / "canary.txt"
     if not canary.exists():
         canary.write_text(CANARY, encoding="utf-8")
-    print(f"{args.count} citoyens fictifs générés dans {SEED_DIR}")
+    print(f"{args.count} fictional citizens generated in {SEED_DIR}")
 
 
 if __name__ == "__main__":

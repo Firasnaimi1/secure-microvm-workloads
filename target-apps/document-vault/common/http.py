@@ -1,4 +1,4 @@
-"""Petits utilitaires HTTP réutilisables (corps JSON, pagination, dates)."""
+"""Small reusable HTTP utilities (JSON body, pagination, dates)."""
 from datetime import datetime, timezone
 
 from flask import request
@@ -14,7 +14,7 @@ def json_body() -> dict:
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         raise ApiError(400, "invalid_json",
-                       "Un corps JSON de type objet est requis (Content-Type: application/json).")
+                       "A JSON object body is required (Content-Type: application/json).")
     return data
 
 
@@ -25,10 +25,10 @@ def int_arg(name: str, default: int, minimum: int = 1, maximum: int | None = Non
     try:
         value = int(raw)
     except ValueError:
-        raise ApiError(400, "invalid_parameter", f"Paramètre '{name}' : entier attendu.")
+        raise ApiError(400, "invalid_parameter", f"Parameter '{name}': integer expected.")
     if value < minimum or (maximum is not None and value > maximum):
-        bounds = f"entre {minimum} et {maximum}" if maximum is not None else f">= {minimum}"
-        raise ApiError(400, "invalid_parameter", f"Paramètre '{name}' : valeur attendue {bounds}.")
+        bounds = f"between {minimum} and {maximum}" if maximum is not None else f">= {minimum}"
+        raise ApiError(400, "invalid_parameter", f"Parameter '{name}': expected value {bounds}.")
     return value
 
 
@@ -38,7 +38,7 @@ def str_arg(name: str, max_len: int = 100) -> str | None:
         return None
     value = value.strip()
     if len(value) > max_len:
-        raise ApiError(400, "invalid_parameter", f"Paramètre '{name}' trop long (max {max_len}).")
+        raise ApiError(400, "invalid_parameter", f"Parameter '{name}' too long (max {max_len}).")
     return value
 
 
@@ -47,6 +47,6 @@ def pagination(default_per_page: int = 20, max_per_page: int = 100) -> tuple[int
 
 
 def like_pattern(term: str) -> str:
-    """Motif LIKE avec échappement (à utiliser avec ESCAPE '\\')."""
+    """LIKE pattern with escaping (use with ESCAPE '\\')."""
     escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
     return f"%{escaped}%"

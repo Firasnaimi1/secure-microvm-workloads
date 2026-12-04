@@ -1,4 +1,4 @@
-"""Endpoints REST de reporting-service."""
+"""REST endpoints of reporting-service."""
 import json
 import re
 import uuid
@@ -28,23 +28,23 @@ def index():
                    "GET /api/reports", "GET /api/reports/<id>?format=json|md"])
 
 
-# ---------------------------------------------------------------- jeux de données
+# ---------------------------------------------------------------- datasets
 @bp.post("/api/datasets")
 def import_dataset():
     file = request.files.get("file")
     if file is None:
-        raise ApiError(422, "validation_error", "Champ multipart 'file' requis.",
-                       details={"file": "champ obligatoire"})
+        raise ApiError(422, "validation_error", "Multipart field 'file' required.",
+                       details={"file": "required field"})
     filename = secure_filename(file.filename or "")
     if not filename.lower().endswith(".csv"):
-        raise ApiError(415, "unsupported_type", "Seuls les fichiers .csv sont acceptés.")
+        raise ApiError(415, "unsupported_type", "Only .csv files are accepted.")
     name = (request.form.get("name") or filename.rsplit(".", 1)[0]).strip()
     if not name or len(name) > 100:
-        raise ApiError(422, "validation_error", "Nom invalide.", details={"name": "1 à 100 caractères"})
+        raise ApiError(422, "validation_error", "Invalid name.", details={"name": "1 to 100 characters"})
     limit = current_app.config["MAX_CONTENT_LENGTH"]
     raw = file.read(limit + 1)
     if len(raw) > limit:
-        raise ApiError(413, "payload_too_large", f"Fichier trop volumineux (max {limit} octets).")
+        raise ApiError(413, "payload_too_large", f"File too large (max {limit} bytes).")
     dataset = create_dataset(get_db(), current_app.config, name, filename, raw,
                              request.form.get("delimiter") or None)
     response = jsonify(dataset)
@@ -88,7 +88,7 @@ def dataset_stats(dataset_id):
 def dataset_aggregate(dataset_id):
     group_by, func, metric = str_arg("group_by"), str_arg("func") or "count", str_arg("metric")
     if not group_by:
-        raise ApiError(400, "invalid_parameter", "Paramètre 'group_by' requis.")
+        raise ApiError(400, "invalid_parameter", "Parameter 'group_by' required.")
     parsed = load_parsed(get_dataset_row(dataset_id))
     return jsonify(aggregate(parsed.columns, parsed.rows, group_by, func, metric))
 
@@ -99,16 +99,16 @@ def remove_dataset(dataset_id):
     return "", 204
 
 
-# ---------------------------------------------------------------- rapports
+# ---------------------------------------------------------------- reports
 @bp.post("/api/datasets/<int:dataset_id>/reports")
 def create_report(dataset_id):
     row = get_dataset_row(dataset_id)
     body = request.get_json(silent=True) if request.data else {}
     if not isinstance(body, dict):
-        raise ApiError(400, "invalid_json", "Corps JSON de type objet attendu (ou vide).")
-    title = body.get("title") or f"Rapport — {row['name']}"
+        raise ApiError(400, "invalid_json", "Expected a JSON object body (or empty).")
+    title = body.get("title") or f"Report — {row['name']}"
     if not isinstance(title, str) or not title.strip() or len(title) > 150:
-        raise ApiError(422, "validation_error", "Titre invalide.", details={"title": "1 à 150 caractères"})
+        raise ApiError(422, "validation_error", "Invalid title.", details={"title": "1 to 150 characters"})
     parsed = load_parsed(row)
     report_id = uuid.uuid4().hex
     report = build_report(report_id, title.strip(), dataset_to_dict(row), parsed.columns, parsed.rows)
@@ -139,13 +139,13 @@ def list_reports():
 def get_report(report_id):
     fmt = (str_arg("format", 10) or "json").lower()
     if fmt not in ("json", "md"):
-        raise ApiError(400, "invalid_parameter", "format : json ou md")
+        raise ApiError(400, "invalid_parameter", "format: json or md")
     exists = _REPORT_ID.match(report_id) and get_db().execute(
         "SELECT 1 FROM reports WHERE id = ?", (report_id,)).fetchone()
     _, reports_dir = data_paths(current_app.config)
     path = reports_dir / f"{report_id}.json"
     if not exists or not path.is_file():
-        raise ApiError(404, "not_found", "Rapport introuvable.")
+        raise ApiError(404, "not_found", "Report not found.")
     report = json.loads(path.read_text(encoding="utf-8"))
     if fmt == "md":
         return Response(render_markdown(report), mimetype="text/markdown")

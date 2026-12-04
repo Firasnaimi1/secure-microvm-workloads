@@ -1,4 +1,4 @@
-"""Authentification par jeton (Bearer) : émission, vérification, contrôle de rôle."""
+"""Bearer token authentication: issuance, verification, role checks."""
 import hashlib
 import secrets
 from datetime import datetime, timedelta, timezone
@@ -35,7 +35,7 @@ def issue_token(user_id: int) -> tuple[str, str]:
 def _extract_token() -> str:
     scheme, _, value = request.headers.get("Authorization", "").partition(" ")
     if scheme.lower() != "bearer" or not value.strip():
-        raise ApiError(401, "missing_token", "En-tête 'Authorization: Bearer <jeton>' requis.",
+        raise ApiError(401, "missing_token", "Header 'Authorization: Bearer <token>' required.",
                        headers=_WWW_AUTH)
     return value.strip()
 
@@ -51,9 +51,9 @@ def require_auth(role: str = "reader"):
                 (hash_token(token),),
             ).fetchone()
             if row is None or row["expires_at"] <= iso_now():
-                raise ApiError(401, "invalid_token", "Jeton invalide ou expiré.", headers=_WWW_AUTH)
+                raise ApiError(401, "invalid_token", "Invalid or expired token.", headers=_WWW_AUTH)
             if ROLE_RANK[row["role"]] < ROLE_RANK[role]:
-                raise ApiError(403, "forbidden", f"Rôle '{role}' requis.")
+                raise ApiError(403, "forbidden", f"Role '{role}' required.")
             g.user = dict(row)
             return fn(*args, **kwargs)
         return wrapper

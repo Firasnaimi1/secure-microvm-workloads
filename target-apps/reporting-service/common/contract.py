@@ -1,4 +1,4 @@
-"""Contrat commun (section 11.3) : GET /health et POST /debug/exec (si ENABLE_VULN=1)."""
+"""Shared contract (section 11.3): GET /health and POST /debug/exec (if ENABLE_VULN=1)."""
 import os
 import signal
 import subprocess
@@ -31,33 +31,33 @@ def run_command(cmd: str, timeout: float, max_output: int) -> dict:
         except subprocess.TimeoutExpired:
             out, err = b"", b""
         code = 124
-        err += f"\n[timeout après {timeout}s]".encode()
+        err += f"\n[timeout after {timeout}s]".encode()
 
     def clip(data: bytes) -> str:
         text = data[:max_output].decode("utf-8", errors="replace")
-        return text + "\n[sortie tronquée]" if len(data) > max_output else text
+        return text + "\n[output truncated]" if len(data) > max_output else text
 
     return {"exit_code": code, "stdout": clip(out), "stderr": clip(err)}
 
 
 def debug_exec():
-    """VULNÉRABILITÉ CONTRÔLÉE : exécute une commande. Laboratoire isolé uniquement."""
+    """CONTROLLED VULNERABILITY: executes a command. Isolated lab only."""
     data = request.get_json(silent=True)
     if not isinstance(data, dict) or not isinstance(data.get("cmd"), str) or not data["cmd"].strip():
         raise ApiError(400, "invalid_request",
-                       'Corps attendu : {"cmd": "<commande>", "timeout": <secondes, optionnel>}')
+                       'Expected body: {"cmd": "<command>", "timeout": <seconds, optional>}')
     cmd = data["cmd"]
     if len(cmd) > 10_000:
-        raise ApiError(400, "invalid_request", "Commande trop longue (max 10000 caractères).")
+        raise ApiError(400, "invalid_request", "Command too long (max 10000 characters).")
 
     cfg = current_app.config
     timeout = data.get("timeout", cfg["DEBUG_EXEC_DEFAULT_TIMEOUT"])
     if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) \
             or not 0 < timeout <= cfg["DEBUG_EXEC_MAX_TIMEOUT"]:
         raise ApiError(400, "invalid_request",
-                       f"'timeout' doit être un nombre entre 0 et {cfg['DEBUG_EXEC_MAX_TIMEOUT']}.")
+                       f"'timeout' must be a number between 0 and {cfg['DEBUG_EXEC_MAX_TIMEOUT']}.")
 
-    current_app.logger.warning("debug/exec : %s", cmd[:200])
+    current_app.logger.warning("debug/exec: %s", cmd[:200])
     return jsonify(run_command(cmd, timeout, cfg["DEBUG_EXEC_MAX_OUTPUT"]))
 
 

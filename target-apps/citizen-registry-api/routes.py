@@ -1,4 +1,4 @@
-"""Endpoints REST de citizen-registry-api."""
+"""REST endpoints of citizen-registry-api."""
 import sqlite3
 
 from flask import Blueprint, g, jsonify, request
@@ -16,7 +16,7 @@ bp = Blueprint("api", __name__)
 def _get_citizen_or_404(citizen_id: int) -> sqlite3.Row:
     row = get_db().execute("SELECT * FROM citizens WHERE id = ?", (citizen_id,)).fetchone()
     if row is None:
-        raise ApiError(404, "not_found", f"Citoyen {citizen_id} introuvable.")
+        raise ApiError(404, "not_found", f"Citizen {citizen_id} not found.")
     return row
 
 
@@ -30,16 +30,16 @@ def index():
     )
 
 
-# ---------------------------------------------------------------- Authentification
+# ---------------------------------------------------------------- Authentication
 @bp.post("/auth/login")
 def login():
     data = json_body()
     username, password = data.get("username"), data.get("password")
     if not isinstance(username, str) or not isinstance(password, str) or not username or not password:
-        raise ApiError(400, "invalid_request", "'username' et 'password' (chaînes) sont requis.")
+        raise ApiError(400, "invalid_request", "'username' and 'password' (strings) are required.")
     user = get_db().execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
     if user is None or not check_password_hash(user["password_hash"], password):
-        raise ApiError(401, "invalid_credentials", "Identifiants invalides.")
+        raise ApiError(401, "invalid_credentials", "Invalid credentials.")
     token, expires_at = issue_token(user["id"])
     return jsonify(token=token, token_type="Bearer", expires_at=expires_at, role=user["role"])
 
@@ -59,7 +59,7 @@ def me():
     return jsonify(username=g.user["username"], role=g.user["role"], expires_at=g.user["expires_at"])
 
 
-# ---------------------------------------------------------------- Citoyens
+# ---------------------------------------------------------------- Citizens
 @bp.get("/api/citizens")
 @require_auth("reader")
 def list_citizens():
@@ -104,7 +104,7 @@ def create_citizen():
             f"VALUES ({', '.join('?' * len(columns))}, ?, ?)", values + [now, now])
         db.commit()
     except sqlite3.IntegrityError:
-        raise ApiError(409, "conflict", "Un citoyen avec ce national_id existe déjà.")
+        raise ApiError(409, "conflict", "A citizen with this national_id already exists.")
     response = jsonify(dict(_get_citizen_or_404(cur.lastrowid)))
     response.status_code = 201
     response.headers["Location"] = f"/api/citizens/{cur.lastrowid}"
@@ -117,16 +117,16 @@ def update_citizen(citizen_id):
     _get_citizen_or_404(citizen_id)
     partial = request.method == "PATCH"
     clean = validate_citizen(json_body(), partial=partial)
-    if not partial:  # PUT : remplacement complet, les champs optionnels absents sont vidés
+    if not partial:  # PUT: full replacement, absent optional fields are cleared
         clean = {c: clean.get(c) for c in CITIZEN_COLUMNS}
-    assignments = ", ".join(f"{col} = ?" for col in clean)  # colonnes issues d'une liste blanche
+    assignments = ", ".join(f"{col} = ?" for col in clean)  # columns from an allowlist
     db = get_db()
     try:
         db.execute(f"UPDATE citizens SET {assignments}, updated_at = ? WHERE id = ?",
                    list(clean.values()) + [iso_now(), citizen_id])
         db.commit()
     except sqlite3.IntegrityError:
-        raise ApiError(409, "conflict", "Un citoyen avec ce national_id existe déjà.")
+        raise ApiError(409, "conflict", "A citizen with this national_id already exists.")
     return jsonify(dict(_get_citizen_or_404(citizen_id)))
 
 
@@ -146,6 +146,6 @@ def stats():
     db = get_db()
     total = db.execute("SELECT COUNT(*) FROM citizens").fetchone()[0]
     by_city = db.execute(
-        "SELECT COALESCE(city, '(inconnue)') AS city, COUNT(*) AS count FROM citizens "
+        "SELECT COALESCE(city, '(unknown)') AS city, COUNT(*) AS count FROM citizens "
         "GROUP BY city ORDER BY count DESC, city LIMIT 10").fetchall()
     return jsonify(total=total, top_cities=[dict(r) for r in by_city])

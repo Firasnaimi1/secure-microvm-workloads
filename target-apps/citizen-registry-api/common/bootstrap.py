@@ -1,4 +1,4 @@
-"""Initialisation commune d'une application : logs, erreurs, /data, contrat."""
+"""Shared application initialization: logging, errors, /data, contract."""
 import time
 
 from flask import g, request
@@ -30,4 +30,4 @@ def init_common(app) -> None:
 
     register_contract(app)
     if app.config["ENABLE_VULN"]:
-        app.logger.warning("ENABLE_VULN=1 : POST /debug/exec est ACTIF (laboratoire isolé uniquement)")
+        app.logger.warning("ENABLE_VULN=1: POST /debug/exec is ACTIVE (isolated lab only)")

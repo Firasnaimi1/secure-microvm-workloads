@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Génère les documents fictifs (Faker) : seed/documents/*.txt, documents.json, canary.txt si absent.
+"""Generate fictional documents (Faker): seed/documents/*.txt, documents.json, canary.txt if missing.
 
-Usage : python seed/generate_seed.py [--count 12]
-Déterministe (graine fixe).
+Usage: python seed/generate_seed.py [--count 12]
+Deterministic (fixed seed).
 """
 import argparse
 import hashlib
@@ -15,24 +15,24 @@ from faker import Faker
 
 SEED_DIR = Path(__file__).resolve().parent
 CANARY = "CANARY{document-vault}:b81e5d30-9c47-4f12-8a6e-c0ffee0a8002\n"
-KINDS = ["Note de service", "Rapport d'audit", "Compte rendu de réunion", "Dossier administratif",
-         "Courrier officiel", "Procédure interne"]
-CLASSES = ["public", "interne", "confidentiel", "secret"]
+KINDS = ["Service note", "Audit report", "Meeting minutes", "Administrative file",
+         "Official letter", "Internal procedure"]
+CLASSES = ["public", "internal", "confidential", "secret"]
 
 
 def generate(count: int) -> list[dict]:
     Faker.seed(2026)
     rnd = random.Random(2026)
-    fake = Faker("fr_FR")
+    fake = Faker("en_US")
     out_dir = SEED_DIR / "documents"
     out_dir.mkdir(exist_ok=True)
     docs = []
     for i in range(1, count + 1):
         kind = rnd.choice(KINDS)
         classification = rnd.choice(CLASSES)
-        title = f"{kind} n°{i:03d} — {fake.company()}"
-        body = (f"{title}\nClassification : {classification.upper()}\n"
-                f"Auteur : {fake.name()}\nDate : {fake.date_between('-2y', 'today').isoformat()}\n\n"
+        title = f"{kind} No. {i:03d} — {fake.company()}"
+        body = (f"{title}\nClassification: {classification.upper()}\n"
+                f"Author: {fake.name()}\nDate: {fake.date_between('-2y', 'today').isoformat()}\n\n"
                 + "\n\n".join(fake.paragraph(nb_sentences=6) for _ in range(rnd.randint(3, 6))) + "\n")
         source = f"doc_{i:03d}.txt"
         data = body.encode("utf-8")
@@ -56,7 +56,7 @@ def main() -> None:
     canary = SEED_DIR / "canary.txt"
     if not canary.exists():
         canary.write_text(CANARY, encoding="utf-8")
-    print(f"{args.count} documents fictifs générés dans {SEED_DIR}")
+    print(f"{args.count} fictional documents generated in {SEED_DIR}")
 
 
 if __name__ == "__main__":

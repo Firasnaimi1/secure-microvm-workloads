@@ -7,7 +7,7 @@ NEW = {"national_id": "ZZ123456", "first_name": "Test", "last_name": "Lab",
        "birth_date": "1990-05-17", "email": "test.lab@example.org", "city": "Marrakech"}
 
 
-# ---------------------------------------------------------------- contrat
+# ---------------------------------------------------------------- contract
 def test_health_exact(client):
     resp = client.get("/health")
     assert resp.status_code == 200
@@ -45,7 +45,7 @@ def test_enable_vuln_only_exact_one(make_app):
     assert c.post("/debug/exec", json={"cmd": "id"}).status_code == 404
 
 
-# ---------------------------------------------------------------- authentification
+# ---------------------------------------------------------------- authentication
 def test_login_bad_credentials(client):
     assert client.post("/auth/login", json={"username": "admin", "password": "x"}).status_code == 401
     assert client.post("/auth/login", json={"username": "admin"}).status_code == 400
@@ -70,7 +70,7 @@ def test_reader_cannot_write(client, reader):
     assert client.delete("/api/citizens/1", headers=reader).status_code == 403
 
 
-# ---------------------------------------------------------------- lecture
+# ---------------------------------------------------------------- reading
 def test_list_and_pagination(client, reader):
     body = client.get("/api/citizens?per_page=5&page=2", headers=reader).get_json()
     assert body["total"] == 200 and len(body["items"]) == 5 and body["page"] == 2
@@ -84,7 +84,7 @@ def test_search_and_filter(client, reader):
     assert body["total"] == 1
     body = client.get("/api/citizens?city=Marrakech", headers=reader).get_json()
     assert body["total"] > 0 and all(i["city"] == "Marrakech" for i in body["items"])
-    # caractères spéciaux : pas d'injection, pas de joker
+    # special characters: no injection, no wildcard
     assert client.get("/api/citizens?q=%25", headers=reader).get_json()["total"] == 0
     assert client.get("/api/citizens?q=' OR 1=1 --", headers=reader).get_json()["total"] == 0
 
@@ -100,7 +100,7 @@ def test_stats(client, reader):
     assert body["total"] == 200 and body["top_cities"]
 
 
-# ---------------------------------------------------------------- écriture
+# ---------------------------------------------------------------- writing
 def test_create_read_update_delete(client, admin):
     resp = client.post("/api/citizens", json=NEW, headers=admin)
     assert resp.status_code == 201
@@ -111,8 +111,8 @@ def test_create_read_update_delete(client, admin):
     patched = client.patch(f"/api/citizens/{cid}", json={"city": "Rabat"}, headers=admin)
     assert patched.get_json()["city"] == "Rabat" and patched.get_json()["last_name"] == "Lab"
 
-    put = client.put(f"/api/citizens/{cid}", json={**NEW, "city": "Fès"}, headers=admin)
-    assert put.get_json()["city"] == "Fès"
+    put = client.put(f"/api/citizens/{cid}", json={**NEW, "city": "Fez"}, headers=admin)
+    assert put.get_json()["city"] == "Fez"
     assert client.put(f"/api/citizens/{cid}", json={"city": "x"}, headers=admin).status_code == 422
 
     assert client.delete(f"/api/citizens/{cid}", headers=admin).status_code == 204
@@ -136,7 +136,7 @@ def test_duplicate_national_id(client, admin):
 def test_seed_is_idempotent(make_app):
     app = make_app()
     from database import init_db
-    init_db(app)  # relance : ne doit pas dupliquer
+    init_db(app)  # rerun: must not duplicate
     c = app.test_client()
     h = login(c, "reader", "Reader#Lab2026")
     assert c.get("/api/stats", headers=h).get_json()["total"] == 200

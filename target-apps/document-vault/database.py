@@ -1,4 +1,4 @@
-"""SQLite (/data/vault.db) pour les métadonnées ; les fichiers vivent dans /data/documents."""
+"""SQLite (/data/vault.db) for metadata; files live in /data/documents."""
 import shutil
 import sqlite3
 from pathlib import Path
@@ -54,7 +54,7 @@ def close_db(_exc=None) -> None:
 
 
 def init_db(app) -> None:
-    """Crée le schéma et charge les documents fictifs de seed/ (idempotent)."""
+    """Create the schema and load the fictional documents from seed/ (idempotent)."""
     target = docs_dir(app.config)
     target.mkdir(parents=True, exist_ok=True)
     conn = _connect(_db_file(app.config))
@@ -72,6 +72,6 @@ def init_db(app) -> None:
             loaded += 1
         conn.commit()
         if loaded:
-            app.logger.info("Seed : %d documents fictifs", loaded)
+            app.logger.info("Seed: %d fictional documents", loaded)
     finally:
         conn.close()

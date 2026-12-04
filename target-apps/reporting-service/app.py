@@ -1,6 +1,6 @@
-"""reporting-service — import CSV, statistiques et rapports (port 8003).
+"""reporting-service — CSV import, statistics and reports (port 8003).
 
-Lancement : python app.py   |   gunicorn "app:create_app()"
+Run: python app.py   |   gunicorn "app:create_app()"
 """
 from flask import Flask
 

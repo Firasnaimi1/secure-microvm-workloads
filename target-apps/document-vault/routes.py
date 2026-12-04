@@ -1,4 +1,4 @@
-"""Endpoints REST de document-vault."""
+"""REST endpoints of document-vault."""
 import os
 
 from flask import Blueprint, current_app, jsonify, request, send_file
@@ -15,7 +15,7 @@ bp = Blueprint("api", __name__)
 
 def _public(row) -> dict:
     doc = dict(row)
-    doc.pop("stored_name", None)  # détail interne, jamais exposé
+    doc.pop("stored_name", None)  # internal detail, never exposed
     doc["download_url"] = f"/api/documents/{doc['id']}/download"
     return doc
 
@@ -24,7 +24,7 @@ def _get_or_404(doc_id: str):
     row = get_db().execute("SELECT * FROM documents WHERE id = ?", (doc_id,)).fetchone() \
         if valid_doc_id(doc_id) else None
     if row is None:
-        raise ApiError(404, "not_found", "Document introuvable.")
+        raise ApiError(404, "not_found", "Document not found.")
     return row
 
 
@@ -46,7 +46,7 @@ def list_documents():
     where, params = [], []
     if classification:
         if classification not in CLASSIFICATIONS:
-            raise ApiError(400, "invalid_parameter", f"classification : {', '.join(CLASSIFICATIONS)}")
+            raise ApiError(400, "invalid_parameter", f"classification: {', '.join(CLASSIFICATIONS)}")
         where.append("classification = ?")
         params.append(classification)
     if q:
@@ -64,8 +64,8 @@ def list_documents():
 def upload_document():
     file = request.files.get("file")
     if file is None:
-        raise ApiError(422, "validation_error", "Champ multipart 'file' requis.",
-                       details={"file": "champ obligatoire"})
+        raise ApiError(422, "validation_error", "Multipart field 'file' required.",
+                       details={"file": "required field"})
     meta = validate_metadata(request.form, default_title=(file.filename or "").rsplit(".", 1)[0])
     stored = save_upload(file)
     record = {**stored, **meta, "created_at": iso_now()}
@@ -75,7 +75,7 @@ def upload_document():
                    tuple(record[c] for c in COLUMNS))
         db.commit()
     except Exception:
-        safe_path(stored["stored_name"]).unlink(missing_ok=True)  # pas de fichier orphelin
+        safe_path(stored["stored_name"]).unlink(missing_ok=True)  # no orphaned file
         raise
     response = jsonify(_public(_get_or_404(record["id"])))
     response.status_code = 201
@@ -93,7 +93,7 @@ def download_document(doc_id):
     row = _get_or_404(doc_id)
     path = safe_path(row["stored_name"])
     if not path.is_file():
-        raise ApiError(404, "not_found", "Fichier absent du stockage.")
+        raise ApiError(404, "not_found", "File missing from storage.")
     return send_file(path, mimetype=row["mime_type"], as_attachment=True,
                      download_name=row["original_filename"])
 

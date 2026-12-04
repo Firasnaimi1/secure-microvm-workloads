@@ -1,4 +1,4 @@
-"""Accès SQLite (/data/registry.db) et chargement des données fictives."""
+"""SQLite access (/data/registry.db) and loading of fictional data."""
 import sqlite3
 from pathlib import Path
 
@@ -67,7 +67,7 @@ def close_db(_exc=None) -> None:
 
 
 def init_db(app) -> None:
-    """Crée le schéma puis charge seed/ si les tables sont vides (idempotent)."""
+    """Create the schema, then load seed/ if the tables are empty (idempotent)."""
     conn = _connect(_db_file(app.config))
     try:
         conn.executescript(SCHEMA)
@@ -81,7 +81,7 @@ def init_db(app) -> None:
                 [(u["username"], generate_password_hash(u["password"], method="pbkdf2:sha256"),
                   u["role"]) for u in users],
             )
-            app.logger.info("Seed : %d utilisateurs", len(users))
+            app.logger.info("Seed: %d users", len(users))
 
         if conn.execute("SELECT COUNT(*) FROM citizens").fetchone()[0] == 0:
             citizens = load_json(seed_dir / "citizens.json")
@@ -90,7 +90,7 @@ def init_db(app) -> None:
                 f"VALUES ({', '.join('?' * len(CITIZEN_COLUMNS))}, ?, ?)",
                 [tuple(c[k] for k in CITIZEN_COLUMNS) + (now, now) for c in citizens],
             )
-            app.logger.info("Seed : %d citoyens fictifs", len(citizens))
+            app.logger.info("Seed: %d fictional citizens", len(citizens))
         conn.commit()
     finally:
         conn.close()
