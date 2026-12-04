@@ -1,0 +1,10 @@
+[
+  {
+    "name": "ventes-demo",
+    "file": "ventes_demo.csv"
+  },
+  {
+    "name": "employes-demo",
+    "file": "employes_demo.csv"
+  }
+]

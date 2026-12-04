@@ -1,0 +1,501 @@
+id_vente,date,region,produit,quantite,prix_unitaire,client
+V00001,2026-01-14,Rabat-Salé-Kénitra,Clavier,17,27.26,Caroline de la Brunel
+V00002,2026-07-17,Marrakech-Safi,Casque,8,43.16,Victoire Hamel
+V00003,2026-09-10,Souss-Massa,Station d'accueil,14,89.82,Isabelle Bernard
+V00004,2026-07-14,Tanger-Tétouan,Station d'accueil,19,84.0,Guy Perrin
+V00005,2026-05-15,Souss-Massa,Clavier,3,23.05,Margaux Lacroix
+V00006,2026-04-26,Tanger-Tétouan,Clavier,1,26.57,Martine Mallet
+V00007,2026-12-02,Tanger-Tétouan,Casque,11,37.68,Astrid Le Blanc
+V00008,2026-06-24,Rabat-Salé-Kénitra,Écran 24 pouces,12,148.54,Guy Albert de la Imbert
+V00009,2026-08-16,Souss-Massa,Casque,3,41.78,Marcelle-Alexandrie Lacombe
+V00010,2026-04-15,Souss-Massa,Clavier,18,23.96,Pauline Robin
+V00011,2026-04-26,Casablanca-Settat,Câble réseau,19,3.85,Zoé-Céline Lamy
+V00012,2026-06-05,Rabat-Salé-Kénitra,Casque,12,39.69,Victoire Chauvin Le De Oliveira
+V00013,2026-06-26,Tanger-Tétouan,Clavier,19,25.27,Alexandrie Bruneau
+V00014,2026-02-22,Tanger-Tétouan,Clavier,17,26.51,André Fischer
+V00015,2026-06-11,Tanger-Tétouan,Station d'accueil,13,92.08,Thierry Gilbert
+V00016,2026-05-23,Tanger-Tétouan,Écran 24 pouces,19,151.93,Henriette Rivière
+V00017,2026-07-19,Souss-Massa,Câble réseau,17,4.24,Sylvie Delannoy
+V00018,2026-11-07,Casablanca-Settat,Station d'accueil,5,90.41,Jeannine Vaillant-Maréchal
+V00019,2026-08-04,Souss-Massa,Casque,4,41.74,Robert Jourdan du Maréchal
+V00020,2026-05-09,Tanger-Tétouan,Câble réseau,5,3.99,Grégoire Petit de Gérard
+V00021,2026-07-29,Marrakech-Safi,Souris,15,12.94,Suzanne Barbe du Alves
+V00022,2026-11-04,Souss-Massa,Casque,9,40.48,Patrick-Nicolas Gros
+V00023,2026-09-08,Rabat-Salé-Kénitra,Casque,18,42.4,Renée Pascal
+V00024,2026-08-01,Tanger-Tétouan,Station d'accueil,13,83.86,William Prévost
+V00025,2026-05-18,Rabat-Salé-Kénitra,Écran 24 pouces,1,126.93,Matthieu Lagarde
+V00026,2026-08-21,Souss-Massa,Casque,15,42.43,Josette du Vidal
+V00027,2026-11-21,Rabat-Salé-Kénitra,Câble réseau,7,3.81,Anouk Delahaye
+V00028,2026-03-09,Tanger-Tétouan,Câble réseau,17,4.21,Michèle Pereira
+V00029,2026-02-11,Tanger-Tétouan,Câble réseau,18,4.13,Claudine Lebreton
+V00030,2026-11-02,Rabat-Salé-Kénitra,Clavier,11,24.79,Adrien Sauvage
+V00031,2026-07-02,Tanger-Tétouan,Clavier,17,23.79,Thibault Philippe
+V00032,2026-03-02,Tanger-Tétouan,Souris,16,13.6,Amélie Hamel Le Laroche
+V00033,2026-09-05,Rabat-Salé-Kénitra,Casque,16,38.96,Colette Thomas
+V00034,2026-03-26,Tanger-Tétouan,Souris,5,12.37,Victoire-Christiane Morvan
+V00035,2026-02-21,Marrakech-Safi,Clavier,1,24.76,Christelle-Claude Charpentier
+V00036,2026-01-01,Marrakech-Safi,Station d'accueil,20,89.99,Daniel Coste
+V00037,2026-03-23,Marrakech-Safi,Souris,20,11.36,Nath Gérard
+V00038,2026-06-10,Rabat-Salé-Kénitra,Station d'accueil,12,79.13,Laurent de Gautier
+V00039,2026-04-23,Souss-Massa,Écran 24 pouces,19,147.55,André Perrot
+V00040,2026-07-26,Casablanca-Settat,Câble réseau,18,3.78,Alexandre Gros
+V00041,2026-05-25,Casablanca-Settat,Station d'accueil,20,91.39,Maurice Germain de Mahe
+V00042,2026-11-14,Rabat-Salé-Kénitra,Station d'accueil,3,83.6,Denise-Colette Maury
+V00043,2026-06-10,Casablanca-Settat,Souris,19,12.02,Maggie Albert
+V00044,2026-07-08,Tanger-Tétouan,Câble réseau,5,4.02,Robert Alexandre
+V00045,2025-12-14,Tanger-Tétouan,Souris,1,13.65,Alphonse Jourdan
+V00046,2026-06-19,Marrakech-Safi,Câble réseau,2,4.27,Maurice Faivre
+V00047,2026-07-24,Rabat-Salé-Kénitra,Casque,1,36.2,Aimée Dumont
+V00048,2026-07-26,Rabat-Salé-Kénitra,Câble réseau,10,3.96,Raymond de la Renard
+V00049,2026-08-01,Tanger-Tétouan,Clavier,15,25.36,Léon Maillard
+V00050,2026-05-06,Casablanca-Settat,Souris,19,12.55,Audrey Jacob
+V00051,2026-03-23,Souss-Massa,Câble réseau,11,3.97,Diane Charles
+V00052,2026-05-20,Marrakech-Safi,Souris,18,12.25,Louise Bigot
+V00053,2026-02-04,Casablanca-Settat,Souris,2,12.87,Valérie du Mathieu
+V00054,2026-06-12,Tanger-Tétouan,Clavier,7,24.92,Laure de Benoit
+V00055,2026-02-24,Marrakech-Safi,Casque,5,41.17,Michel Imbert
+V00056,2026-04-01,Souss-Massa,Souris,5,11.65,Édith Michel-Benard
+V00057,2026-10-07,Tanger-Tétouan,Souris,9,12.31,Gabrielle Masson
+V00058,2026-07-17,Marrakech-Safi,Câble réseau,13,3.84,Roger-Roland Foucher
+V00059,2026-02-18,Casablanca-Settat,Écran 24 pouces,9,138.99,Roland Royer de la Roussel
+V00060,2026-09-14,Rabat-Salé-Kénitra,Câble réseau,15,3.74,Martin Picard
+V00061,2026-01-09,Tanger-Tétouan,Station d'accueil,15,78.54,Joseph Mace
+V00062,2026-09-21,Rabat-Salé-Kénitra,Station d'accueil,4,90.91,Philippe Bouvier
+V00063,2026-03-13,Marrakech-Safi,Souris,3,13.45,William Gomes
+V00064,2026-01-30,Rabat-Salé-Kénitra,Casque,14,40.36,Arthur-Aimé Bouchet
+V00065,2026-10-15,Casablanca-Settat,Casque,1,38.82,Marc-Aimé Boyer
+V00066,2026-01-06,Rabat-Salé-Kénitra,Souris,18,12.97,Honoré Rivière
+V00067,2026-01-05,Casablanca-Settat,Station d'accueil,4,87.05,Marine Gomes-Valette
+V00068,2026-05-17,Souss-Massa,Écran 24 pouces,19,146.47,Alex Antoine Le Raynaud
+V00069,2026-02-18,Rabat-Salé-Kénitra,Station d'accueil,19,81.06,Pénélope Labbé
+V00070,2026-10-19,Casablanca-Settat,Station d'accueil,4,89.79,Camille Bazin
+V00071,2026-11-23,Tanger-Tétouan,Clavier,6,23.03,Léon-William Hamon
+V00072,2025-12-23,Rabat-Salé-Kénitra,Clavier,6,25.73,Alexandrie Carre
+V00073,2026-08-13,Souss-Massa,Clavier,11,23.88,Charles Léger du Julien
+V00074,2026-07-04,Rabat-Salé-Kénitra,Clavier,11,23.31,Richard Le Goff
+V00075,2026-02-12,Marrakech-Safi,Écran 24 pouces,1,137.53,Bertrand Goncalves
+V00076,2026-07-16,Tanger-Tétouan,Écran 24 pouces,1,127.6,Alfred Marchand
+V00077,2026-06-11,Marrakech-Safi,Souris,10,11.56,Madeleine Leroy du Delorme
+V00078,2026-01-17,Souss-Massa,Casque,19,43.9,Nathalie Hoareau
+V00079,2026-02-27,Rabat-Salé-Kénitra,Écran 24 pouces,15,143.0,Geneviève Becker
+V00080,2026-01-16,Souss-Massa,Casque,2,43.4,Alix Peltier-Wagner
+V00081,2026-11-09,Souss-Massa,Écran 24 pouces,7,142.63,Nicole Adam-Caron
+V00082,2026-02-23,Marrakech-Safi,Câble réseau,12,4.29,Guillaume Allard
+V00083,2026-05-26,Rabat-Salé-Kénitra,Casque,13,38.34,Hugues-Daniel Toussaint
+V00084,2026-07-07,Marrakech-Safi,Écran 24 pouces,14,150.6,Robert Morel
+V00085,2026-07-27,Rabat-Salé-Kénitra,Écran 24 pouces,10,146.36,Julie Le Couturier
+V00086,2026-06-10,Rabat-Salé-Kénitra,Clavier,14,24.09,Andrée Descamps
+V00087,2026-10-05,Souss-Massa,Clavier,11,23.49,Noël Boyer-Louis
+V00088,2026-08-07,Marrakech-Safi,Clavier,6,25.59,Luc Neveu
+V00089,2026-11-24,Marrakech-Safi,Clavier,5,25.11,Roger Baron-Le Goff
+V00090,2026-10-13,Rabat-Salé-Kénitra,Station d'accueil,1,83.72,Martine Jacques
+V00091,2026-07-23,Rabat-Salé-Kénitra,Souris,14,12.21,Thérèse Maillet-Blin
+V00092,2026-03-26,Tanger-Tétouan,Souris,8,13.19,Thomas Bouchet
+V00093,2026-01-27,Souss-Massa,Souris,1,12.9,Joseph Barbe
+V00094,2026-08-16,Souss-Massa,Station d'accueil,13,91.62,Timothée Giraud
+V00095,2026-01-01,Casablanca-Settat,Souris,1,11.29,Julie Dos Santos
+V00096,2026-08-20,Tanger-Tétouan,Station d'accueil,14,80.98,Alain Joubert
+V00097,2026-02-19,Casablanca-Settat,Écran 24 pouces,19,128.5,Manon-Amélie Carlier
+V00098,2026-04-20,Souss-Massa,Souris,2,12.88,Constance de Clément
+V00099,2026-01-22,Rabat-Salé-Kénitra,Station d'accueil,11,87.26,Margaret Lévy
+V00100,2026-03-07,Rabat-Salé-Kénitra,Casque,2,41.26,Théodore Dupré
+V00101,2026-09-16,Casablanca-Settat,Clavier,16,22.79,William Collet
+V00102,2026-06-18,Souss-Massa,Souris,5,13.57,Christiane Chevallier
+V00103,2026-02-09,Rabat-Salé-Kénitra,Câble réseau,8,4.05,Thibaut Jourdan
+V00104,2026-05-26,Rabat-Salé-Kénitra,Écran 24 pouces,7,136.49,Martine Leleu
+V00105,2026-10-28,Tanger-Tétouan,Câble réseau,18,4.25,Denise Mace-Blondel
+V00106,2025-12-12,Souss-Massa,Casque,10,37.5,Claudine Goncalves
+V00107,2025-12-12,Tanger-Tétouan,Casque,5,39.88,Pierre Martineau
+V00108,2026-10-20,Rabat-Salé-Kénitra,Clavier,17,26.01,Julien Andre
+V00109,2026-04-15,Casablanca-Settat,Clavier,3,24.0,René de la Joseph
+V00110,2026-07-13,Rabat-Salé-Kénitra,Station d'accueil,5,88.65,Bernard Millet
+V00111,2026-05-28,Marrakech-Safi,Clavier,18,23.59,Laurent Charles
+V00112,2026-07-15,Souss-Massa,Casque,10,40.58,Jérôme Reynaud
+V00113,2026-10-30,Tanger-Tétouan,Câble réseau,18,4.37,Roger Paul
+V00114,2026-03-02,Casablanca-Settat,Station d'accueil,17,78.28,Susanne Mary
+V00115,2026-04-07,Tanger-Tétouan,Souris,11,12.62,Benjamin Costa
+V00116,2026-09-12,Marrakech-Safi,Écran 24 pouces,19,144.54,Vincent-Frédéric Roy
+V00117,2026-03-30,Casablanca-Settat,Souris,10,11.99,Margot Le Ramos
+V00118,2026-07-30,Rabat-Salé-Kénitra,Écran 24 pouces,5,153.24,Océane Bouvier
+V00119,2026-02-04,Marrakech-Safi,Souris,20,12.87,Geneviève Lagarde
+V00120,2026-11-03,Rabat-Salé-Kénitra,Câble réseau,18,3.74,Odette Maury
+V00121,2026-04-20,Marrakech-Safi,Station d'accueil,6,81.85,Matthieu Bernier
+V00122,2026-06-27,Casablanca-Settat,Souris,1,13.47,Martin Royer
+V00123,2026-04-01,Marrakech-Safi,Station d'accueil,12,77.58,Hugues Da Costa
+V00124,2026-10-05,Casablanca-Settat,Écran 24 pouces,18,130.32,Julie Rodrigues
+V00125,2026-06-19,Casablanca-Settat,Station d'accueil,5,78.31,Gabriel-Jacques Meunier
+V00126,2026-06-25,Tanger-Tétouan,Écran 24 pouces,4,150.47,Grégoire Cousin
+V00127,2026-06-30,Marrakech-Safi,Casque,13,38.1,Noémi Simon
+V00128,2026-06-21,Marrakech-Safi,Écran 24 pouces,12,139.28,Odette Marques
+V00129,2026-01-05,Marrakech-Safi,Câble réseau,18,4.02,Françoise Lamy
+V00130,2026-04-09,Tanger-Tétouan,Écran 24 pouces,19,135.66,Anne Alexandre
+V00131,2026-08-24,Marrakech-Safi,Clavier,16,26.39,Grégoire Vaillant
+V00132,2026-08-15,Casablanca-Settat,Écran 24 pouces,6,135.1,Jacques Delorme
+V00133,2026-07-25,Souss-Massa,Station d'accueil,11,81.99,Thérèse Guillet
+V00134,2026-04-04,Tanger-Tétouan,Casque,13,38.51,Frédéric Bousquet
+V00135,2026-01-15,Tanger-Tétouan,Souris,8,13.41,Isaac-Alain Valette
+V00136,2026-02-16,Rabat-Salé-Kénitra,Écran 24 pouces,14,149.29,Laure Loiseau
+V00137,2026-07-20,Tanger-Tétouan,Station d'accueil,7,79.12,Roger Jacquot
+V00138,2026-02-08,Souss-Massa,Casque,5,39.45,Benoît Meyer
+V00139,2026-04-01,Marrakech-Safi,Écran 24 pouces,11,133.46,Nicolas Leclerc-Seguin
+V00140,2026-08-05,Rabat-Salé-Kénitra,Câble réseau,5,4.04,Augustin Duhamel du Mendès
+V00141,2026-06-10,Casablanca-Settat,Écran 24 pouces,11,153.22,Christiane-Catherine Leroy
+V00142,2026-03-11,Marrakech-Safi,Station d'accueil,9,81.49,Amélie Gonzalez
+V00143,2026-06-21,Tanger-Tétouan,Câble réseau,13,3.62,Hortense du Descamps
+V00144,2026-08-01,Rabat-Salé-Kénitra,Casque,14,38.69,Marie Prévost
+V00145,2026-07-12,Tanger-Tétouan,Casque,18,40.13,Patrick-Isaac Deschamps
+V00146,2025-12-15,Rabat-Salé-Kénitra,Câble réseau,11,3.65,Christiane Simon
+V00147,2026-05-26,Casablanca-Settat,Câble réseau,1,3.81,Jeannine Faivre
+V00148,2026-05-21,Rabat-Salé-Kénitra,Casque,5,38.67,Laure Blanchet
+V00149,2026-10-06,Souss-Massa,Casque,14,42.66,Madeleine Carpentier
+V00150,2026-07-02,Tanger-Tétouan,Câble réseau,11,3.61,Anouk Pages
+V00151,2026-08-23,Marrakech-Safi,Souris,9,12.07,Lucy du Chauvet
+V00152,2026-01-04,Tanger-Tétouan,Souris,17,11.94,Marguerite du Prévost
+V00153,2026-07-31,Rabat-Salé-Kénitra,Casque,3,40.45,Édith Garnier
+V00154,2026-11-28,Souss-Massa,Souris,1,13.71,Gilbert Evrard
+V00155,2026-06-10,Rabat-Salé-Kénitra,Souris,8,13.61,Catherine Raynaud
+V00156,2026-11-25,Souss-Massa,Souris,6,13.01,Nicolas Guillot
+V00157,2026-02-16,Souss-Massa,Clavier,14,26.06,Charlotte de la Dupuy
+V00158,2026-09-11,Souss-Massa,Casque,18,37.07,Christiane Vaillant
+V00159,2026-08-07,Rabat-Salé-Kénitra,Clavier,14,22.72,Mathilde Gilles
+V00160,2026-04-24,Souss-Massa,Station d'accueil,8,93.3,Élisabeth Fernandes de la Chauveau
+V00161,2026-01-23,Rabat-Salé-Kénitra,Câble réseau,11,3.88,Anne-Alexandria Guyot
+V00162,2026-09-16,Tanger-Tétouan,Station d'accueil,9,84.8,Daniel Da Costa
+V00163,2026-11-19,Rabat-Salé-Kénitra,Écran 24 pouces,2,144.02,Charlotte Albert
+V00164,2026-02-01,Marrakech-Safi,Souris,16,13.27,Éric Bazin
+V00165,2026-01-27,Tanger-Tétouan,Écran 24 pouces,7,136.29,Victoire Morvan de Ribeiro
+V00166,2026-02-20,Tanger-Tétouan,Station d'accueil,10,80.21,Bernadette Turpin
+V00167,2026-08-08,Tanger-Tétouan,Clavier,3,26.13,Colette Germain
+V00168,2026-01-24,Souss-Massa,Casque,18,42.13,Alice du Robert
+V00169,2025-12-23,Tanger-Tétouan,Écran 24 pouces,20,128.54,Joséphine Boulanger
+V00170,2026-09-04,Souss-Massa,Station d'accueil,20,82.03,Philippe Aubert
+V00171,2026-10-16,Rabat-Salé-Kénitra,Écran 24 pouces,12,131.07,Marcel Dupré
+V00172,2026-05-09,Casablanca-Settat,Station d'accueil,9,92.89,Georges Jean
+V00173,2026-08-01,Souss-Massa,Station d'accueil,13,87.22,Frédérique Guichard
+V00174,2026-01-29,Casablanca-Settat,Station d'accueil,1,84.38,Pauline Jacques
+V00175,2026-10-11,Tanger-Tétouan,Souris,17,13.39,Honoré du Vaillant
+V00176,2026-07-12,Souss-Massa,Souris,7,13.23,Franck Rousset
+V00177,2026-02-11,Tanger-Tétouan,Écran 24 pouces,5,141.65,Joseph Delannoy
+V00178,2026-08-07,Rabat-Salé-Kénitra,Écran 24 pouces,13,140.92,Bertrand Giraud
+V00179,2026-02-14,Souss-Massa,Casque,7,37.22,Élisabeth Gilbert
+V00180,2025-12-13,Casablanca-Settat,Station d'accueil,5,78.73,Tristan Couturier
+V00181,2026-09-16,Souss-Massa,Casque,2,42.41,Jules Chauvin de Martel
+V00182,2026-06-10,Rabat-Salé-Kénitra,Clavier,10,27.2,Joseph-Patrick Dos Santos
+V00183,2026-01-10,Casablanca-Settat,Souris,9,13.66,Roger Louis
+V00184,2026-11-21,Rabat-Salé-Kénitra,Casque,5,39.66,Michelle Raynaud
+V00185,2026-07-21,Marrakech-Safi,Souris,6,12.95,Xavier Vaillant
+V00186,2026-03-31,Souss-Massa,Câble réseau,16,4.33,Zacharie-Augustin Pinto
+V00187,2026-05-22,Rabat-Salé-Kénitra,Clavier,8,25.07,Capucine Baron-Collet
+V00188,2025-12-15,Marrakech-Safi,Station d'accueil,15,88.07,Alice-Antoinette Evrard
+V00189,2026-11-04,Casablanca-Settat,Câble réseau,11,3.72,Catherine-Nathalie Imbert
+V00190,2026-09-20,Marrakech-Safi,Station d'accueil,16,76.63,Valentine Gimenez
+V00191,2025-12-10,Rabat-Salé-Kénitra,Clavier,19,26.72,Christiane Michel
+V00192,2026-01-09,Rabat-Salé-Kénitra,Casque,11,42.05,Émile Joubert
+V00193,2026-10-12,Souss-Massa,Souris,7,13.42,Alphonse Bouvet
+V00194,2026-11-22,Tanger-Tétouan,Clavier,14,23.5,Célina Peron Le Wagner
+V00195,2026-01-27,Casablanca-Settat,Souris,8,12.9,Isabelle Lebrun
+V00196,2026-08-21,Casablanca-Settat,Câble réseau,12,3.73,Jacqueline Alexandre
+V00197,2026-02-27,Tanger-Tétouan,Câble réseau,15,4.28,Paulette Dupont
+V00198,2026-05-29,Casablanca-Settat,Casque,10,41.03,Éléonore Navarro de la Lecoq
+V00199,2026-01-12,Souss-Massa,Câble réseau,20,3.99,Monique Guillet
+V00200,2026-06-13,Casablanca-Settat,Souris,4,13.14,Gabrielle Jacob
+V00201,2026-08-26,Souss-Massa,Écran 24 pouces,6,129.22,Suzanne de la Cousin
+V00202,2026-02-28,Tanger-Tétouan,Souris,7,13.5,Margaux Le Gosselin
+V00203,2026-05-09,Marrakech-Safi,Câble réseau,18,4.38,Alexandrie-Marthe Marion
+V00204,2026-10-16,Rabat-Salé-Kénitra,Casque,10,41.91,Rémy Rivière
+V00205,2026-06-25,Marrakech-Safi,Câble réseau,16,4.02,Théodore de Lenoir
+V00206,2026-02-02,Rabat-Salé-Kénitra,Écran 24 pouces,16,153.57,Cécile Gautier
+V00207,2026-09-22,Casablanca-Settat,Clavier,18,23.61,Noémi Thomas
+V00208,2026-03-01,Tanger-Tétouan,Écran 24 pouces,13,143.04,Gilles Hamel
+V00209,2026-09-20,Marrakech-Safi,Station d'accueil,18,82.05,Juliette Le Clément
+V00210,2026-03-05,Marrakech-Safi,Écran 24 pouces,15,139.12,Franck Munoz
+V00211,2026-10-06,Souss-Massa,Station d'accueil,17,92.59,Céline Pons-Dias
+V00212,2026-08-03,Rabat-Salé-Kénitra,Écran 24 pouces,2,128.26,Suzanne Buisson
+V00213,2026-07-20,Marrakech-Safi,Clavier,17,27.11,Étienne Gilles
+V00214,2026-07-28,Marrakech-Safi,Station d'accueil,13,90.09,Anaïs Klein
+V00215,2026-01-04,Tanger-Tétouan,Station d'accueil,20,84.64,Guillaume Martins
+V00216,2025-12-04,Casablanca-Settat,Clavier,11,23.17,Amélie Georges Le Guérin
+V00217,2026-10-22,Tanger-Tétouan,Clavier,3,23.34,Danielle Lévy-Bousquet
+V00218,2026-06-09,Marrakech-Safi,Écran 24 pouces,2,146.97,Inès Costa-Vincent
+V00219,2026-06-18,Souss-Massa,Clavier,17,23.1,René Carlier-Barthelemy
+V00220,2026-01-03,Casablanca-Settat,Écran 24 pouces,10,152.83,Aimé Pasquier
+V00221,2026-04-22,Rabat-Salé-Kénitra,Souris,15,12.98,Matthieu Parent
+V00222,2026-07-17,Casablanca-Settat,Câble réseau,17,4.29,Georges Gaillard
+V00223,2026-06-24,Tanger-Tétouan,Écran 24 pouces,2,139.69,Maggie du Lopes
+V00224,2026-11-26,Casablanca-Settat,Station d'accueil,15,79.71,Nicolas Morin
+V00225,2025-12-08,Souss-Massa,Clavier,16,25.45,Christophe Duhamel
+V00226,2026-10-13,Souss-Massa,Câble réseau,1,4.0,Noël Lemonnier-Gérard
+V00227,2026-08-10,Tanger-Tétouan,Souris,2,12.57,Diane Costa
+V00228,2026-06-21,Rabat-Salé-Kénitra,Souris,8,13.4,Adrien Gillet
+V00229,2026-01-03,Rabat-Salé-Kénitra,Écran 24 pouces,14,150.18,Paulette Leconte
+V00230,2026-06-27,Marrakech-Safi,Station d'accueil,12,86.74,Martine de Bernier
+V00231,2026-08-08,Casablanca-Settat,Station d'accueil,17,78.58,Victor Fleury
+V00232,2026-02-27,Casablanca-Settat,Écran 24 pouces,19,128.13,Jacqueline Bailly
+V00233,2026-07-07,Tanger-Tétouan,Souris,13,13.27,Dorothée-Manon Letellier
+V00234,2026-06-14,Tanger-Tétouan,Clavier,13,27.38,Jean Guyon
+V00235,2026-02-04,Casablanca-Settat,Souris,2,11.91,Brigitte Berger
+V00236,2026-08-02,Souss-Massa,Souris,9,13.53,Thibaut Gaudin
+V00237,2026-11-08,Rabat-Salé-Kénitra,Clavier,6,27.18,Cécile Mercier
+V00238,2026-01-17,Casablanca-Settat,Clavier,18,23.08,Marcelle Caron du Fleury
+V00239,2025-12-09,Souss-Massa,Câble réseau,2,3.88,Lucie Fernandes du Couturier
+V00240,2026-07-18,Tanger-Tétouan,Casque,17,41.04,Chantal Pereira
+V00241,2026-02-23,Casablanca-Settat,Clavier,16,22.74,Simone Mercier
+V00242,2026-10-07,Casablanca-Settat,Clavier,3,23.9,Matthieu-Matthieu Petitjean
+V00243,2026-11-11,Rabat-Salé-Kénitra,Clavier,20,25.73,Gilbert Cohen du Lelièvre
+V00244,2026-03-20,Rabat-Salé-Kénitra,Câble réseau,3,4.31,Denise Henry
+V00245,2026-07-14,Souss-Massa,Casque,6,40.38,François Benoit
+V00246,2026-11-28,Souss-Massa,Station d'accueil,18,80.55,Luc Jean Le Gaillard
+V00247,2026-09-20,Souss-Massa,Clavier,12,23.64,Léon Rodriguez-Brunel
+V00248,2026-04-03,Tanger-Tétouan,Câble réseau,3,3.79,Nicole Guillaume-Chauvet
+V00249,2026-06-20,Tanger-Tétouan,Clavier,13,25.28,Michelle Lemonnier-Charles
+V00250,2026-04-08,Souss-Massa,Câble réseau,6,3.74,Jacqueline Roger
+V00251,2026-06-06,Souss-Massa,Souris,7,12.51,Thierry Pierre
+V00252,2026-03-21,Tanger-Tétouan,Écran 24 pouces,9,153.54,Charlotte Hebert
+V00253,2026-11-28,Casablanca-Settat,Casque,15,36.74,Anne Raymond
+V00254,2026-03-24,Marrakech-Safi,Écran 24 pouces,5,153.47,Théophile Buisson
+V00255,2026-04-04,Souss-Massa,Station d'accueil,8,90.49,Lucas Jean Le Chartier
+V00256,2026-10-02,Casablanca-Settat,Câble réseau,11,3.74,Claude Marty Le Hamel
+V00257,2026-04-23,Marrakech-Safi,Station d'accueil,5,76.53,Aimé De Oliveira-Laine
+V00258,2026-05-08,Marrakech-Safi,Câble réseau,16,4.1,Mathilde Berger du Hamon
+V00259,2026-10-14,Souss-Massa,Casque,11,40.1,Bernard Huet
+V00260,2026-02-18,Marrakech-Safi,Écran 24 pouces,19,126.59,Nathalie Reynaud
+V00261,2026-12-02,Casablanca-Settat,Écran 24 pouces,4,136.56,Martin Blanchet
+V00262,2026-02-09,Rabat-Salé-Kénitra,Souris,20,12.94,Richard Clément
+V00263,2026-11-26,Souss-Massa,Casque,6,38.46,Franck Chauvin
+V00264,2026-01-16,Marrakech-Safi,Station d'accueil,1,82.32,Marie Bousquet de Delattre
+V00265,2026-02-26,Casablanca-Settat,Casque,15,40.72,Adrien Pereira de Ledoux
+V00266,2026-04-06,Tanger-Tétouan,Souris,6,12.77,Michel Techer
+V00267,2026-05-02,Tanger-Tétouan,Station d'accueil,4,77.65,Étienne Lenoir
+V00268,2026-10-12,Souss-Massa,Clavier,17,24.06,Édith Denis
+V00269,2026-01-02,Rabat-Salé-Kénitra,Câble réseau,1,3.96,Denis Hebert-Turpin
+V00270,2026-11-14,Casablanca-Settat,Écran 24 pouces,13,143.74,Robert Briand
+V00271,2026-09-03,Tanger-Tétouan,Clavier,19,23.11,Benjamin Lefebvre
+V00272,2026-08-09,Rabat-Salé-Kénitra,Souris,15,13.27,Anouk Pichon
+V00273,2026-06-02,Rabat-Salé-Kénitra,Câble réseau,15,4.22,Thérèse Marty
+V00274,2026-09-01,Rabat-Salé-Kénitra,Casque,9,39.57,Lucas Arnaud
+V00275,2026-05-07,Tanger-Tétouan,Station d'accueil,16,81.54,Gilbert Mendès
+V00276,2026-06-19,Casablanca-Settat,Écran 24 pouces,4,143.15,Marcel Nicolas-Marty
+V00277,2026-11-15,Casablanca-Settat,Clavier,7,27.44,David Marion
+V00278,2026-07-11,Tanger-Tétouan,Écran 24 pouces,8,150.29,Gilles Diallo du Henry
+V00279,2026-08-13,Rabat-Salé-Kénitra,Casque,6,42.4,Astrid Bouchet
+V00280,2026-10-18,Tanger-Tétouan,Souris,5,12.75,Sébastien Lecoq
+V00281,2026-07-16,Souss-Massa,Casque,13,37.66,Pénélope Bonneau
+V00282,2026-10-15,Rabat-Salé-Kénitra,Station d'accueil,18,85.65,Gabriel Traore de la Evrard
+V00283,2026-05-04,Rabat-Salé-Kénitra,Câble réseau,12,4.29,Roger Bourdon
+V00284,2026-03-04,Casablanca-Settat,Câble réseau,6,4.01,Luce Pasquier
+V00285,2026-08-29,Souss-Massa,Clavier,7,24.0,François-Théodore Pichon
+V00286,2026-01-30,Souss-Massa,Câble réseau,5,3.96,Marcelle Le Langlois
+V00287,2026-01-11,Tanger-Tétouan,Câble réseau,2,4.09,Jeanne Martin de la Brunel
+V00288,2026-07-07,Marrakech-Safi,Casque,20,40.11,Chantal Peltier
+V00289,2026-04-04,Rabat-Salé-Kénitra,Station d'accueil,14,80.34,Susan Raynaud
+V00290,2026-04-18,Souss-Massa,Casque,17,38.28,Julien Perret
+V00291,2026-09-04,Souss-Massa,Casque,17,38.8,Marguerite Colas
+V00292,2026-04-19,Tanger-Tétouan,Écran 24 pouces,17,132.18,Joseph Collin
+V00293,2026-08-28,Souss-Massa,Câble réseau,14,3.91,Olivier-Aimé Alves
+V00294,2026-05-02,Casablanca-Settat,Écran 24 pouces,18,142.37,Thibaut Simon
+V00295,2026-10-14,Marrakech-Safi,Écran 24 pouces,4,132.61,Richard Devaux de Ferreira
+V00296,2026-09-09,Tanger-Tétouan,Souris,20,12.23,Josette Jacob
+V00297,2026-03-21,Tanger-Tétouan,Souris,17,11.72,Adrien-François Carpentier
+V00298,2025-12-23,Souss-Massa,Clavier,3,27.41,Emmanuel Girard-Neveu
+V00299,2026-04-15,Casablanca-Settat,Clavier,13,23.12,Susanne Henry de Charpentier
+V00300,2026-01-17,Rabat-Salé-Kénitra,Station d'accueil,17,93.39,Henriette Ferreira
+V00301,2026-08-13,Marrakech-Safi,Casque,14,37.88,Bernard Guérin
+V00302,2026-12-02,Marrakech-Safi,Écran 24 pouces,4,150.93,Alex Dos Santos
+V00303,2026-05-12,Casablanca-Settat,Écran 24 pouces,15,143.57,Alexandrie Boulay-Pires
+V00304,2026-10-13,Marrakech-Safi,Clavier,7,26.87,Michèle Pascal
+V00305,2026-08-06,Tanger-Tétouan,Station d'accueil,11,86.61,Élisabeth Roux
+V00306,2026-05-02,Marrakech-Safi,Clavier,12,23.68,Grégoire Riou
+V00307,2026-11-07,Tanger-Tétouan,Câble réseau,4,4.33,Danielle Seguin-Chauvin
+V00308,2026-08-21,Tanger-Tétouan,Station d'accueil,5,78.05,Michel Baudry
+V00309,2026-05-02,Tanger-Tétouan,Casque,14,43.01,Sabine Bousquet
+V00310,2026-07-22,Tanger-Tétouan,Clavier,16,22.81,Guy Merle
+V00311,2026-09-13,Rabat-Salé-Kénitra,Câble réseau,4,4.4,Martin Olivier
+V00312,2026-03-10,Casablanca-Settat,Câble réseau,14,4.11,Clémence Leclerc
+V00313,2026-03-29,Souss-Massa,Écran 24 pouces,17,132.95,Alexandre Henry de la Turpin
+V00314,2026-04-22,Rabat-Salé-Kénitra,Clavier,6,22.55,Nathalie Sanchez
+V00315,2026-10-11,Souss-Massa,Souris,20,13.23,Jules Verdier
+V00316,2026-08-04,Tanger-Tétouan,Écran 24 pouces,4,145.46,Robert-Frédéric Leclercq
+V00317,2026-04-05,Marrakech-Safi,Écran 24 pouces,14,150.53,Henri Tanguy
+V00318,2026-06-25,Souss-Massa,Clavier,20,23.82,Arnaude Blot-Jean
+V00319,2026-05-20,Souss-Massa,Câble réseau,19,3.85,Christine Picard
+V00320,2026-01-25,Souss-Massa,Casque,17,37.45,Jeannine Normand-Mathieu
+V00321,2026-04-23,Rabat-Salé-Kénitra,Câble réseau,2,4.04,Sylvie-Maryse Aubert
+V00322,2026-02-08,Souss-Massa,Écran 24 pouces,15,134.12,Jules Reynaud
+V00323,2025-12-25,Rabat-Salé-Kénitra,Casque,7,41.66,Christiane Ferrand Le Joubert
+V00324,2025-12-20,Souss-Massa,Casque,15,37.3,Marie Jean-Fouquet
+V00325,2026-03-13,Rabat-Salé-Kénitra,Station d'accueil,9,81.79,Honoré Fernandes
+V00326,2026-03-10,Casablanca-Settat,Station d'accueil,1,92.1,Caroline Guillaume
+V00327,2026-03-24,Souss-Massa,Station d'accueil,11,88.35,Yves-Marc Guérin
+V00328,2026-05-26,Marrakech-Safi,Casque,11,39.25,Henri Payet de Mercier
+V00329,2026-03-18,Souss-Massa,Câble réseau,15,4.09,Bernadette Renaud
+V00330,2026-07-29,Marrakech-Safi,Casque,12,42.96,Adrienne Martinez-Gomes
+V00331,2026-02-13,Tanger-Tétouan,Câble réseau,19,3.86,Brigitte Fleury
+V00332,2026-06-02,Rabat-Salé-Kénitra,Câble réseau,1,4.21,Olivie Le Gimenez
+V00333,2026-08-31,Rabat-Salé-Kénitra,Câble réseau,9,4.23,Alphonse Pelletier-Labbé
+V00334,2026-06-30,Rabat-Salé-Kénitra,Clavier,14,24.83,Victoire Blot
+V00335,2026-05-07,Marrakech-Safi,Station d'accueil,10,85.69,Maryse Renaud
+V00336,2026-06-18,Marrakech-Safi,Station d'accueil,4,89.58,Roger-Timothée Hardy
+V00337,2026-04-07,Rabat-Salé-Kénitra,Câble réseau,13,3.84,Audrey Bousquet
+V00338,2026-07-27,Rabat-Salé-Kénitra,Casque,1,37.65,Martin Turpin
+V00339,2026-11-08,Marrakech-Safi,Clavier,8,23.38,Tristan Joseph
+V00340,2025-12-16,Rabat-Salé-Kénitra,Casque,20,40.32,Vincent Reynaud
+V00341,2026-04-28,Souss-Massa,Clavier,18,25.08,Chantal Aubry
+V00342,2026-01-14,Marrakech-Safi,Station d'accueil,10,78.66,Hélène Imbert
+V00343,2026-02-15,Casablanca-Settat,Câble réseau,4,4.16,Michel de Rivière
+V00344,2025-12-16,Marrakech-Safi,Clavier,3,27.49,Thérèse Le Giraud
+V00345,2026-04-25,Tanger-Tétouan,Casque,2,37.1,Eugène Boutin
+V00346,2026-07-10,Marrakech-Safi,Station d'accueil,10,83.45,Honoré Hamel
+V00347,2026-05-08,Souss-Massa,Écran 24 pouces,15,131.32,Renée Berthelot
+V00348,2026-05-09,Tanger-Tétouan,Clavier,10,23.25,Louis Mallet
+V00349,2026-10-08,Souss-Massa,Casque,6,40.85,Thibaut du Charles
+V00350,2026-09-10,Marrakech-Safi,Casque,3,39.63,Jacques Dias-Blanc
+V00351,2026-10-11,Tanger-Tétouan,Station d'accueil,16,84.0,Éric-Augustin Jacques
+V00352,2026-02-04,Casablanca-Settat,Casque,1,38.3,Honoré Loiseau-Cordier
+V00353,2026-05-21,Casablanca-Settat,Clavier,14,23.46,Alice Paris
+V00354,2026-10-10,Tanger-Tétouan,Casque,17,40.97,Benjamin Lombard de Baron
+V00355,2026-10-03,Rabat-Salé-Kénitra,Souris,6,13.16,Maggie Grenier
+V00356,2026-09-24,Rabat-Salé-Kénitra,Casque,1,43.09,Dominique Perret
+V00357,2026-08-31,Tanger-Tétouan,Souris,13,11.44,Bernadette Mathieu
+V00358,2026-08-14,Marrakech-Safi,Câble réseau,1,3.89,Charles-Antoine Barbe
+V00359,2026-10-14,Marrakech-Safi,Casque,9,40.42,Isaac Verdier-Prévost
+V00360,2026-11-14,Rabat-Salé-Kénitra,Souris,9,11.48,Thibault-Yves Dupuy
+V00361,2025-12-06,Souss-Massa,Station d'accueil,4,90.51,Émile Moreno Le Diallo
+V00362,2026-05-27,Casablanca-Settat,Clavier,15,25.29,Astrid Gosselin
+V00363,2026-06-21,Casablanca-Settat,Souris,5,11.74,Grégoire-Louis Petit
+V00364,2026-02-05,Marrakech-Safi,Écran 24 pouces,13,133.04,Thierry Lemaître
+V00365,2026-04-28,Tanger-Tétouan,Casque,12,37.53,Adèle Rousset-Vaillant
+V00366,2025-12-02,Rabat-Salé-Kénitra,Souris,16,11.41,Alain Auger
+V00367,2025-12-17,Souss-Massa,Casque,5,40.99,Christelle Moreau
+V00368,2025-12-09,Souss-Massa,Écran 24 pouces,2,153.69,Alain Allain
+V00369,2026-11-12,Casablanca-Settat,Écran 24 pouces,9,139.26,Anastasie Philippe
+V00370,2026-09-03,Rabat-Salé-Kénitra,Clavier,5,23.84,Colette Teixeira de la Vasseur
+V00371,2025-12-16,Marrakech-Safi,Câble réseau,7,3.85,Alexandria Bourgeois
+V00372,2025-12-15,Tanger-Tétouan,Écran 24 pouces,3,139.41,Camille du Pons
+V00373,2026-08-12,Rabat-Salé-Kénitra,Écran 24 pouces,5,153.2,Marc Lacombe
+V00374,2026-04-27,Marrakech-Safi,Casque,3,38.33,Bernard Schneider
+V00375,2026-04-27,Marrakech-Safi,Câble réseau,7,4.12,Aurélie Faure
+V00376,2025-12-03,Marrakech-Safi,Station d'accueil,1,93.24,Gérard Gros
+V00377,2026-02-27,Marrakech-Safi,Souris,11,11.48,André Schneider
+V00378,2025-12-04,Souss-Massa,Câble réseau,14,4.15,Adrien de Ruiz
+V00379,2026-01-31,Souss-Massa,Station d'accueil,8,77.23,Matthieu de Perret
+V00380,2026-05-31,Souss-Massa,Casque,16,43.49,Marine Colin
+V00381,2026-09-26,Tanger-Tétouan,Câble réseau,2,4.1,Alphonse Faure-Dos Santos
+V00382,2026-05-04,Rabat-Salé-Kénitra,Écran 24 pouces,7,141.17,Pierre Fischer
+V00383,2026-01-05,Souss-Massa,Écran 24 pouces,17,135.64,Thibaut Lebreton
+V00384,2026-05-24,Souss-Massa,Câble réseau,3,4.11,Zoé Texier
+V00385,2026-08-23,Tanger-Tétouan,Clavier,15,27.17,Denise-Emmanuelle Valentin
+V00386,2026-10-08,Souss-Massa,Clavier,2,24.86,Étienne Pierre
+V00387,2026-05-30,Tanger-Tétouan,Casque,13,36.96,Patrick Pottier
+V00388,2026-10-13,Rabat-Salé-Kénitra,Casque,4,38.11,Paulette de Tessier
+V00389,2026-06-24,Tanger-Tétouan,Souris,8,12.86,Daniel Guillon
+V00390,2026-10-12,Casablanca-Settat,Écran 24 pouces,15,152.74,Catherine Klein du Simon
+V00391,2026-08-02,Marrakech-Safi,Clavier,2,26.2,Marianne Bouvier
+V00392,2026-03-07,Tanger-Tétouan,Station d'accueil,12,79.44,Andrée Briand
+V00393,2026-04-25,Casablanca-Settat,Casque,7,41.61,Jacques Pereira-Delaunay
+V00394,2026-06-02,Casablanca-Settat,Écran 24 pouces,10,147.03,Claudine Le Blin
+V00395,2026-05-20,Tanger-Tétouan,Écran 24 pouces,14,141.57,Robert-Benjamin Dos Santos
+V00396,2026-03-09,Marrakech-Safi,Souris,13,12.19,Corinne Mallet
+V00397,2026-03-09,Casablanca-Settat,Écran 24 pouces,20,141.22,Nicole Fernandes
+V00398,2026-06-09,Souss-Massa,Station d'accueil,16,80.95,Sébastien Laurent
+V00399,2026-11-30,Casablanca-Settat,Écran 24 pouces,11,141.4,Diane Garcia de la Fischer
+V00400,2026-08-22,Rabat-Salé-Kénitra,Souris,6,11.45,Thomas Meyer
+V00401,2025-12-11,Casablanca-Settat,Souris,8,13.58,Daniel Antoine de la Barbe
+V00402,2026-02-21,Tanger-Tétouan,Station d'accueil,15,90.81,Alexandrie Normand
+V00403,2026-09-19,Rabat-Salé-Kénitra,Clavier,10,25.97,Amélie Weber
+V00404,2025-12-24,Marrakech-Safi,Casque,9,42.67,Richard Dijoux
+V00405,2026-07-05,Rabat-Salé-Kénitra,Câble réseau,3,4.21,Stéphanie Dubois-Léger
+V00406,2026-01-15,Souss-Massa,Station d'accueil,14,89.16,Nicolas Regnier
+V00407,2025-12-21,Marrakech-Safi,Câble réseau,4,4.16,Gabriel Grondin
+V00408,2026-09-02,Marrakech-Safi,Écran 24 pouces,2,140.6,Jean Colin
+V00409,2026-04-21,Casablanca-Settat,Souris,11,13.27,Renée Chauveau
+V00410,2026-11-13,Casablanca-Settat,Écran 24 pouces,9,143.2,Christine Bigot
+V00411,2026-04-25,Marrakech-Safi,Écran 24 pouces,10,151.49,Tristan Gros
+V00412,2026-01-19,Rabat-Salé-Kénitra,Station d'accueil,16,81.23,Océane-Catherine Roger
+V00413,2026-01-05,Marrakech-Safi,Station d'accueil,18,78.69,Marie du Bonnet
+V00414,2026-05-17,Tanger-Tétouan,Écran 24 pouces,1,131.02,Émile Rodriguez
+V00415,2026-02-18,Souss-Massa,Clavier,12,24.52,Nathalie Brunel
+V00416,2026-10-27,Marrakech-Safi,Station d'accueil,18,76.51,Gilles de la Marchand
+V00417,2026-05-30,Marrakech-Safi,Clavier,2,25.63,Margaud Lebrun
+V00418,2025-12-14,Casablanca-Settat,Casque,1,36.17,Jules de Roux
+V00419,2026-08-26,Marrakech-Safi,Clavier,19,27.22,Martin Leclercq
+V00420,2026-10-19,Marrakech-Safi,Câble réseau,7,4.2,Arnaude Pages
+V00421,2026-08-21,Casablanca-Settat,Station d'accueil,16,79.91,Arnaude Imbert
+V00422,2026-01-16,Marrakech-Safi,Souris,12,12.38,Frédéric-Georges Lombard
+V00423,2026-04-14,Marrakech-Safi,Souris,10,12.56,Maggie Lenoir
+V00424,2026-04-15,Tanger-Tétouan,Station d'accueil,15,88.3,Odette Morvan de Leleu
+V00425,2026-01-09,Marrakech-Safi,Casque,14,43.73,Franck-Bernard Chevallier
+V00426,2025-12-29,Marrakech-Safi,Câble réseau,4,3.84,Thomas de Rodrigues
+V00427,2026-02-04,Rabat-Salé-Kénitra,Souris,3,11.45,Édouard Nicolas
+V00428,2026-04-10,Marrakech-Safi,Souris,8,12.53,Adrien Tessier
+V00429,2026-11-24,Marrakech-Safi,Clavier,10,22.53,Augustin Maillard
+V00430,2026-06-14,Marrakech-Safi,Souris,1,12.02,Théophile Gilles
+V00431,2026-03-03,Casablanca-Settat,Câble réseau,15,4.37,Pierre Lecomte
+V00432,2026-03-17,Tanger-Tétouan,Câble réseau,4,3.87,Agnès-Christiane Benoit
+V00433,2026-11-29,Casablanca-Settat,Écran 24 pouces,19,132.85,Anouk Dumas
+V00434,2026-04-18,Marrakech-Safi,Clavier,5,24.59,Bertrand Fouquet
+V00435,2026-01-18,Souss-Massa,Clavier,3,26.41,Franck Boutin
+V00436,2026-09-24,Tanger-Tétouan,Station d'accueil,16,76.85,Michelle de la Camus
+V00437,2026-09-18,Tanger-Tétouan,Écran 24 pouces,20,146.22,Susan Vallée-Delaunay
+V00438,2025-12-18,Souss-Massa,Station d'accueil,6,79.96,Jules Schneider
+V00439,2026-10-30,Marrakech-Safi,Station d'accueil,7,79.84,Léon Dijoux Le Renault
+V00440,2026-08-07,Casablanca-Settat,Clavier,16,25.92,Daniel-Maurice Perret
+V00441,2026-03-10,Souss-Massa,Clavier,14,23.12,Timothée Munoz
+V00442,2026-01-28,Marrakech-Safi,Station d'accueil,5,90.32,Marcelle Adam
+V00443,2026-08-26,Souss-Massa,Station d'accueil,4,92.05,Océane Maréchal
+V00444,2025-12-16,Marrakech-Safi,Câble réseau,13,3.98,Aurore Hubert
+V00445,2026-07-14,Rabat-Salé-Kénitra,Écran 24 pouces,9,141.26,Anastasie Peltier
+V00446,2026-04-13,Marrakech-Safi,Écran 24 pouces,14,137.07,Guy Bruneau
+V00447,2026-04-25,Rabat-Salé-Kénitra,Souris,4,12.24,Adrienne Masse
+V00448,2026-05-02,Souss-Massa,Câble réseau,5,4.39,Pénélope Aubry
+V00449,2026-08-13,Souss-Massa,Écran 24 pouces,15,131.49,François Grégoire-Turpin
+V00450,2026-11-06,Marrakech-Safi,Station d'accueil,5,81.03,Danielle Perrier du Barthelemy
+V00451,2026-01-10,Casablanca-Settat,Câble réseau,13,3.81,Noémi Carre Le Renault
+V00452,2026-04-27,Tanger-Tétouan,Casque,13,42.46,Manon Bertrand de la Jacques
+V00453,2026-02-05,Casablanca-Settat,Station d'accueil,19,76.92,Patricia Gimenez
+V00454,2026-03-01,Souss-Massa,Casque,6,36.12,Marc Perrier
+V00455,2026-11-29,Casablanca-Settat,Casque,10,37.23,Olivier Maillot
+V00456,2026-04-23,Marrakech-Safi,Souris,10,11.59,Monique-Marthe Chevalier
+V00457,2026-04-30,Souss-Massa,Souris,8,13.61,Richard Boyer du Guilbert
+V00458,2026-06-11,Marrakech-Safi,Casque,20,41.07,Vincent Menard
+V00459,2026-06-29,Marrakech-Safi,Écran 24 pouces,13,127.69,Éric Fontaine
+V00460,2026-07-02,Marrakech-Safi,Casque,18,43.89,Simone Lejeune-Baudry
+V00461,2026-04-02,Souss-Massa,Station d'accueil,15,76.69,Zoé Blanc de Robert
+V00462,2025-12-11,Rabat-Salé-Kénitra,Clavier,4,24.81,Zoé-Odette Laroche
+V00463,2025-12-10,Marrakech-Safi,Station d'accueil,4,80.47,Pierre Rodriguez
+V00464,2026-02-01,Casablanca-Settat,Casque,11,42.93,Paul Durand
+V00465,2026-11-11,Souss-Massa,Câble réseau,12,4.31,Claudine Maurice
+V00466,2026-06-10,Casablanca-Settat,Câble réseau,16,4.02,Éric Didier de la Roux
+V00467,2026-08-15,Tanger-Tétouan,Souris,13,12.99,Guillaume Da Costa
+V00468,2026-02-19,Souss-Massa,Casque,5,36.76,Sabine Maillard
+V00469,2026-05-06,Tanger-Tétouan,Station d'accueil,4,79.47,Laetitia Lacroix
+V00470,2026-01-31,Souss-Massa,Souris,12,12.25,Bertrand du Rocher
+V00471,2026-05-24,Marrakech-Safi,Câble réseau,1,3.73,Sophie Godard
+V00472,2026-01-28,Souss-Massa,Souris,13,13.74,Benjamin Rocher Le Fabre
+V00473,2026-10-12,Souss-Massa,Casque,13,40.81,Henri Pichon du Navarro
+V00474,2026-01-19,Casablanca-Settat,Écran 24 pouces,9,132.2,Diane Andre
+V00475,2026-06-14,Rabat-Salé-Kénitra,Câble réseau,13,4.3,Alex-Françoise Fabre
+V00476,2026-02-01,Marrakech-Safi,Écran 24 pouces,3,131.64,Martin Munoz
+V00477,2026-04-25,Rabat-Salé-Kénitra,Casque,4,36.42,Constance Brun
+V00478,2026-05-21,Marrakech-Safi,Casque,14,37.55,Frédéric Laine
+V00479,2026-02-09,Tanger-Tétouan,Casque,3,41.8,Emmanuel Moreno
+V00480,2026-03-11,Marrakech-Safi,Câble réseau,4,3.74,Bernadette Guichard
+V00481,2026-08-02,Casablanca-Settat,Écran 24 pouces,8,143.64,Timothée Bouvet
+V00482,2026-09-08,Tanger-Tétouan,Clavier,11,25.27,Clémence Chauvet
+V00483,2026-02-06,Souss-Massa,Clavier,18,25.78,Lucie Picard
+V00484,2026-04-04,Marrakech-Safi,Station d'accueil,4,82.02,Virginie Colas
+V00485,2026-06-03,Marrakech-Safi,Souris,13,11.44,Brigitte Coulon
+V00486,2026-08-14,Marrakech-Safi,Souris,5,11.69,William Le Fernandes
+V00487,2026-05-08,Casablanca-Settat,Clavier,4,24.27,Marcel Fouquet
+V00488,2026-03-06,Marrakech-Safi,Souris,12,13.69,Auguste Garnier
+V00489,2026-03-19,Marrakech-Safi,Clavier,9,25.16,Louise Bouchet de Baudry
+V00490,2026-05-08,Souss-Massa,Souris,9,13.3,Lorraine Boulanger
+V00491,2026-08-29,Casablanca-Settat,Station d'accueil,10,78.47,Alexandre Albert
+V00492,2026-07-21,Souss-Massa,Clavier,5,26.56,Margot de Jacquet
+V00493,2026-06-18,Tanger-Tétouan,Station d'accueil,3,90.54,Bertrand Guillaume
+V00494,2026-09-21,Casablanca-Settat,Écran 24 pouces,4,151.32,Julien Gilbert
+V00495,2025-12-17,Casablanca-Settat,Souris,6,13.6,Robert Mendès
+V00496,2026-10-02,Souss-Massa,Casque,13,37.64,Dominique Chauveau
+V00497,2026-10-28,Tanger-Tétouan,Station d'accueil,16,83.23,Margot Weiss du François
+V00498,2026-11-03,Marrakech-Safi,Écran 24 pouces,12,134.54,Auguste Bonnet
+V00499,2026-01-12,Rabat-Salé-Kénitra,Souris,13,12.55,Louise Charles
+V00500,2026-03-24,Rabat-Salé-Kénitra,Écran 24 pouces,5,133.17,Jules Henry

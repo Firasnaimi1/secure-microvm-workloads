@@ -13,3 +13,10 @@ node_modules/
 .vscode/
 .idea/
 .DS_Store
+target-apps/*/data/*
+!target-apps/*/data/.gitkeep
+target-apps/*/data/*
+!target-apps/*/data/.gitkeep
+__pycache__/
+.pytest_cache/
+.venv/
