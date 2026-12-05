@@ -117,7 +117,7 @@ do_up() {
 
   args+=("$IMAGE")
 
-  "${args[@]}" >/dev/null
+  MSYS_NO_PATHCONV=1 "${args[@]}" >/dev/null
 
   if ! wait_healthy; then
     cleanup_container
