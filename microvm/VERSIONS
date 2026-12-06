@@ -1,0 +1,6 @@
+firecracker_version=1.10.1
+firecracker_arch=x86_64
+kernel_url=https://s3.amazonaws.com/spec.ccfc.min/firecracker-ci/v1.10/x86_64/vmlinux-6.1.102
+kernel_file=vmlinux-6.1.102
+host_kernel=6.18.58.1-microsoft-standard-WSL2
+date_utc=2026-12-05T21:33:35Z
