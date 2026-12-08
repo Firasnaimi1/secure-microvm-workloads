@@ -4,29 +4,47 @@ set -euo pipefail
 usage() { echo "Usage: $(basename "$0") <application> <up|down>" >&2; exit 1; }
 [[ $# -eq 2 ]] || usage
 APP="$1"; ACTION="$2"
-
-case "$APP" in
-  citizen-registry-api) PORT=8001; NET_OCTET=1 ;;
-  document-vault)       PORT=8002; NET_OCTET=2 ;;
-  reporting-service)    PORT=8003; NET_OCTET=3 ;;
-  *) echo "Unknown application: $APP" >&2; exit 1 ;;
-esac
 case "$ACTION" in up|down) ;; *) echo "Unknown action: $ACTION" >&2; exit 1 ;; esac
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-KERNEL="$ROOT_DIR/images/kernel/vmlinux"
-ROOTFS="$ROOT_DIR/images/rootfs/${APP}.ext4"
-DATA_IMG="$ROOT_DIR/images/data/${APP}-data.ext4"
+CONFIG="$ROOT_DIR/config/${APP}.json"
+[[ -f "$CONFIG" ]] || { echo "Config not found: $CONFIG" >&2; exit 1; }
+
+require_cmd() { command -v "$1" >/dev/null 2>&1 || { echo "Missing command: $1" >&2; exit 1; }; }
+require_cmd jq
+
+cfg() { jq -r "$1" "$CONFIG"; }
+
+PORT="$(cfg '.runtime.host_port')"
+NET_OCTET="$(cfg '.runtime.net_octet')"
+TAP="$(cfg '.runtime.tap')"
+HOST_CIDR="$(cfg '.runtime.host_cidr')"
+HOST_IP="${HOST_CIDR%/*}"
+GUEST_IP="$(cfg '.runtime.guest_ip')"
+
 RUNTIME_BASE="${MICROVM_RUNTIME_DIR:-/tmp/microvm}"
 LOG_DIR="$ROOT_DIR/logs/$APP"; SOCK_DIR="$RUNTIME_BASE/sockets"; RUN_DIR="$RUNTIME_BASE/run"
 mkdir -p "$LOG_DIR" "$SOCK_DIR" "$RUN_DIR"
 
-TAP="tap-${NET_OCTET}"; HOST_IP="172.16.${NET_OCTET}.1"; GUEST_IP="172.16.${NET_OCTET}.2"
 API_SOCK="$SOCK_DIR/${APP}.sock"; PID_FILE="$RUN_DIR/${APP}.pid"; LOG_FILE="$LOG_DIR/firecracker.log"
 HEALTH_URL="http://127.0.0.1:${PORT}/health"; TIMEOUT=60
 
-require_cmd() { command -v "$1" >/dev/null 2>&1 || { echo "Missing command: $1" >&2; exit 1; }; }
+RESOLVED="$(sed "s|@ROOT@|$ROOT_DIR|g" "$CONFIG")"
+
+api_put() {
+  local endpoint="$1" filter="$2"
+  curl --unix-socket "$API_SOCK" -fsS -X PUT "http://localhost/${endpoint}" \
+    -H 'Accept: application/json' -H 'Content-Type: application/json' \
+    -d "$(printf '%s' "$RESOLVED" | jq -c "$filter")" >/dev/null
+}
+
+check_images() {
+  local p
+  while IFS= read -r p; do
+    [[ -f "$p" ]] || { echo "Image not found: $p (run setup-host.sh / build-rootfs.sh)" >&2; exit 1; }
+  done < <(printf '%s' "$RESOLVED" | jq -r '.api["boot-source"].kernel_image_path, (.api.drives[].path_on_host)')
+}
 
 cleanup_net() {
   sudo ip link del "$TAP" 2>/dev/null || true
@@ -61,15 +79,13 @@ wait_healthy() {
 
 do_up() {
   require_cmd firecracker; require_cmd curl; require_cmd ip; require_cmd nft; require_cmd jq
-  [[ -f "$KERNEL" ]] || { echo "Kernel not found: $KERNEL (run setup-host.sh)" >&2; exit 1; }
-  [[ -f "$ROOTFS" ]] || { echo "Rootfs not found: $ROOTFS (run build-rootfs.sh $APP)" >&2; exit 1; }
-  [[ -f "$DATA_IMG" ]] || { echo "Data image not found: $DATA_IMG (run build-rootfs.sh $APP)" >&2; exit 1; }
+  check_images
 
   do_down >/dev/null 2>&1 || true
 
-  echo "== Creating network ($TAP 172.16.${NET_OCTET}.0/30) =="
+  echo "== Creating network ($TAP ${HOST_CIDR}) =="
   sudo ip tuntap add dev "$TAP" mode tap
-  sudo ip addr add "${HOST_IP}/30" dev "$TAP"
+  sudo ip addr add "${HOST_CIDR}" dev "$TAP"
   sudo ip link set "$TAP" up
   sudo sysctl -w net.ipv4.ip_forward=1 >/dev/null
   sudo sysctl -w net.ipv4.conf.all.route_localnet=1 >/dev/null
@@ -97,25 +113,19 @@ NFT
   firecracker --api-sock "$API_SOCK" --log-path "$LOG_FILE" --level Info --show-level --show-log-origin >"$LOG_DIR/firecracker.stdout.log" 2>&1 &
   echo $! > "$PID_FILE"; sleep 0.2
 
-  curl --unix-socket "$API_SOCK" -fsS -X PUT 'http://localhost/boot-source' \
-    -H 'Accept: application/json' -H 'Content-Type: application/json' \
-    -d "$(jq -n --arg k "$KERNEL" --arg ba "console=ttyS0 reboot=k panic=1 pci=off init=/sbin/app-init" '{kernel_image_path:$k, boot_args:$ba}')" >/dev/null
+  api_put "boot-source" '.api["boot-source"]'
+  api_put "machine-config" '.api["machine-config"]'
 
-  curl --unix-socket "$API_SOCK" -fsS -X PUT 'http://localhost/drives/rootfs' \
-    -H 'Accept: application/json' -H 'Content-Type: application/json' \
-    -d "$(jq -n --arg p "$ROOTFS" '{drive_id:"rootfs", path_on_host:$p, is_root_device:true, is_read_only:true}')" >/dev/null
+  local drive id iface
+  while IFS= read -r drive; do
+    id="$(printf '%s' "$drive" | jq -r '.drive_id')"
+    api_put "drives/${id}" ".api.drives[] | select(.drive_id == \"${id}\")"
+  done < <(printf '%s' "$RESOLVED" | jq -c '.api.drives[]')
 
-  curl --unix-socket "$API_SOCK" -fsS -X PUT 'http://localhost/drives/data' \
-    -H 'Accept: application/json' -H 'Content-Type: application/json' \
-    -d "$(jq -n --arg p "$DATA_IMG" '{drive_id:"data", path_on_host:$p, is_root_device:false, is_read_only:false}')" >/dev/null
-
-  curl --unix-socket "$API_SOCK" -fsS -X PUT 'http://localhost/network-interfaces/eth0' \
-    -H 'Accept: application/json' -H 'Content-Type: application/json' \
-    -d "$(jq -n --arg iface "$TAP" --arg mac "AA:FC:00:00:00:0${NET_OCTET}" '{iface_id:"eth0", guest_mac:$mac, host_dev_name:$iface}')" >/dev/null
-
-  curl --unix-socket "$API_SOCK" -fsS -X PUT 'http://localhost/machine-config' \
-    -H 'Accept: application/json' -H 'Content-Type: application/json' \
-    -d '{"vcpu_count":2,"mem_size_mib":512,"smt":false}' >/dev/null
+  while IFS= read -r iface; do
+    id="$(printf '%s' "$iface" | jq -r '.iface_id')"
+    api_put "network-interfaces/${id}" ".api[\"network-interfaces\"][] | select(.iface_id == \"${id}\")"
+  done < <(printf '%s' "$RESOLVED" | jq -c '.api["network-interfaces"][]')
 
   curl --unix-socket "$API_SOCK" -fsS -X PUT 'http://localhost/actions' \
     -H 'Accept: application/json' -H 'Content-Type: application/json' \
