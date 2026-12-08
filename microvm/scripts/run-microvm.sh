@@ -9,25 +9,25 @@ case "$ACTION" in up|down) ;; *) echo "Unknown action: $ACTION" >&2; exit 1 ;; e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 CONFIG="$ROOT_DIR/config/${APP}.json"
+NET_SCRIPT="$ROOT_DIR/network/network.sh"
 [[ -f "$CONFIG" ]] || { echo "Config not found: $CONFIG" >&2; exit 1; }
+[[ -f "$NET_SCRIPT" ]] || { echo "Network script not found: $NET_SCRIPT" >&2; exit 1; }
 
 require_cmd() { command -v "$1" >/dev/null 2>&1 || { echo "Missing command: $1" >&2; exit 1; }; }
 require_cmd jq
 
 cfg() { jq -r "$1" "$CONFIG"; }
+now_ms() { date +%s%3N; }
+iso_now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 
 PORT="$(cfg '.runtime.host_port')"
-NET_OCTET="$(cfg '.runtime.net_octet')"
-TAP="$(cfg '.runtime.tap')"
-HOST_CIDR="$(cfg '.runtime.host_cidr')"
-HOST_IP="${HOST_CIDR%/*}"
-GUEST_IP="$(cfg '.runtime.guest_ip')"
 
 RUNTIME_BASE="${MICROVM_RUNTIME_DIR:-/tmp/microvm}"
 LOG_DIR="$ROOT_DIR/logs/$APP"; SOCK_DIR="$RUNTIME_BASE/sockets"; RUN_DIR="$RUNTIME_BASE/run"
 mkdir -p "$LOG_DIR" "$SOCK_DIR" "$RUN_DIR"
 
 API_SOCK="$SOCK_DIR/${APP}.sock"; PID_FILE="$RUN_DIR/${APP}.pid"; LOG_FILE="$LOG_DIR/firecracker.log"
+METRICS_FILE="$LOG_DIR/metrics.json"
 HEALTH_URL="http://127.0.0.1:${PORT}/health"; TIMEOUT=60
 
 RESOLVED="$(sed "s|@ROOT@|$ROOT_DIR|g" "$CONFIG")"
@@ -46,11 +46,6 @@ check_images() {
   done < <(printf '%s' "$RESOLVED" | jq -r '.api["boot-source"].kernel_image_path, (.api.drives[].path_on_host)')
 }
 
-cleanup_net() {
-  sudo ip link del "$TAP" 2>/dev/null || true
-  sudo nft delete table inet "microvm_${NET_OCTET}" 2>/dev/null || true
-}
-
 stop_fc() {
   if [[ -f "$PID_FILE" ]]; then
     local pid; pid="$(cat "$PID_FILE" 2>/dev/null || true)"
@@ -64,7 +59,11 @@ stop_fc() {
   rm -f "$API_SOCK"
 }
 
-do_down() { stop_fc; cleanup_net; echo "${APP} stopped."; }
+do_down() {
+  stop_fc
+  "$NET_SCRIPT" "$APP" down >/dev/null 2>&1 || true
+  echo "${APP} stopped."
+}
 
 wait_healthy() {
   local e=0
@@ -77,36 +76,48 @@ wait_healthy() {
   return 1
 }
 
+write_metrics() {
+  local pid uid seccomp
+  pid="$(cat "$PID_FILE" 2>/dev/null || true)"
+  uid="$(awk '/^Uid:/{print $2}' "/proc/${pid}/status" 2>/dev/null || true)"
+  seccomp="$(awk '/^Seccomp:/{print $2}' "/proc/${pid}/status" 2>/dev/null || true)"
+  jq -n \
+    --arg app "$APP" \
+    --arg mode "direct" \
+    --arg started_at "$STARTED_AT" \
+    --arg health_url "$HEALTH_URL" \
+    --argjson boot_ms "$BOOT_MS" \
+    --argjson pid "${pid:-0}" \
+    --argjson uid "${uid:-0}" \
+    --argjson seccomp "${seccomp:-0}" \
+    --argjson vcpu "$(cfg '.api["machine-config"].vcpu_count')" \
+    --argjson mem_mib "$(cfg '.api["machine-config"].mem_size_mib')" \
+    '{
+      application: $app,
+      mode: $mode,
+      started_at: $started_at,
+      boot_ms: $boot_ms,
+      health_url: $health_url,
+      healthy: true,
+      pid: $pid,
+      uid: $uid,
+      seccomp: $seccomp,
+      vcpu_count: $vcpu,
+      mem_size_mib: $mem_mib
+    }' >"$METRICS_FILE"
+}
+
 do_up() {
   require_cmd firecracker; require_cmd curl; require_cmd ip; require_cmd nft; require_cmd jq
   check_images
 
+  sudo -v
   do_down >/dev/null 2>&1 || true
 
-  echo "== Creating network ($TAP ${HOST_CIDR}) =="
-  sudo ip tuntap add dev "$TAP" mode tap
-  sudo ip addr add "${HOST_CIDR}" dev "$TAP"
-  sudo ip link set "$TAP" up
-  sudo sysctl -w net.ipv4.ip_forward=1 >/dev/null
-  sudo sysctl -w net.ipv4.conf.all.route_localnet=1 >/dev/null
+  STARTED_AT="$(iso_now)"
+  local start_ms; start_ms="$(now_ms)"
 
-  sudo nft -f - <<NFT
-add table inet microvm_${NET_OCTET}
-delete table inet microvm_${NET_OCTET}
-add table inet microvm_${NET_OCTET}
-add chain inet microvm_${NET_OCTET} forward { type filter hook forward priority 0; policy drop; }
-add rule inet microvm_${NET_OCTET} forward iifname "$TAP" oifname != "$TAP" ip daddr 172.16.0.0/12 drop
-add rule inet microvm_${NET_OCTET} forward iifname "$TAP" oifname "$TAP" drop
-add rule inet microvm_${NET_OCTET} forward iifname "$TAP" oifname != "lo" accept
-add rule inet microvm_${NET_OCTET} forward oifname "$TAP" ct state established,related accept
-add chain inet microvm_${NET_OCTET} prerouting { type nat hook prerouting priority -100; }
-add rule inet microvm_${NET_OCTET} prerouting iifname "lo" ip daddr 127.0.0.1 tcp dport ${PORT} dnat ip to ${GUEST_IP}:${PORT}
-add chain inet microvm_${NET_OCTET} output { type nat hook output priority -100; }
-add rule inet microvm_${NET_OCTET} output ip daddr 127.0.0.1 tcp dport ${PORT} dnat ip to ${GUEST_IP}:${PORT}
-add chain inet microvm_${NET_OCTET} postrouting { type nat hook postrouting priority 100; }
-add rule inet microvm_${NET_OCTET} postrouting oifname "$TAP" ip daddr ${GUEST_IP} tcp dport ${PORT} snat ip to ${HOST_IP}
-add rule inet microvm_${NET_OCTET} postrouting oifname != "lo" ip saddr ${GUEST_IP} masquerade
-NFT
+  "$NET_SCRIPT" "$APP" up
 
   echo "== Starting Firecracker =="
   rm -f "$API_SOCK" "$LOG_FILE"; touch "$LOG_FILE"
@@ -138,6 +149,9 @@ NFT
     do_down
     exit 1
   fi
+
+  BOOT_MS=$(( $(now_ms) - start_ms ))
+  write_metrics
   echo "${APP} is up (${HEALTH_URL})"
 }
 

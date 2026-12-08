@@ -9,19 +9,19 @@ case "$ACTION" in up|down) ;; *) echo "Unknown action: $ACTION" >&2; exit 1 ;; e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 CONFIG="$ROOT_DIR/config/${APP}.json"
+NET_SCRIPT="$ROOT_DIR/network/network.sh"
 [[ -f "$CONFIG" ]] || { echo "Config not found: $CONFIG" >&2; exit 1; }
+[[ -f "$NET_SCRIPT" ]] || { echo "Network script not found: $NET_SCRIPT" >&2; exit 1; }
 
 require_cmd() { command -v "$1" >/dev/null 2>&1 || { echo "Missing command: $1" >&2; exit 1; }; }
 require_cmd jq
 
 cfg() { jq -r "$1" "$CONFIG"; }
+now_ms() { date +%s%3N; }
+iso_now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 
 PORT="$(cfg '.runtime.host_port')"
-NET_OCTET="$(cfg '.runtime.net_octet')"
 TAP="$(cfg '.runtime.tap')"
-HOST_CIDR="$(cfg '.runtime.host_cidr')"
-HOST_IP="${HOST_CIDR%/*}"
-GUEST_IP="$(cfg '.runtime.guest_ip')"
 
 UID_="$(cfg '.hardening.uid')"
 GID_="$(cfg '.hardening.gid')"
@@ -36,14 +36,8 @@ PID_FILE_HOST="${JAIL_ROOT}/firecracker.pid"
 LOG_DIR="$ROOT_DIR/logs/$APP"
 mkdir -p "$LOG_DIR"
 JAILER_LOG="$LOG_DIR/jailer.out"
+METRICS_FILE="$LOG_DIR/metrics.json"
 HEALTH_URL="http://127.0.0.1:${PORT}/health"; TIMEOUT=90
-
-nft_table="microvm_${NET_OCTET}"
-
-cleanup_net() {
-  sudo ip link del "$TAP" 2>/dev/null || true
-  sudo nft delete table inet "$nft_table" 2>/dev/null || true
-}
 
 fc_pid() { sudo cat "$PID_FILE_HOST" 2>/dev/null || true; }
 
@@ -62,38 +56,16 @@ remove_jail() {
   sudo rmdir "/sys/fs/cgroup/firecracker/${APP}" 2>/dev/null || true
 }
 
-do_down() { stop_fc; cleanup_net; remove_jail; echo "${APP} (jailed) stopped."; }
+do_down() {
+  stop_fc
+  "$NET_SCRIPT" "$APP" down >/dev/null 2>&1 || true
+  remove_jail
+  echo "${APP} (jailed) stopped."
+}
 
 prepare_cgroups() {
   sudo mkdir -p /sys/fs/cgroup/firecracker
   echo '+cpu +memory +pids' | sudo tee /sys/fs/cgroup/firecracker/cgroup.subtree_control >/dev/null
-}
-
-setup_network() {
-  echo "== Creating network ($TAP ${HOST_CIDR}) =="
-  sudo ip tuntap add dev "$TAP" mode tap
-  sudo ip addr add "${HOST_CIDR}" dev "$TAP"
-  sudo ip link set "$TAP" up
-  sudo sysctl -w net.ipv4.ip_forward=1 >/dev/null
-  sudo sysctl -w net.ipv4.conf.all.route_localnet=1 >/dev/null
-
-  sudo nft -f - <<NFT
-add table inet ${nft_table}
-delete table inet ${nft_table}
-add table inet ${nft_table}
-add chain inet ${nft_table} forward { type filter hook forward priority 0; policy drop; }
-add rule inet ${nft_table} forward iifname "$TAP" oifname != "$TAP" ip daddr 172.16.0.0/12 drop
-add rule inet ${nft_table} forward iifname "$TAP" oifname "$TAP" drop
-add rule inet ${nft_table} forward iifname "$TAP" oifname != "lo" accept
-add rule inet ${nft_table} forward oifname "$TAP" ct state established,related accept
-add chain inet ${nft_table} prerouting { type nat hook prerouting priority -100; }
-add rule inet ${nft_table} prerouting iifname "lo" ip daddr 127.0.0.1 tcp dport ${PORT} dnat ip to ${GUEST_IP}:${PORT}
-add chain inet ${nft_table} output { type nat hook output priority -100; }
-add rule inet ${nft_table} output ip daddr 127.0.0.1 tcp dport ${PORT} dnat ip to ${GUEST_IP}:${PORT}
-add chain inet ${nft_table} postrouting { type nat hook postrouting priority 100; }
-add rule inet ${nft_table} postrouting oifname "$TAP" ip daddr ${GUEST_IP} tcp dport ${PORT} snat ip to ${HOST_IP}
-add rule inet ${nft_table} postrouting oifname != "lo" ip saddr ${GUEST_IP} masquerade
-NFT
 }
 
 prepare_jail() {
@@ -194,6 +166,48 @@ wait_healthy() {
   return 1
 }
 
+write_metrics() {
+  local pid uid seccomp cgdir cpu_max mem_max pids_max
+  pid="$(fc_pid)"
+  uid="$(sudo awk '/^Uid:/{print $2}' "/proc/${pid}/status" 2>/dev/null || true)"
+  seccomp="$(sudo awk '/^Seccomp:/{print $2}' "/proc/${pid}/status" 2>/dev/null || true)"
+  cgdir="/sys/fs/cgroup/firecracker/${APP}"
+  cpu_max="$(cat "$cgdir/cpu.max" 2>/dev/null || true)"
+  mem_max="$(cat "$cgdir/memory.max" 2>/dev/null || true)"
+  pids_max="$(cat "$cgdir/pids.max" 2>/dev/null || true)"
+  jq -n \
+    --arg app "$APP" \
+    --arg mode "jailed" \
+    --arg started_at "$STARTED_AT" \
+    --arg health_url "$HEALTH_URL" \
+    --arg jail_root "$JAIL_ROOT" \
+    --arg cpu_max "$cpu_max" \
+    --arg mem_max "$mem_max" \
+    --arg pids_max "$pids_max" \
+    --argjson boot_ms "$BOOT_MS" \
+    --argjson pid "${pid:-0}" \
+    --argjson uid "${uid:-0}" \
+    --argjson seccomp "${seccomp:-0}" \
+    --argjson vcpu "$(cfg '.api["machine-config"].vcpu_count')" \
+    --argjson mem_mib "$(cfg '.api["machine-config"].mem_size_mib')" \
+    '{
+      application: $app,
+      mode: $mode,
+      started_at: $started_at,
+      boot_ms: $boot_ms,
+      health_url: $health_url,
+      healthy: true,
+      pid: $pid,
+      uid: $uid,
+      seccomp: $seccomp,
+      chroot: true,
+      jail_root: $jail_root,
+      vcpu_count: $vcpu,
+      mem_size_mib: $mem_mib,
+      cgroups: {cpu_max: $cpu_max, memory_max: $mem_max, pids_max: $pids_max}
+    }' >"$METRICS_FILE"
+}
+
 do_up() {
   require_cmd firecracker; require_cmd jailer; require_cmd curl
   require_cmd ip; require_cmd nft; require_cmd jq
@@ -204,8 +218,11 @@ do_up() {
   sudo -v
   do_down >/dev/null 2>&1 || true
 
+  STARTED_AT="$(iso_now)"
+  local start_ms; start_ms="$(now_ms)"
+
   prepare_cgroups
-  setup_network
+  "$NET_SCRIPT" "$APP" up
   prepare_jail
   start_jailer
 
@@ -225,6 +242,8 @@ do_up() {
     do_down; exit 1
   fi
 
+  BOOT_MS=$(( $(now_ms) - start_ms ))
+  write_metrics
   echo "${APP} (jailed) is up (${HEALTH_URL})"
 }
 
