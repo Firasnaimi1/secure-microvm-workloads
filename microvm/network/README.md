@@ -19,10 +19,15 @@ so the network stays consistent with the rest of the VM definition.
 
 ```bash
 bash microvm/network/network.sh <application> up
+bash microvm/network/network.sh <application> up basic
 bash microvm/network/network.sh <application> down
 ```
 
-The two MicroVM launchers call this script automatically, so it rarely needs to
+The optional `basic` mode keeps the TAP device, the loopback port redirect and
+the masquerading, but does not install the `forward` filtering chain. It is used
+by the unhardened baseline (`run-microvm-basic.sh`).
+
+The MicroVM launchers call this script automatically, so it rarely needs to
 be invoked by hand (it is useful for debugging or for cleaning up a failed run).
 
 ## Topology
