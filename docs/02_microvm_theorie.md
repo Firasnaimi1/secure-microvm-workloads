@@ -264,6 +264,12 @@ Two launchers are provided:
   Firecracker through the jailer with chroot, namespaces, cgroups v2, the
   unprivileged user and rate limiters. This is the hardened mode.
 
+The `POST /debug/exec` endpoint is disabled by default. To enable it without
+rebuilding the root filesystem, set `"enable_vuln": true` in the application's
+`runtime` block, or launch with `ENABLE_VULN=1`. The launcher then appends
+`LAB_VULN=1` to the kernel command line, and the init script exports
+`ENABLE_VULN=1` to the application.
+
 Both wait for `GET /health`, and both clean up the VM, the TAP device and the
 `nftables` rules on `down`.
 
