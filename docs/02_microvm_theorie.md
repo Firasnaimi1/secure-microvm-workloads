@@ -255,11 +255,14 @@ the separate data image.
 
 ### 9.2 Running a VM
 
-Two launchers are provided:
+Three launchers are provided:
 
+- `microvm/scripts/run-microvm-basic.sh <application> up|down` runs Firecracker
+  directly with no network filtering and no I/O rate limiters. It is the
+  unhardened baseline used to show what the hardening controls add.
 - `microvm/scripts/run-microvm.sh <application> up|down` runs Firecracker
-  directly on the host, without the jailer. It is useful as a baseline to
-  compare against the hardened mode.
+  directly on the host, without the jailer, but keeps the filtered network and
+  the rate limiters.
 - `microvm/scripts/run-microvm-jailed.sh <application> up|down` runs
   Firecracker through the jailer with chroot, namespaces, cgroups v2, the
   unprivileged user and rate limiters. This is the hardened mode.
@@ -270,7 +273,7 @@ rebuilding the root filesystem, set `"enable_vuln": true` in the application's
 `LAB_VULN=1` to the kernel command line, and the init script exports
 `ENABLE_VULN=1` to the application.
 
-Both wait for `GET /health`, and both clean up the VM, the TAP device and the
+All of them wait for `GET /health` and clean up the VM, the TAP device and the
 `nftables` rules on `down`.
 
 ### 9.3 Logs and metrics
