@@ -6,7 +6,8 @@
     "tap": "tap-1",
     "host_cidr": "172.16.1.1/30",
     "guest_ip": "172.16.1.2",
-    "guest_mac": "AA:FC:00:00:00:01"
+    "guest_mac": "AA:FC:00:00:00:01",
+    "enable_vuln": false
   },
   "hardening": {
     "uid": 30000,

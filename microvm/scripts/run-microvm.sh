@@ -21,6 +21,10 @@ now_ms() { date +%s%3N; }
 iso_now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 
 PORT="$(cfg '.runtime.host_port')"
+VULN_ENABLED=false
+if [[ "${ENABLE_VULN:-0}" == "1" || "$(cfg '.runtime.enable_vuln // false')" == "true" ]]; then
+  VULN_ENABLED=true
+fi
 
 RUNTIME_BASE="${MICROVM_RUNTIME_DIR:-/tmp/microvm}"
 LOG_DIR="$ROOT_DIR/logs/$APP"; SOCK_DIR="$RUNTIME_BASE/sockets"; RUN_DIR="$RUNTIME_BASE/run"
@@ -124,7 +128,11 @@ do_up() {
   firecracker --api-sock "$API_SOCK" --log-path "$LOG_FILE" --level Info --show-level --show-log-origin >"$LOG_DIR/firecracker.stdout.log" 2>&1 &
   echo $! > "$PID_FILE"; sleep 0.2
 
-  api_put "boot-source" '.api["boot-source"]'
+  local boot_filter='.api["boot-source"]'
+  if [[ "$VULN_ENABLED" == "true" ]]; then
+    boot_filter='.api["boot-source"] | .boot_args += " LAB_VULN=1"'
+  fi
+  api_put "boot-source" "$boot_filter"
   api_put "machine-config" '.api["machine-config"]'
 
   local drive id iface

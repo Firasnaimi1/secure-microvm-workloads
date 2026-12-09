@@ -71,6 +71,7 @@ set -eux
 export DATA_DIR=/data
 export PORT=${PORT}
 export ENABLE_VULN=\${ENABLE_VULN:-0}
+if grep -q "LAB_VULN=1" /proc/cmdline 2>/dev/null; then export ENABLE_VULN=1; fi
 export PYTHONUNBUFFERED=1
 export PYTHONDONTWRITEBYTECODE=1
 export HOME=/tmp

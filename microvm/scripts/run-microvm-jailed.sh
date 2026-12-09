@@ -22,6 +22,10 @@ iso_now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 
 PORT="$(cfg '.runtime.host_port')"
 TAP="$(cfg '.runtime.tap')"
+VULN_ENABLED=false
+if [[ "${ENABLE_VULN:-0}" == "1" || "$(cfg '.runtime.enable_vuln // false')" == "true" ]]; then
+  VULN_ENABLED=true
+fi
 
 UID_="$(cfg '.hardening.uid')"
 GID_="$(cfg '.hardening.gid')"
@@ -132,8 +136,11 @@ api_put() {
 
 configure_api() {
   local drive id iface
-  api_put "boot-source" \
-    "$(jq -c '.api["boot-source"] | .kernel_image_path="/kernel"' "$CONFIG")"
+  local boot_filter='.api["boot-source"] | .kernel_image_path="/kernel"'
+  if [[ "$VULN_ENABLED" == "true" ]]; then
+    boot_filter='.api["boot-source"] | .kernel_image_path="/kernel" | .boot_args += " LAB_VULN=1"'
+  fi
+  api_put "boot-source" "$(jq -c "$boot_filter" "$CONFIG")"
   api_put "machine-config" \
     "$(jq -c '.api["machine-config"]' "$CONFIG")"
 
