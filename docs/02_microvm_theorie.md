@@ -1,10 +1,6 @@
-# MicroVM Environment: Architecture and Hardening
+﻿# MicroVM Environment: Architecture and Hardening
 
-This document describes the MicroVM environment used in this project: how
-Firecracker boots a virtual machine, how storage and networking are wired, which
-hardening layers are applied on top of the hypervisor, and how to verify them.
-It also compares MicroVMs with containers, classical virtual machines and other
-sandboxing solutions, and lists the practical limits of the approach.
+Firecracker boots a virtual machine with a minimal device model. The sections below cover architecture, storage and networking layout, hardening layers, verification, comparison with other isolation mechanisms, and operational limits.
 
 ## 1. What a MicroVM is
 
@@ -309,3 +305,4 @@ non-zero if any check fails.
 - NIST SP 800-190, *Application Container Security Guide* (for the container
   comparison baseline).
 - OWASP Top 10 (for the application-level threat context).
+

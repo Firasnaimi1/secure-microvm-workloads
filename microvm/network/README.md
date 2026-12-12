@@ -58,6 +58,13 @@ be invoked by hand (it is useful for debugging or for cleaning up a failed run).
   filtered here and by the MicroVM rate limiters).
 - Allow return traffic (`established`, `related`) back to the guest.
 
+**Input filtering (`input` chain)**
+
+- Drop new connections initiated by the guest towards the host, so host
+  services other than the loopback port redirect stay unreachable.
+- Keep return traffic of the loopback port redirect working by accepting
+  `established` and `related` packets on the TAP interface.
+
 **Port redirection (`prerouting` / `output`)**
 
 - `127.0.0.1:<port>` is DNAT-ed to `<guest_ip>:<port>` so the application is

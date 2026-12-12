@@ -1,10 +1,6 @@
-# Security Test Methodology
+﻿# Security Test Methodology
 
-This document describes how the isolation of the three target applications is
-measured. The same attacks run against every environment; the only thing that
-changes is the isolation layer around the application. Results are collected as
-JSON records so that a matrix "attack x environment" can be built without
-manual interpretation.
+The isolation of the three target applications is measured with the same attack suite across every environment. Only the isolation layer changes. Results are stored as JSON records for direct attack-by-environment comparison.
 
 ## 1. Scenario
 
@@ -295,3 +291,4 @@ python3 security-tests/audits/lynis_guest.py --env container-default --app citiz
 ```
 
 Reports are stored under `security-tests/audits/results/`.
+

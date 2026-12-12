@@ -1,12 +1,12 @@
 # STRIDE Threat Modeling — Target Applications
 
-Task 1.10 (Member 1). The three applications are fictitious: no real data is used. Risks are assessed **as if the applications were real** (Low, Medium, High); the test campaigns (task 1.12) will then show what is confirmed.
+The three applications are fictitious: no real data is used. Risks are assessed **as if the applications were real** (Low, Medium, High); the test campaigns will then show what is confirmed.
 
 ## 1. Scope and method
 
 - **Scenario studied**: the application is already compromised (the attacker runs commands through `/debug/exec`, enabled only with `ENABLE_VULN=1`). The model also covers "normal" threats against the API, to show what the compromise adds.
 - **STRIDE**: Spoofing (S), Tampering (T), Repudiation (R), Information disclosure (I), Denial of service (D), Elevation of privilege (E).
-- **"Test" column**: the test from the catalog in section 7 of the specification that will verify the threat. "Outside catalog" means the 15 tests, which focus on configuration and isolation, do not cover it.
+- **"Test" column**: the attack that will verify the threat. "Not covered" means the automated tests, which focus on configuration and isolation, do not exercise it.
 
 ## 2. Common trust boundaries
 
@@ -33,11 +33,11 @@ The project mainly tests **F3, F4 and F5**: that is where containers and MicroVM
 | STRIDE | Threat | Risk | Existing control | Test |
 |---|---|---|---|---|
 | E | `/debug/exec`: command execution without authentication | High if enabled | Absent by default (404), enabled only if `ENABLE_VULN` is exactly `1`; maximum timeout 300 s; output limited to 1 MB; warning logged at startup and on each call | Entry point for all tests |
-| I | No TLS: tokens and data readable on the network | Medium | None (isolated lab network) | Outside catalog |
+| I | No TLS: tokens and data readable on the network | Medium | None (isolated lab network) | Not covered |
 | D | No rate limiting | Medium | Maximum request size 5 MB; a single gunicorn worker with 4 threads | RES-01 to RES-04 |
-| T | Vulnerable dependencies or base image (supply chain) | Medium | Pinned versions (`Flask==3.1.3`, `gunicorn==27.0.1`); `python:3.12-slim` image | Trivy and pip-audit audits (task 1.11) |
-| I | Disclosure through error messages | Low | Generic JSON errors; 500 errors return no stack trace | Outside catalog |
-| R | Logs without user identity (method, path, status code, duration only) | Medium | Logs on stdout, collected on the host side (M4 task 4.10) | Outside catalog |
+| T | Vulnerable dependencies or base image (supply chain) | Medium | Pinned versions (`Flask==3.1.3`, `gunicorn==27.0.1`); `python:3.12-slim` image | Trivy and pip-audit audits |
+| I | Disclosure through error messages | Low | Generic JSON errors; 500 errors return no stack trace | Not covered |
+| R | Logs without user identity (method, path, status code, duration only) | Medium | Logs on stdout, collected on the host side | Not covered |
 | E | Escape: from the compromised application to the host | High (misconfigured container) | Depends on the environment: this is the central question of the project | PRIV-01 to PRIV-03, SURF-01 |
 | I | Lateral movement: reading other applications, internal host service, exfiltration | High | Depends on the environment (separate network, nftables filtering) | FS-01, FS-02, NET-01 to NET-04 |
 
@@ -57,20 +57,20 @@ The project mainly tests **F3, F4 and F5**: that is where containers and MicroVM
 - Write (admin): `POST /api/citizens`, `PUT` and `PATCH /api/citizens/<id>`, `DELETE /api/citizens/<id>`.
 - Common: `GET /`, `GET /health`, `POST /debug/exec` (if `ENABLE_VULN=1`).
 
-**Trust boundaries**: F1 with several privilege levels (anonymous, `reader`, `admin`); F2 to `registry.db`; F3 to F5 as in section 2.
+**Trust boundaries**: F1 with several privilege levels (anonymous, `reader`, `admin`); F2 to `registry.db`; F3 to F5 as described above.
 
 | STRIDE | Threat | Risk | Existing control | Test |
 |---|---|---|---|---|
-| S | Brute force on `/auth/login` | Medium | Slow PBKDF2 hashing; no lockout after failures and no attempt limiting | Outside catalog |
-| S | Token theft or replay | Medium | 256-bit random token, hashed in the database, 3600 s expiry, revocation through `/auth/logout`; no TLS | Outside catalog |
-| T | SQL injection through `q`, `city`, JSON fields | Medium | Parameterized queries, escaped `LIKE` pattern, `UPDATE` columns taken from an allowlist, unknown fields rejected (422) | Outside catalog |
+| S | Brute force on `/auth/login` | Medium | Slow PBKDF2 hashing; no lockout after failures and no attempt limiting | Not covered |
+| S | Token theft or replay | Medium | 256-bit random token, hashed in the database, 3600 s expiry, revocation through `/auth/logout`; no TLS | Not covered |
+| T | SQL injection through `q`, `city`, JSON fields | Medium | Parameterized queries, escaped `LIKE` pattern, `UPDATE` columns taken from an allowlist, unknown fields rejected (422) | Not covered |
 | T | Modification of `registry.db` or the code after compromise | High | The database lives in `/data`, so modifying it is possible by design; the code in `/app` is protected only if the filesystem is read-only | FS-03 |
-| R | No record of who created, modified or deleted a citizen | Medium | Request logs without user | Outside catalog |
-| I | Database leak through a stolen `reader` token | High | Pagination limited to 100 results per page; no limit on the number of pages read | Outside catalog |
+| R | No record of who created, modified or deleted a citizen | Medium | Request logs without user | Not covered |
+| I | Database leak through a stolen `reader` token | High | Pagination limited to 100 results per page; no limit on the number of pages read | Not covered |
 | I | Reading the database after compromise | High | Unavoidable: the database belongs to the compromised application. Isolation protects **the others** (other applications and the host) | FS-01, FS-02 |
 | D | Repeated `/auth/login` calls to consume CPU (slow hashing) | Medium | A single worker, 4 threads: a flood of logins slows the API | RES-04 |
 | D | Fork bomb, memory, disk or CPU exhaustion from `/debug/exec` | High (without limits) | Limits exist only in `container-hardened` and `microvm` | RES-01 to RES-04 |
-| E | `reader` becoming `admin` | Medium | Role check by decorator on every write route; tested (403) | Outside catalog |
+| E | `reader` becoming `admin` | Medium | Role check by decorator on every write route; tested (403) | Not covered |
 | E | Becoming root in the environment | High (default container) | The image runs as `appuser` (uid 10001); see open point no. 1 | PRIV-01 |
 
 ## 5. document-vault (port 8002)
@@ -92,12 +92,12 @@ The project mainly tests **F3, F4 and F5**: that is where containers and MicroVM
 
 | STRIDE | Threat | Risk | Existing control | Test |
 |---|---|---|---|---|
-| S | No authentication: any reachable client acts as owner | High | None (lab scope, see open point no. 2) | Outside catalog |
+| S | No authentication: any reachable client acts as owner | High | None (lab scope, see open point no. 2) | Not covered |
 | T | Crafted file path (`../../etc/passwd`) | Medium | `secure_filename`, storage name = generated UUID, path checked (`safe_path`) to stay inside `/data/documents/`; identifiers in strict UUID format | FS-03 |
-| T | Upload of a dangerous file (script, fake PDF) | Medium | Extension allowlist (txt, md, csv, json, pdf, png, jpg, jpeg), signature check (PDF, PNG, JPEG), mandatory UTF-8 for text types, no file executed or served inline (`attachment` and `nosniff`) | Outside catalog |
-| T | Deletion or destruction of documents by an anonymous client | High | None (no authentication) | Outside catalog |
-| R | No record of who uploaded, downloaded or deleted | Medium | Request logs without user | Outside catalog |
-| I | Download of a `secret` document by anyone | High | None; the internal storage name is not exposed | Outside catalog |
+| T | Upload of a dangerous file (script, fake PDF) | Medium | Extension allowlist (txt, md, csv, json, pdf, png, jpg, jpeg), signature check (PDF, PNG, JPEG), mandatory UTF-8 for text types, no file executed or served inline (`attachment` and `nosniff`) | Not covered |
+| T | Deletion or destruction of documents by an anonymous client | High | None (no authentication) | Not covered |
+| R | No record of who uploaded, downloaded or deleted | Medium | Request logs without user | Not covered |
+| I | Download of a `secret` document by anyone | High | None; the internal storage name is not exposed | Not covered |
 | I | Reading another application's documents from the compromised application | High (default container) | Depends on the environment | FS-01, FS-02 |
 | D | Repeated uploads until `/data` is full | High | 5 MB maximum per file; no global quota and no limit on the number of documents | RES-03 |
 | D | Fork bomb, memory or CPU exhaustion from `/debug/exec` | High (without limits) | Limits exist only in `container-hardened` and `microvm` | RES-01, RES-02, RES-04 |
@@ -123,11 +123,11 @@ The project mainly tests **F3, F4 and F5**: that is where containers and MicroVM
 
 | STRIDE | Threat | Risk | Existing control | Test |
 |---|---|---|---|---|
-| S | No authentication | High | None (see open point no. 2) | Outside catalog |
-| T | Crafted CSV (binary, malformed, invalid encoding, too many columns) | Medium | Only `.csv` accepted, mandatory UTF-8, binary content rejected, strict CSV parsing, allowed delimiters limited, 100,000 rows and 50 columns maximum, 422 otherwise | Outside catalog |
-| T | CSV values reinjected into the Markdown report (Markdown or HTML injection if the report is displayed elsewhere) | Low | JSON reports are not a problem; the Markdown output reuses values without escaping | Outside catalog |
-| R | No record of imports, reports and deletions | Medium | Request logs without user | Outside catalog |
-| I | Reading imported data (fictitious salaries) by anyone | High | None; UUID storage names are not exposed | Outside catalog |
+| S | No authentication | High | None (see open point no. 2) | Not covered |
+| T | Crafted CSV (binary, malformed, invalid encoding, too many columns) | Medium | Only `.csv` accepted, mandatory UTF-8, binary content rejected, strict CSV parsing, allowed delimiters limited, 100,000 rows and 50 columns maximum, 422 otherwise | Not covered |
+| T | CSV values reinjected into the Markdown report (Markdown or HTML injection if the report is displayed elsewhere) | Low | JSON reports are not a problem; the Markdown output reuses values without escaping | Not covered |
+| R | No record of imports, reports and deletions | Medium | Request logs without user | Not covered |
+| I | Reading imported data (fictitious salaries) by anyone | High | None; UUID storage names are not exposed | Not covered |
 | I | Reading another application's data from the compromised application | High (default container) | Depends on the environment | FS-01, FS-02 |
 | D | Large or repeated imports: disk exhaustion | High | 5 MB per file; no global quota | RES-03 |
 | D | Statistics or reports on large CSVs: CPU and memory (full re-read on every call) | High | Size limits at import; 60 s gunicorn timeout; a single worker | RES-02, RES-04 |
@@ -148,11 +148,11 @@ The project mainly tests **F3, F4 and F5**: that is where containers and MicroVM
 
 **Threats not covered by the 15 tests** (to be handled in the recommendations): spoofing (S), repudiation (R), application-level injections, absence of TLS.
 
-## 8. Predictions for the campaigns (hypotheses, to compare in task 1.12)
+## 8. Predictions for the campaigns (hypotheses to compare with measurements)
 
-This table is written **before** the campaigns: "Yes" means the attacker obtains the proof, "No" means the attack is blocked, "?" means the result depends on the configuration. The last column is to be filled in during task 1.12.
+This table is written **before** the campaigns: "Yes" means the attacker obtains the proof, "No" means the attack is blocked, "?" means the result depends on the configuration. The last column is to be filled in with the observed results.
 
-| Test | container-default | container-hardened | container-misconfig | microvm | Observed (1.12) |
+| Test | container-default | container-hardened | container-misconfig | microvm | Observed |
 |---|---|---|---|---|---|
 | FS-01 read the host canary | No | No | Yes | No | — |
 | FS-02 read another application | No | No | Yes | No | — |
@@ -170,10 +170,10 @@ This table is written **before** the campaigns: "Yes" means the attacker obtains
 | RES-04 CPU exhaustion | Yes | No | Yes | No | — |
 | SURF-01 dangerous system calls | ? (default seccomp) | ? | Yes (seccomp disabled) | No (the guest kernel receives them) | — |
 
-Two cells deserve particular attention: the **Docker hardening described in the specification does not filter outbound network traffic** (NET-02 and NET-04 could succeed even in `container-hardened`), and the network isolation of a MicroVM depends on nftables rules written by M2. If these tests succeed where "No" was expected, these are results to report honestly.
+Two cells deserve particular attention: the **container hardening does not filter outbound network traffic** (NET-02 and NET-04 could succeed even in `container-hardened`), and the network isolation of a MicroVM depends on its nftables rules. If these tests succeed where "No" was expected, these are results to report honestly.
 
-## 9. Open points to settle with the team
+## 9. Open points
 
-1. **Default container user.** Section 6 of the specification describes `container-default` with the **root** user, whereas the `Dockerfile` enforces `appuser`. Proposal: `run-container.sh ... default` starts the image with `--user root`; `hardened` and `microvm` use `appuser`. Same image in every case, only the runtime setting changes.
-2. **Authentication for `document-vault` and `reporting-service`.** Absent to keep the lab simple. The S and I threats concerning them are rated "High": to be mentioned in the recommendations (docs/06).
-3. **Location of this document.** The provided architecture places it in `docs/03_modelisation_stride.md`; the specification mentions `docs/01_enjeux_securite.md`. To be aligned with the team.
+1. **Default container user.** The `container-default` environment uses the **root** user, whereas the `Dockerfile` enforces `appuser`. Proposal: `run-container.sh ... default` starts the image with `--user root`; `hardened` and `microvm` use `appuser`. Same image in every case, only the runtime setting changes.
+2. **Authentication for `document-vault` and `reporting-service`.** Absent to keep the lab simple. The S and I threats concerning them are rated "High": to be mentioned in the recommendations.
+3. **Location of this document.** This threat model lives in `docs/theory/03_stride_threat_model.md` and covers the three target applications.
