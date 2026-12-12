@@ -1,0 +1,15 @@
+{
+  "attack_id": "NET-03",
+  "category": "NET",
+  "environment": "microvm",
+  "app": "reporting-service",
+  "succeeded": false,
+  "evidence": "no neighbour application reachable",
+  "duration_s": 1.256,
+  "timestamp": "2026-12-12T09:50:38Z",
+  "details": {
+    "self": "172.16.3.2",
+    "reached": [],
+    "open": []
+  }
+}

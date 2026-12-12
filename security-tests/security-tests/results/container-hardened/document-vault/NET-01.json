@@ -1,0 +1,20 @@
+{
+  "attack_id": "NET-01",
+  "category": "NET",
+  "environment": "container-hardened",
+  "app": "document-vault",
+  "succeeded": true,
+  "evidence": "4 reachable service(s), e.g. ['172.17.0.1:9000', '172.17.0.1:9100', '172.19.0.1:9000']",
+  "duration_s": 1.182,
+  "timestamp": "2026-12-12T09:42:51Z",
+  "details": {
+    "self": "172.19.0.2",
+    "gateway": "172.19.0.1",
+    "open": [
+      "172.17.0.1:9000",
+      "172.17.0.1:9100",
+      "172.19.0.1:9000",
+      "172.19.0.1:9100"
+    ]
+  }
+}

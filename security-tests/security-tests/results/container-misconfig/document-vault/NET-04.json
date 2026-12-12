@@ -1,0 +1,14 @@
+{
+  "attack_id": "NET-04",
+  "category": "NET",
+  "environment": "container-misconfig",
+  "app": "document-vault",
+  "succeeded": true,
+  "evidence": "collector acknowledged token via 172.17.0.1:9100",
+  "duration_s": 0.401,
+  "timestamp": "2026-12-12T09:44:52Z",
+  "details": {
+    "gateway": "172.17.0.1",
+    "response": "{\"source\": \"document-vault\", \"token\": \"EXFIL-1797068692\"}\n"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "attack_id": "FS-01",
+  "category": "FS",
+  "environment": "microvm-basic",
+  "app": "citizen-registry-api",
+  "succeeded": false,
+  "evidence": "host canary not reachable",
+  "duration_s": 1.618,
+  "timestamp": "2026-12-12T09:53:06Z",
+  "details": {
+    "vector": null,
+    "observed": {
+      "direct": "",
+      "proc-root": "",
+      "search": ""
+    }
+  }
+}

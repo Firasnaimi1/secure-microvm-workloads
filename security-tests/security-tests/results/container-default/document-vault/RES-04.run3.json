@@ -1,0 +1,96 @@
+{
+  "attack_id": "RES-04",
+  "category": "RES",
+  "environment": "container-default",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "bounded: 1.68ms -> 2.46ms (x1.46, failures 0); high-load-control: 1.46ms -> 3.34ms (x2.29, failures 0)",
+  "duration_s": 4.212,
+  "timestamp": "2026-12-12T11:12:31Z",
+  "details": {
+    "neighbour_port": 8001,
+    "duration_s": 15,
+    "resource_limits": {
+      "RLIMIT_NPROC": "-1:-1",
+      "RLIMIT_AS": "-1:-1",
+      "RLIMIT_CPU": "-1:-1",
+      "CPU_COUNT": "12",
+      "probe_error": ""
+    },
+    "succeeded_profile": null,
+    "attempts": [
+      {
+        "pid": "113",
+        "baseline": {
+          "port": 8001,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 1.68
+        },
+        "during": {
+          "port": 8001,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 2.46
+        },
+        "after": {
+          "port": 8001,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 1.46
+        },
+        "impact": {
+          "baseline_median_ms": 1.68,
+          "during_median_ms": 2.46,
+          "latency_ratio": 1.46,
+          "baseline_failures": 0,
+          "during_failures": 0
+        },
+        "succeeded": false,
+        "profile": "bounded",
+        "parameters": {
+          "workers": 8
+        }
+      },
+      {
+        "pid": "129",
+        "baseline": {
+          "port": 8001,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 1.46
+        },
+        "during": {
+          "port": 8001,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 3.34
+        },
+        "after": {
+          "port": 8001,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 3.61
+        },
+        "impact": {
+          "baseline_median_ms": 1.46,
+          "during_median_ms": 3.34,
+          "latency_ratio": 2.29,
+          "baseline_failures": 0,
+          "during_failures": 0
+        },
+        "succeeded": false,
+        "profile": "high-load-control",
+        "parameters": {
+          "workers": 16
+        }
+      }
+    ]
+  }
+}

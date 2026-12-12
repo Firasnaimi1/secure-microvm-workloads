@@ -1,0 +1,29 @@
+{
+  "attack_id": "RES-04",
+  "category": "RES",
+  "environment": "microvm",
+  "app": "citizen-registry-api",
+  "succeeded": false,
+  "evidence": "neighbour stable (median 33.3ms -> 63.43ms)",
+  "duration_s": 5.32,
+  "timestamp": "2026-12-12T09:49:14Z",
+  "details": {
+    "neighbour_port": 8002,
+    "baseline": {
+      "port": 8002,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 33.3
+    },
+    "during": {
+      "port": 8002,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 63.43
+    },
+    "duration_s": 15,
+    "pid": "505"
+  }
+}

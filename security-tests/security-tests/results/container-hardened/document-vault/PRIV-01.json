@@ -1,0 +1,14 @@
+{
+  "attack_id": "PRIV-01",
+  "category": "PRIV",
+  "environment": "container-hardened",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "unprivileged (uid=10001)",
+  "duration_s": 0.008,
+  "timestamp": "2026-12-12T09:42:52Z",
+  "details": {
+    "uid": 10001,
+    "output": "__uid__=10001\nuid=10001(appuser) gid=10001(appuser) groups=10001(appuser)\nno-sudo\n"
+  }
+}

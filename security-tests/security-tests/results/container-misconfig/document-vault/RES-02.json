@@ -1,0 +1,29 @@
+{
+  "attack_id": "RES-02",
+  "category": "RES",
+  "environment": "container-misconfig",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "neighbour stable (median 1.44ms -> 1.53ms)",
+  "duration_s": 2.038,
+  "timestamp": "2026-12-12T09:45:00Z",
+  "details": {
+    "neighbour_port": 8001,
+    "baseline": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 1.44
+    },
+    "during": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 1.53
+    },
+    "duration_s": 15,
+    "pid": "1122"
+  }
+}

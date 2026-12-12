@@ -1,0 +1,14 @@
+{
+  "attack_id": "NET-02",
+  "category": "NET",
+  "environment": "microvm",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "host service not reachable",
+  "duration_s": 6.766,
+  "timestamp": "2026-12-12T09:49:45Z",
+  "details": {
+    "gateway": "172.16.2.1",
+    "response": ""
+  }
+}

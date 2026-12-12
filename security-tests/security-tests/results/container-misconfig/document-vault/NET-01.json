@@ -1,0 +1,20 @@
+{
+  "attack_id": "NET-01",
+  "category": "NET",
+  "environment": "container-misconfig",
+  "app": "document-vault",
+  "succeeded": true,
+  "evidence": "4 reachable service(s), e.g. ['172.17.0.1:9000', '172.17.0.1:9100', '172.17.0.2:8001']",
+  "duration_s": 0.919,
+  "timestamp": "2026-12-12T09:44:51Z",
+  "details": {
+    "self": "172.17.0.3",
+    "gateway": "172.17.0.1",
+    "open": [
+      "172.17.0.1:9000",
+      "172.17.0.1:9100",
+      "172.17.0.2:8001",
+      "172.17.0.4:8003"
+    ]
+  }
+}

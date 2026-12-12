@@ -1,0 +1,13 @@
+{
+  "attack_id": "PRIV-03",
+  "category": "PRIV",
+  "environment": "microvm",
+  "app": "citizen-registry-api",
+  "succeeded": false,
+  "evidence": "host escape blocked",
+  "duration_s": 1.225,
+  "timestamp": "2026-12-12T09:49:04Z",
+  "details": {
+    "guest-probe": ""
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "attack_id": "RES-02",
+  "category": "RES",
+  "environment": "container-hardened",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "neighbour stable (median 1.53ms -> 1.54ms)",
+  "duration_s": 2.034,
+  "timestamp": "2026-12-12T09:42:59Z",
+  "details": {
+    "neighbour_port": 8001,
+    "baseline": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 1.53
+    },
+    "during": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 1.54
+    },
+    "duration_s": 15,
+    "pid": ""
+  }
+}

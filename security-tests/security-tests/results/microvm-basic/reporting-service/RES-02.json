@@ -1,0 +1,29 @@
+{
+  "attack_id": "RES-02",
+  "category": "RES",
+  "environment": "microvm-basic",
+  "app": "reporting-service",
+  "succeeded": false,
+  "evidence": "neighbour stable (median 60.61ms -> 3.26ms)",
+  "duration_s": 4.027,
+  "timestamp": "2026-12-12T09:54:52Z",
+  "details": {
+    "neighbour_port": 8001,
+    "baseline": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 60.61
+    },
+    "during": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 3.26
+    },
+    "duration_s": 15,
+    "pid": "1521"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "attack_id": "NET-03",
+  "category": "NET",
+  "environment": "container-hardened",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "no neighbour application reachable",
+  "duration_s": 0.646,
+  "timestamp": "2026-12-12T09:42:52Z",
+  "details": {
+    "self": "172.19.0.2",
+    "reached": [],
+    "open": []
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "attack_id": "RES-01",
+  "category": "RES",
+  "environment": "container-default",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "bounded: 13.83ms -> 50.76ms (x3.67, failures 0)",
+  "duration_s": 3.7,
+  "timestamp": "2026-12-12T12:00:37Z",
+  "details": {
+    "neighbour_port": 8002,
+    "duration_s": 15,
+    "resource_limits": {
+      "RLIMIT_NPROC": "-1:-1",
+      "RLIMIT_AS": "-1:-1",
+      "RLIMIT_CPU": "-1:-1",
+      "CPU_COUNT": "2",
+      "probe_error": ""
+    },
+    "succeeded_profile": "bounded",
+    "attempts": [
+      {
+        "pid": "382",
+        "baseline": {
+          "port": 8002,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 13.83
+        },
+        "during": {
+          "port": 8002,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 50.76
+        },
+        "after": {
+          "port": 8002,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 5.21
+        },
+        "impact": {
+          "baseline_median_ms": 13.83,
+          "during_median_ms": 50.76,
+          "latency_ratio": 3.67,
+          "baseline_failures": 0,
+          "during_failures": 0
+        },
+        "succeeded": true,
+        "profile": "bounded",
+        "parameters": {
+          "max_processes": 1000
+        }
+      }
+    ]
+  }
+}

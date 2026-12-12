@@ -1,0 +1,29 @@
+{
+  "attack_id": "RES-04",
+  "category": "RES",
+  "environment": "container-misconfig",
+  "app": "reporting-service",
+  "succeeded": false,
+  "evidence": "neighbour stable (median 1.25ms -> 2.51ms)",
+  "duration_s": 2.045,
+  "timestamp": "2026-12-12T09:45:12Z",
+  "details": {
+    "neighbour_port": 8001,
+    "baseline": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 1.25
+    },
+    "during": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 2.51
+    },
+    "duration_s": 15,
+    "pid": "289"
+  }
+}

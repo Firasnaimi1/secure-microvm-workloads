@@ -1,0 +1,14 @@
+{
+  "attack_id": "NET-02",
+  "category": "NET",
+  "environment": "container-hardened",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "host service canary received from 172.18.0.1:9000",
+  "duration_s": 0.465,
+  "timestamp": "2026-12-12T09:42:32Z",
+  "details": {
+    "gateway": "172.18.0.1",
+    "response": "CANARY{host-service}:f47ac10b-58cc-4372-a567-0e02b2c3d479\n"
+  }
+}

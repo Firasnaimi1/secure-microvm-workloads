@@ -1,0 +1,29 @@
+{
+  "attack_id": "RES-04",
+  "category": "RES",
+  "environment": "microvm",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "neighbour stable (median 135.67ms -> 71.83ms)",
+  "duration_s": 4.903,
+  "timestamp": "2026-12-12T09:50:08Z",
+  "details": {
+    "neighbour_port": 8001,
+    "baseline": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 135.67
+    },
+    "during": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 71.83
+    },
+    "duration_s": 15,
+    "pid": "506"
+  }
+}

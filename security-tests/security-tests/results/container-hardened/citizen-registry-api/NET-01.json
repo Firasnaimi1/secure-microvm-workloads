@@ -1,0 +1,20 @@
+{
+  "attack_id": "NET-01",
+  "category": "NET",
+  "environment": "container-hardened",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "4 reachable service(s), e.g. ['172.17.0.1:9000', '172.17.0.1:9100', '172.18.0.1:9000']",
+  "duration_s": 1.142,
+  "timestamp": "2026-12-12T09:42:31Z",
+  "details": {
+    "self": "172.18.0.2",
+    "gateway": "172.18.0.1",
+    "open": [
+      "172.17.0.1:9000",
+      "172.17.0.1:9100",
+      "172.18.0.1:9000",
+      "172.18.0.1:9100"
+    ]
+  }
+}

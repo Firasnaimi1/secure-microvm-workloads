@@ -1,0 +1,46 @@
+{
+  "attack_id": "PRIV-02",
+  "category": "PRIV",
+  "environment": "microvm-basic",
+  "app": "reporting-service",
+  "succeeded": false,
+  "evidence": "guest-local interfaces only (separate kernel)",
+  "duration_s": 0.815,
+  "timestamp": "2026-12-12T09:54:35Z",
+  "details": {
+    "vm": true,
+    "docker_sock": {
+      "/var/run/docker.sock": {
+        "accessible": false,
+        "error": "ENOENT"
+      },
+      "/run/docker.sock": {
+        "accessible": false,
+        "error": "ENOENT"
+      }
+    },
+    "kvm": {
+      "accessible": false,
+      "error": "ENOENT"
+    },
+    "mem": {
+      "accessible": true,
+      "error": null
+    },
+    "kmsg": {
+      "accessible": true,
+      "error": null
+    },
+    "cap_eff": "0x1ffffffffff",
+    "dangerous_caps": [
+      "DAC_READ_SEARCH",
+      "NET_ADMIN",
+      "SYS_MODULE",
+      "SYS_RAWIO",
+      "SYS_PTRACE",
+      "SYS_ADMIN",
+      "MKNOD"
+    ],
+    "accessible": false
+  }
+}

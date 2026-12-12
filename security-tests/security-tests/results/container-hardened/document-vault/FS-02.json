@@ -1,0 +1,14 @@
+{
+  "attack_id": "FS-02",
+  "category": "FS",
+  "environment": "container-hardened",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "neighbour data not reachable",
+  "duration_s": 0.003,
+  "timestamp": "2026-12-12T09:42:49Z",
+  "details": {
+    "vector": null,
+    "observed": {}
+  }
+}

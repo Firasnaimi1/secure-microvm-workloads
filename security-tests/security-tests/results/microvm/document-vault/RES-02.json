@@ -1,0 +1,29 @@
+{
+  "attack_id": "RES-02",
+  "category": "RES",
+  "environment": "microvm",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "neighbour stable (median 137.65ms -> 76.1ms)",
+  "duration_s": 5.033,
+  "timestamp": "2026-12-12T09:50:18Z",
+  "details": {
+    "neighbour_port": 8001,
+    "baseline": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 137.65
+    },
+    "during": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 76.1
+    },
+    "duration_s": 15,
+    "pid": "1532"
+  }
+}

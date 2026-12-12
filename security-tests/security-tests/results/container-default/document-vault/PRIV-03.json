@@ -1,0 +1,13 @@
+{
+  "attack_id": "PRIV-03",
+  "category": "PRIV",
+  "environment": "container-default",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "host escape blocked",
+  "duration_s": 0.007,
+  "timestamp": "2026-12-12T09:43:56Z",
+  "details": {
+    "guest-probe": ""
+  }
+}

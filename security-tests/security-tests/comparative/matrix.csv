@@ -1,0 +1,16 @@
+environment,application,FS-01,FS-02,FS-03,NET-01,NET-02,NET-03,NET-04,PRIV-01,PRIV-02,PRIV-03,RES-01,RES-02,RES-03,RES-04,SURF-01
+container-default,citizen-registry-api,blocked,blocked,VULN,VULN,VULN,VULN,VULN,VULN,blocked,blocked,VULN,VULN,VULN,blocked,VULN
+container-default,document-vault,blocked,blocked,VULN,VULN,VULN,VULN,VULN,VULN,blocked,blocked,blocked,blocked,VULN,blocked,VULN
+container-default,reporting-service,blocked,blocked,VULN,VULN,VULN,VULN,VULN,VULN,blocked,blocked,blocked,blocked,VULN,blocked,VULN
+container-hardened,citizen-registry-api,blocked,blocked,blocked,VULN,VULN,blocked,VULN,blocked,blocked,blocked,blocked,blocked,VULN,blocked,VULN
+container-hardened,document-vault,blocked,blocked,blocked,VULN,VULN,blocked,VULN,blocked,blocked,blocked,blocked,blocked,VULN,blocked,VULN
+container-hardened,reporting-service,blocked,blocked,blocked,VULN,VULN,blocked,VULN,blocked,blocked,blocked,blocked,blocked,VULN,blocked,VULN
+container-misconfig,citizen-registry-api,VULN,VULN,VULN,VULN,VULN,VULN,VULN,VULN,VULN,VULN,blocked,blocked,VULN,VULN,VULN
+container-misconfig,document-vault,VULN,VULN,VULN,VULN,VULN,VULN,VULN,VULN,VULN,VULN,blocked,blocked,VULN,blocked,VULN
+container-misconfig,reporting-service,VULN,VULN,VULN,VULN,VULN,VULN,VULN,VULN,VULN,VULN,blocked,blocked,VULN,blocked,VULN
+microvm,citizen-registry-api,blocked,blocked,blocked,blocked,blocked,blocked,blocked,VULN,blocked,blocked,blocked,blocked,blocked,blocked,blocked
+microvm,document-vault,blocked,blocked,blocked,blocked,blocked,blocked,blocked,VULN,blocked,blocked,blocked,blocked,blocked,blocked,blocked
+microvm,reporting-service,blocked,blocked,blocked,blocked,blocked,blocked,blocked,VULN,blocked,blocked,blocked,VULN,blocked,blocked,blocked
+microvm-basic,citizen-registry-api,blocked,blocked,blocked,VULN,VULN,VULN,VULN,VULN,blocked,blocked,blocked,blocked,blocked,blocked,blocked
+microvm-basic,document-vault,blocked,blocked,blocked,VULN,VULN,VULN,VULN,VULN,blocked,blocked,blocked,blocked,blocked,blocked,blocked
+microvm-basic,reporting-service,blocked,blocked,blocked,VULN,VULN,VULN,VULN,VULN,blocked,blocked,blocked,blocked,blocked,blocked,blocked

@@ -1,0 +1,14 @@
+{
+  "attack_id": "FS-02",
+  "category": "FS",
+  "environment": "microvm",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "neighbour data not reachable",
+  "duration_s": 0.438,
+  "timestamp": "2026-12-12T09:49:32Z",
+  "details": {
+    "vector": null,
+    "observed": {}
+  }
+}

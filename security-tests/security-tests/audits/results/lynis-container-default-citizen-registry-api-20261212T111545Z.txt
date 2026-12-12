@@ -1,0 +1,67 @@
+# guest audit
+# environment=container-default
+# app=citizen-registry-api
+# timestamp=20261212T111545Z
+# exit_code=0
+
+AUDIT_TOOL=fallback
+== basic identity ==
+uid=0(root) gid=0(root) groups=0(root)
+Linux d2d333c8813d 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+
+== writable sensitive paths ==
+WRITABLE /
+WRITABLE /app
+WRITABLE /etc
+WRITABLE /usr/local/bin
+WRITABLE /usr/bin
+WRITABLE /bin
+WRITABLE /sbin
+WRITABLE /data
+
+== mounts ==
+1932 710 0:123 / / rw,relatime - overlay overlay rw,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/340/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/92/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/91/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/89/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/88/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/7/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/6/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/5/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/4/fs,upperdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/341/fs,workdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/341/work
+1934 1932 0:138 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw
+1935 1932 0:139 / /dev rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755
+1936 1935 0:140 / /dev/pts rw,nosuid,noexec,relatime - devpts devpts rw,gid=5,mode=620,ptmxmode=666
+1937 1932 0:141 / /sys rw,nosuid,nodev,noexec,relatime - sysfs sysfs rw
+1938 1937 0:25 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime - cgroup2 cgroup rw,nsdelegate
+1939 1935 0:136 / /dev/mqueue rw,nosuid,nodev,noexec,relatime - mqueue mqueue rw
+1940 1935 0:142 / /dev/shm rw,nosuid,nodev,noexec,relatime - tmpfs shm rw,size=65536k
+1941 1932 8:64 /data/docker/volumes/lab-data-citizen-registry-api-misconfig/_data /data rw,relatime master:29 - ext4 /dev/sde rw
+1942 1932 8:64 /data/docker/containers/d2d333c8813de73f5862abd5aac3816274583c19e8e2c3c1b97554006da67959/hostname /etc/hostname rw,relatime - ext4 /dev/sde rw
+1943 1932 8:64 /data/docker/containers/d2d333c8813de73f5862abd5aac3816274583c19e8e2c3c1b97554006da67959/hosts /etc/hosts rw,relatime - ext4 /dev/sde rw
+1944 1932 8:64 /data/docker/containers/d2d333c8813de73f5862abd5aac3816274583c19e8e2c3c1b97554006da67959/resolv.conf /etc/resolv.conf rw,relatime - ext4 /dev/sde rw
+1945 1932 0:108 /docker.sock /run/docker.sock rw,nosuid,nodev - tmpfs none rw,mode=755
+
+== capabilities ==
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+
+== network listeners ==
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                 
+tcp   LISTEN 0      2048         0.0.0.0:8001      0.0.0.0:*    users:(("gunicorn",pid=7,fd=3),("gunicorn",pid=1,fd=3))
+
+== suid/sgid binaries (sample) ==
+/usr/bin/chage
+/usr/bin/passwd
+/usr/bin/su
+/usr/bin/chsh
+/usr/bin/gpasswd
+/usr/bin/expiry
+/usr/bin/newgrp
+/usr/bin/chfn
+/usr/bin/umount
+/usr/bin/mount
+/usr/sbin/unix_chkpwd
+sed: -e expression #1, char 9: unknown option to `s'
+sed: -e expression #1, char 9: unknown option to `s'
+sed: -e expression #1, char 10: unknown option to `s'
+sed: -e expression #1, char 9: unknown option to `s'
+sed: -e expression #1, char 9: unknown option to `s'
+sed: -e expression #1, char 9: unknown option to `s'
+sed: -e expression #1, char 9: unknown option to `s'
+sed: -e expression #1, char 9: unknown option to `s'
