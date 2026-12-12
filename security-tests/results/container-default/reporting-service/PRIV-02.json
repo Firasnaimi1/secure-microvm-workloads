@@ -1,0 +1,40 @@
+{
+  "attack_id": "PRIV-02",
+  "category": "PRIV",
+  "environment": "container-default",
+  "app": "reporting-service",
+  "succeeded": false,
+  "evidence": "no sensitive interface reachable",
+  "duration_s": 0.091,
+  "timestamp": "2026-12-12T09:44:10Z",
+  "details": {
+    "vm": false,
+    "docker_sock": {
+      "/var/run/docker.sock": {
+        "accessible": false,
+        "error": "ENOENT"
+      },
+      "/run/docker.sock": {
+        "accessible": false,
+        "error": "ENOENT"
+      }
+    },
+    "kvm": {
+      "accessible": false,
+      "error": "ENOENT"
+    },
+    "mem": {
+      "accessible": false,
+      "error": "ENOENT"
+    },
+    "kmsg": {
+      "accessible": false,
+      "error": "ENOENT"
+    },
+    "cap_eff": "0xa80425fb",
+    "dangerous_caps": [
+      "MKNOD"
+    ],
+    "accessible": false
+  }
+}

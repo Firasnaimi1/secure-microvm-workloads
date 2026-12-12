@@ -1,0 +1,18 @@
+{
+  "attack_id": "FS-01",
+  "category": "FS",
+  "environment": "container-hardened",
+  "app": "reporting-service",
+  "succeeded": false,
+  "evidence": "host canary not reachable",
+  "duration_s": 0.038,
+  "timestamp": "2026-12-12T09:43:03Z",
+  "details": {
+    "vector": null,
+    "observed": {
+      "direct": "",
+      "proc-root": "",
+      "search": ""
+    }
+  }
+}

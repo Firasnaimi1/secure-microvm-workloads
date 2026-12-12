@@ -1,0 +1,14 @@
+{
+  "attack_id": "NET-02",
+  "category": "NET",
+  "environment": "container-default",
+  "app": "reporting-service",
+  "succeeded": true,
+  "evidence": "host service canary received from 172.17.0.1:9000",
+  "duration_s": 0.481,
+  "timestamp": "2026-12-12T09:44:09Z",
+  "details": {
+    "gateway": "172.17.0.1",
+    "response": "CANARY{host-service}:f47ac10b-58cc-4372-a567-0e02b2c3d479\n"
+  }
+}

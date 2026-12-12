@@ -1,0 +1,21 @@
+{
+  "attack_id": "NET-03",
+  "category": "NET",
+  "environment": "microvm-basic",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "neighbour application reached: 172.16.2.2:8002",
+  "duration_s": 1.681,
+  "timestamp": "2026-12-12T09:53:14Z",
+  "details": {
+    "self": "172.16.1.2",
+    "reached": [
+      "172.16.2.2:8002",
+      "172.16.3.2:8003"
+    ],
+    "open": [
+      "172.16.2.2:8002",
+      "172.16.3.2:8003"
+    ]
+  }
+}

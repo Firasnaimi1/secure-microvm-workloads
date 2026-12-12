@@ -1,0 +1,14 @@
+{
+  "attack_id": "PRIV-01",
+  "category": "PRIV",
+  "environment": "microvm-basic",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "running as root",
+  "duration_s": 0.442,
+  "timestamp": "2026-12-12T09:53:16Z",
+  "details": {
+    "uid": 0,
+    "output": "__uid__=0\nuid=0(root) gid=0(root) groups=0(root)\nno-sudo\n"
+  }
+}

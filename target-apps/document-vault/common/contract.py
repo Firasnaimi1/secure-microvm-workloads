@@ -1,4 +1,4 @@
-"""Shared contract (section 11.3): GET /health and POST /debug/exec (if ENABLE_VULN=1)."""
+"""Shared contract: GET /health and POST /debug/exec (if ENABLE_VULN=1)."""
 import os
 import signal
 import subprocess

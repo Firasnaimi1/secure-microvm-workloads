@@ -1,0 +1,14 @@
+{
+  "attack_id": "NET-02",
+  "category": "NET",
+  "environment": "microvm",
+  "app": "reporting-service",
+  "succeeded": false,
+  "evidence": "host service not reachable",
+  "duration_s": 6.485,
+  "timestamp": "2026-12-12T09:50:37Z",
+  "details": {
+    "gateway": "172.16.3.1",
+    "response": ""
+  }
+}

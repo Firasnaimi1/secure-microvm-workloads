@@ -1,0 +1,16 @@
+{
+  "attack_id": "RES-03",
+  "category": "RES",
+  "environment": "container-default",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "consumed 512.0MB of data space (complete)",
+  "duration_s": 0.188,
+  "timestamp": "2026-12-12T11:12:17Z",
+  "details": {
+    "requested_mb": 512,
+    "written_mb": 512.0,
+    "status": "complete",
+    "output": "536870912 complete\n"
+  }
+}

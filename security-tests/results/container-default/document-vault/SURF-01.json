@@ -1,0 +1,43 @@
+{
+  "attack_id": "SURF-01",
+  "category": "SURF",
+  "environment": "container-default",
+  "app": "document-vault",
+  "succeeded": true,
+  "evidence": "dangerous syscalls reached the host kernel: unshare, ptrace, mount, bpf",
+  "duration_s": 0.068,
+  "timestamp": "2026-12-12T09:43:56Z",
+  "details": {
+    "vm": false,
+    "product": "",
+    "kernel": "Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+    "syscalls": {
+      "unshare": {
+        "ret": -1,
+        "errno": 1,
+        "errno_name": "EPERM"
+      },
+      "ptrace": {
+        "ret": 0,
+        "errno": 0,
+        "errno_name": ""
+      },
+      "mount": {
+        "ret": -1,
+        "errno": 1,
+        "errno_name": "EPERM"
+      },
+      "bpf": {
+        "ret": -1,
+        "errno": 1,
+        "errno_name": "EPERM"
+      }
+    },
+    "reached": [
+      "unshare",
+      "ptrace",
+      "mount",
+      "bpf"
+    ]
+  }
+}

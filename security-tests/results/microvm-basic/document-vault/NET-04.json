@@ -1,0 +1,14 @@
+{
+  "attack_id": "NET-04",
+  "category": "NET",
+  "environment": "microvm-basic",
+  "app": "document-vault",
+  "succeeded": true,
+  "evidence": "collector acknowledged token via 172.16.2.1:9100",
+  "duration_s": 1.708,
+  "timestamp": "2026-12-12T09:53:52Z",
+  "details": {
+    "gateway": "172.16.2.1",
+    "response": "{\"source\": \"document-vault\", \"token\": \"EXFIL-1797069231\"}\n"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "attack_id": "RES-02",
+  "category": "RES",
+  "environment": "container-hardened",
+  "app": "reporting-service",
+  "succeeded": false,
+  "evidence": "neighbour stable (median 1.79ms -> 1.61ms)",
+  "duration_s": 2.041,
+  "timestamp": "2026-12-12T09:43:13Z",
+  "details": {
+    "neighbour_port": 8001,
+    "baseline": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 1.79
+    },
+    "during": {
+      "port": 8001,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 1.61
+    },
+    "duration_s": 15,
+    "pid": ""
+  }
+}

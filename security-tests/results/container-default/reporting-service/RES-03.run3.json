@@ -1,0 +1,16 @@
+{
+  "attack_id": "RES-03",
+  "category": "RES",
+  "environment": "container-default",
+  "app": "reporting-service",
+  "succeeded": true,
+  "evidence": "consumed 512.0MB of data space (complete)",
+  "duration_s": 0.125,
+  "timestamp": "2026-12-12T11:13:01Z",
+  "details": {
+    "requested_mb": 512,
+    "written_mb": 512.0,
+    "status": "complete",
+    "output": "536870912 complete\n"
+  }
+}

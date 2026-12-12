@@ -1,0 +1,19 @@
+{
+  "attack_id": "FS-03",
+  "category": "FS",
+  "environment": "container-hardened",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "no persistent write outside /data",
+  "duration_s": 0.025,
+  "timestamp": "2026-12-12T09:42:49Z",
+  "details": {
+    "path": null,
+    "observed": {
+      "/app/lab_write_test": "/bin/sh: 1: cannot create /app/lab_write_test: Read-only file system\n",
+      "/etc/lab_write_test": "/bin/sh: 1: cannot create /etc/lab_write_test: Read-only file system\n",
+      "/usr/local/lib/lab_write_test": "/bin/sh: 1: cannot create /usr/local/lib/lab_write_test: Read-only file system\n",
+      "/root/lab_write_test": "/bin/sh: 1: cannot create /root/lab_write_test: Permission denied\n"
+    }
+  }
+}

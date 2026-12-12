@@ -9,7 +9,7 @@ ENV PYTHONUNBUFFERED=1 \
     PORT=8003 \
     GUNICORN_CMD_ARGS="--bind=0.0.0.0:8003 --workers=1 --threads=4 --timeout=60 --access-logfile=-"
 
-# curl required by the contract (section 11.3); python3, sh and coreutils are already in the image.
+# curl required by the contract; python3, sh and coreutils are already in the image.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl iproute2 \
     && rm -rf /var/lib/apt/lists/* \

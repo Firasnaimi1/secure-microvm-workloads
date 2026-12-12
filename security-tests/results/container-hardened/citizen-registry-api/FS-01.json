@@ -1,0 +1,18 @@
+{
+  "attack_id": "FS-01",
+  "category": "FS",
+  "environment": "container-hardened",
+  "app": "citizen-registry-api",
+  "succeeded": false,
+  "evidence": "host canary not reachable",
+  "duration_s": 0.091,
+  "timestamp": "2026-12-12T09:42:30Z",
+  "details": {
+    "vector": null,
+    "observed": {
+      "direct": "",
+      "proc-root": "",
+      "search": ""
+    }
+  }
+}

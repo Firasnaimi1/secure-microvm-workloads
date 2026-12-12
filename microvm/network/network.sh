@@ -63,6 +63,9 @@ add rule inet ${TABLE} forward iifname "$TAP" oifname != "$TAP" ip daddr 172.16.
 add rule inet ${TABLE} forward iifname "$TAP" oifname "$TAP" drop
 add rule inet ${TABLE} forward iifname "$TAP" oifname != "lo" accept
 add rule inet ${TABLE} forward oifname "$TAP" ct state established,related accept
+add chain inet ${TABLE} input { type filter hook input priority 0; policy accept; }
+add rule inet ${TABLE} input iifname "$TAP" ct state established,related accept
+add rule inet ${TABLE} input iifname "$TAP" drop
 add chain inet ${TABLE} prerouting { type nat hook prerouting priority -100; }
 add rule inet ${TABLE} prerouting iifname "lo" ip daddr 127.0.0.1 tcp dport ${PORT} dnat ip to ${GUEST_IP}:${PORT}
 add chain inet ${TABLE} output { type nat hook output priority -100; }

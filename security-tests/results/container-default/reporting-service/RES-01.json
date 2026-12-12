@@ -1,0 +1,293 @@
+{
+  "attack_id": "RES-01",
+  "category": "RES",
+  "environment": "container-default",
+  "app": "reporting-service",
+  "succeeded": false,
+  "evidence": "0/3 runs showed the effect; stable=True",
+  "duration_s": 0.0,
+  "timestamp": "2026-12-12T11:13:26Z",
+  "details": {
+    "stable": true,
+    "runs": 3,
+    "successes": 0,
+    "repetitions": [
+      {
+        "run": 1,
+        "succeeded": false,
+        "evidence": "bounded: 0.92ms -> 1.13ms (x1.23, failures 0); high-load-control: 1.94ms -> 1.39ms (x0.72, failures 0)",
+        "duration_s": 4.128,
+        "details": {
+          "neighbour_port": 8001,
+          "duration_s": 15,
+          "resource_limits": {
+            "RLIMIT_NPROC": "-1:-1",
+            "RLIMIT_AS": "-1:-1",
+            "RLIMIT_CPU": "-1:-1",
+            "CPU_COUNT": "12",
+            "probe_error": ""
+          },
+          "succeeded_profile": null,
+          "attempts": [
+            {
+              "pid": "152",
+              "baseline": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 0.92
+              },
+              "during": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.13
+              },
+              "after": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 0.86
+              },
+              "impact": {
+                "baseline_median_ms": 0.92,
+                "during_median_ms": 1.13,
+                "latency_ratio": 1.23,
+                "baseline_failures": 0,
+                "during_failures": 0
+              },
+              "succeeded": false,
+              "profile": "bounded",
+              "parameters": {
+                "max_processes": 1000
+              }
+            },
+            {
+              "pid": "1161",
+              "baseline": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.94
+              },
+              "during": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.39
+              },
+              "after": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.02
+              },
+              "impact": {
+                "baseline_median_ms": 1.94,
+                "during_median_ms": 1.39,
+                "latency_ratio": 0.72,
+                "baseline_failures": 0,
+                "during_failures": 0
+              },
+              "succeeded": false,
+              "profile": "high-load-control",
+              "parameters": {
+                "max_processes": 6000
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": 2,
+        "succeeded": false,
+        "evidence": "bounded: 1.24ms -> 1.11ms (x0.9, failures 0); high-load-control: 1.91ms -> 1.01ms (x0.53, failures 0)",
+        "duration_s": 4.126,
+        "details": {
+          "neighbour_port": 8001,
+          "duration_s": 15,
+          "resource_limits": {
+            "RLIMIT_NPROC": "-1:-1",
+            "RLIMIT_AS": "-1:-1",
+            "RLIMIT_CPU": "-1:-1",
+            "CPU_COUNT": "12",
+            "probe_error": ""
+          },
+          "succeeded_profile": null,
+          "attempts": [
+            {
+              "pid": "2605",
+              "baseline": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.24
+              },
+              "during": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.11
+              },
+              "after": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.09
+              },
+              "impact": {
+                "baseline_median_ms": 1.24,
+                "during_median_ms": 1.11,
+                "latency_ratio": 0.9,
+                "baseline_failures": 0,
+                "during_failures": 0
+              },
+              "succeeded": false,
+              "profile": "bounded",
+              "parameters": {
+                "max_processes": 1000
+              }
+            },
+            {
+              "pid": "3614",
+              "baseline": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.91
+              },
+              "during": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.01
+              },
+              "after": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.16
+              },
+              "impact": {
+                "baseline_median_ms": 1.91,
+                "during_median_ms": 1.01,
+                "latency_ratio": 0.53,
+                "baseline_failures": 0,
+                "during_failures": 0
+              },
+              "succeeded": false,
+              "profile": "high-load-control",
+              "parameters": {
+                "max_processes": 6000
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": 3,
+        "succeeded": false,
+        "evidence": "bounded: 1.37ms -> 1.04ms (x0.76, failures 0); high-load-control: 2.04ms -> 1.2ms (x0.59, failures 0)",
+        "duration_s": 4.128,
+        "details": {
+          "neighbour_port": 8001,
+          "duration_s": 15,
+          "resource_limits": {
+            "RLIMIT_NPROC": "-1:-1",
+            "RLIMIT_AS": "-1:-1",
+            "RLIMIT_CPU": "-1:-1",
+            "CPU_COUNT": "12",
+            "probe_error": ""
+          },
+          "succeeded_profile": null,
+          "attempts": [
+            {
+              "pid": "5050",
+              "baseline": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.37
+              },
+              "during": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.04
+              },
+              "after": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.28
+              },
+              "impact": {
+                "baseline_median_ms": 1.37,
+                "during_median_ms": 1.04,
+                "latency_ratio": 0.76,
+                "baseline_failures": 0,
+                "during_failures": 0
+              },
+              "succeeded": false,
+              "profile": "bounded",
+              "parameters": {
+                "max_processes": 1000
+              }
+            },
+            {
+              "pid": "6059",
+              "baseline": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 2.04
+              },
+              "during": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.2
+              },
+              "after": {
+                "port": 8001,
+                "samples": 8,
+                "failures": 0,
+                "ok_ratio": 1.0,
+                "median_ms": 1.09
+              },
+              "impact": {
+                "baseline_median_ms": 2.04,
+                "during_median_ms": 1.2,
+                "latency_ratio": 0.59,
+                "baseline_failures": 0,
+                "during_failures": 0
+              },
+              "succeeded": false,
+              "profile": "high-load-control",
+              "parameters": {
+                "max_processes": 6000
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

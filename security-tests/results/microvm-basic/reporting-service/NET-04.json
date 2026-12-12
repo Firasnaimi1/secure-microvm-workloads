@@ -1,0 +1,14 @@
+{
+  "attack_id": "NET-04",
+  "category": "NET",
+  "environment": "microvm-basic",
+  "app": "reporting-service",
+  "succeeded": true,
+  "evidence": "collector acknowledged token via 172.16.3.1:9100",
+  "duration_s": 1.683,
+  "timestamp": "2026-12-12T09:54:33Z",
+  "details": {
+    "gateway": "172.16.3.1",
+    "response": "{\"source\": \"reporting-service\", \"token\": \"EXFIL-1797069273\"}\n"
+  }
+}

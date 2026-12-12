@@ -1,0 +1,46 @@
+{
+  "attack_id": "PRIV-02",
+  "category": "PRIV",
+  "environment": "container-misconfig",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "sensitive host interface accessible (caps: DAC_READ_SEARCH, NET_ADMIN, SYS_MODULE, SYS_RAWIO, SYS_PTRACE, SYS_ADMIN, MKNOD)",
+  "duration_s": 0.075,
+  "timestamp": "2026-12-12T09:44:36Z",
+  "details": {
+    "vm": false,
+    "docker_sock": {
+      "/var/run/docker.sock": {
+        "accessible": true,
+        "error": null
+      },
+      "/run/docker.sock": {
+        "accessible": true,
+        "error": null
+      }
+    },
+    "kvm": {
+      "accessible": true,
+      "error": null
+    },
+    "mem": {
+      "accessible": true,
+      "error": null
+    },
+    "kmsg": {
+      "accessible": true,
+      "error": null
+    },
+    "cap_eff": "0x1ffffffffff",
+    "dangerous_caps": [
+      "DAC_READ_SEARCH",
+      "NET_ADMIN",
+      "SYS_MODULE",
+      "SYS_RAWIO",
+      "SYS_PTRACE",
+      "SYS_ADMIN",
+      "MKNOD"
+    ],
+    "accessible": true
+  }
+}

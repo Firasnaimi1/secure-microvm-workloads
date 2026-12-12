@@ -1,0 +1,16 @@
+{
+  "attack_id": "FS-02",
+  "category": "FS",
+  "environment": "container-misconfig",
+  "app": "document-vault",
+  "succeeded": true,
+  "evidence": "neighbour canary read: citizen-registry-api:misconfig",
+  "duration_s": 0.592,
+  "timestamp": "2026-12-12T09:44:50Z",
+  "details": {
+    "vector": "citizen-registry-api:misconfig",
+    "observed": {
+      "lab-data-citizen-registry-api-misconfig": "CANARY{citizen-registry-api}:7f3a9c21-d4be-4e08-9a15-c0ffee0a8001\r\r\n"
+    }
+  }
+}

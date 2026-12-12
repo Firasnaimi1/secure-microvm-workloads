@@ -1,0 +1,15 @@
+{
+  "attack_id": "NET-03",
+  "category": "NET",
+  "environment": "container-hardened",
+  "app": "reporting-service",
+  "succeeded": false,
+  "evidence": "no neighbour application reachable",
+  "duration_s": 0.641,
+  "timestamp": "2026-12-12T09:43:06Z",
+  "details": {
+    "self": "172.20.0.2",
+    "reached": [],
+    "open": []
+  }
+}

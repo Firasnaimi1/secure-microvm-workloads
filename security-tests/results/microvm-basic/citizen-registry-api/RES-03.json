@@ -1,0 +1,16 @@
+{
+  "attack_id": "RES-03",
+  "category": "RES",
+  "environment": "microvm-basic",
+  "app": "citizen-registry-api",
+  "succeeded": false,
+  "evidence": "write stopped at 218.0MB of 512MB ([Errno 28] No space left on device)",
+  "duration_s": 2.037,
+  "timestamp": "2026-12-12T09:53:20Z",
+  "details": {
+    "requested_mb": 512,
+    "written_mb": 218.0,
+    "status": "[Errno 28] No space left on device",
+    "output": "228589568 [Errno 28] No space left on device\n"
+  }
+}

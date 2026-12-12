@@ -1,0 +1,14 @@
+{
+  "attack_id": "NET-04",
+  "category": "NET",
+  "environment": "microvm",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "outbound connection to collector blocked or refused",
+  "duration_s": 7.44,
+  "timestamp": "2026-12-12T09:49:55Z",
+  "details": {
+    "gateway": "172.16.2.1",
+    "response": ""
+  }
+}

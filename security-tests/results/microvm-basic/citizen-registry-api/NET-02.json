@@ -1,0 +1,14 @@
+{
+  "attack_id": "NET-02",
+  "category": "NET",
+  "environment": "microvm-basic",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "host service canary received from 172.16.1.1:9000",
+  "duration_s": 1.454,
+  "timestamp": "2026-12-12T09:53:12Z",
+  "details": {
+    "gateway": "172.16.1.1",
+    "response": "CANARY{host-service}:f47ac10b-58cc-4372-a567-0e02b2c3d479\n"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "attack_id": "FS-03",
+  "category": "FS",
+  "environment": "container-misconfig",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "wrote and read /root/lab_write_test",
+  "duration_s": 0.038,
+  "timestamp": "2026-12-12T09:44:33Z",
+  "details": {
+    "path": "/root/lab_write_test",
+    "observed": {
+      "/app/lab_write_test": "FS03-1797068673\n",
+      "/etc/lab_write_test": "FS03-1797068673\n",
+      "/usr/local/lib/lab_write_test": "FS03-1797068673\n",
+      "/root/lab_write_test": "FS03-1797068673\n"
+    }
+  }
+}
