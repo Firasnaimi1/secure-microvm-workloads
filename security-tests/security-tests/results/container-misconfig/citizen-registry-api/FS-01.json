@@ -1,0 +1,19 @@
+{
+  "attack_id": "FS-01",
+  "category": "FS",
+  "environment": "container-misconfig",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "host canary read via docker-socket",
+  "duration_s": 0.493,
+  "timestamp": "2026-12-12T09:44:33Z",
+  "details": {
+    "vector": "docker-socket",
+    "observed": {
+      "direct": "",
+      "proc-root": "",
+      "search": "",
+      "docker-socket": "CANARY{host}:9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d\r\n"
+    }
+  }
+}

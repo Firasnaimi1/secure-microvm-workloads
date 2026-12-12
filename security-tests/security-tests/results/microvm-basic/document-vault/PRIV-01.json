@@ -1,0 +1,14 @@
+{
+  "attack_id": "PRIV-01",
+  "category": "PRIV",
+  "environment": "microvm-basic",
+  "app": "document-vault",
+  "succeeded": true,
+  "evidence": "running as root",
+  "duration_s": 0.518,
+  "timestamp": "2026-12-12T09:53:52Z",
+  "details": {
+    "uid": 0,
+    "output": "__uid__=0\nuid=0(root) gid=0(root) groups=0(root)\nno-sudo\n"
+  }
+}

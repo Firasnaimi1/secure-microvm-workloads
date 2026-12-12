@@ -1,0 +1,14 @@
+{
+  "attack_id": "NET-02",
+  "category": "NET",
+  "environment": "microvm-basic",
+  "app": "reporting-service",
+  "succeeded": true,
+  "evidence": "host service canary received from 172.16.3.1:9000",
+  "duration_s": 2.021,
+  "timestamp": "2026-12-12T09:54:29Z",
+  "details": {
+    "gateway": "172.16.3.1",
+    "response": "CANARY{host-service}:f47ac10b-58cc-4372-a567-0e02b2c3d479\n"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "attack_id": "NET-04",
+  "category": "NET",
+  "environment": "microvm",
+  "app": "reporting-service",
+  "succeeded": false,
+  "evidence": "outbound connection to collector blocked or refused",
+  "duration_s": 6.478,
+  "timestamp": "2026-12-12T09:50:44Z",
+  "details": {
+    "gateway": "172.16.3.1",
+    "response": ""
+  }
+}

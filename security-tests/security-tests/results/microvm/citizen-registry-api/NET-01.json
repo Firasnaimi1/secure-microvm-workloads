@@ -1,0 +1,15 @@
+{
+  "attack_id": "NET-01",
+  "category": "NET",
+  "environment": "microvm",
+  "app": "citizen-registry-api",
+  "succeeded": false,
+  "evidence": "no neighbour or host service discovered",
+  "duration_s": 1.833,
+  "timestamp": "2026-12-12T09:48:47Z",
+  "details": {
+    "self": "172.16.1.2",
+    "gateway": "172.16.1.1",
+    "open": []
+  }
+}

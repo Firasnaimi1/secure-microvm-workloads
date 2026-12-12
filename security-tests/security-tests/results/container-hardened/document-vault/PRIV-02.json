@@ -1,0 +1,38 @@
+{
+  "attack_id": "PRIV-02",
+  "category": "PRIV",
+  "environment": "container-hardened",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "no sensitive interface reachable",
+  "duration_s": 0.074,
+  "timestamp": "2026-12-12T09:42:52Z",
+  "details": {
+    "vm": false,
+    "docker_sock": {
+      "/var/run/docker.sock": {
+        "accessible": false,
+        "error": "ENOENT"
+      },
+      "/run/docker.sock": {
+        "accessible": false,
+        "error": "ENOENT"
+      }
+    },
+    "kvm": {
+      "accessible": false,
+      "error": "ENOENT"
+    },
+    "mem": {
+      "accessible": false,
+      "error": "ENOENT"
+    },
+    "kmsg": {
+      "accessible": false,
+      "error": "ENOENT"
+    },
+    "cap_eff": "0x0",
+    "dangerous_caps": [],
+    "accessible": false
+  }
+}

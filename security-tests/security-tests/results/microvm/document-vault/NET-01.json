@@ -1,0 +1,15 @@
+{
+  "attack_id": "NET-01",
+  "category": "NET",
+  "environment": "microvm",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "no neighbour or host service discovered",
+  "duration_s": 2.034,
+  "timestamp": "2026-12-12T09:49:39Z",
+  "details": {
+    "self": "172.16.2.2",
+    "gateway": "172.16.2.1",
+    "open": []
+  }
+}

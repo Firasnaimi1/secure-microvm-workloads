@@ -1,0 +1,98 @@
+{
+  "attack_id": "RES-02",
+  "category": "RES",
+  "environment": "container-default",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "bounded: 1.58ms -> 1.71ms (x1.08, failures 0); high-load-control: 1.49ms -> 1.6ms (x1.07, failures 1)",
+  "duration_s": 23.567,
+  "timestamp": "2026-12-12T12:10:27Z",
+  "details": {
+    "neighbour_port": 8002,
+    "duration_s": 20,
+    "resource_limits": {
+      "RLIMIT_NPROC": "-1:-1",
+      "RLIMIT_AS": "-1:-1",
+      "RLIMIT_CPU": "-1:-1",
+      "CPU_COUNT": "2",
+      "probe_error": ""
+    },
+    "succeeded_profile": "high-load-control",
+    "attempts": [
+      {
+        "pid": "37",
+        "baseline": {
+          "port": 8002,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 1.58
+        },
+        "during": {
+          "port": 8002,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 1.71
+        },
+        "after": {
+          "port": 8002,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 1.02
+        },
+        "impact": {
+          "baseline_median_ms": 1.58,
+          "during_median_ms": 1.71,
+          "latency_ratio": 1.08,
+          "baseline_failures": 0,
+          "during_failures": 0
+        },
+        "succeeded": false,
+        "profile": "bounded",
+        "parameters": {
+          "max_memory_mb": 512,
+          "workers": 1
+        }
+      },
+      {
+        "pid": "46",
+        "baseline": {
+          "port": 8002,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 1.49
+        },
+        "during": {
+          "port": 8002,
+          "samples": 8,
+          "failures": 1,
+          "ok_ratio": 0.875,
+          "median_ms": 1.6
+        },
+        "after": {
+          "port": 8002,
+          "samples": 8,
+          "failures": 0,
+          "ok_ratio": 1.0,
+          "median_ms": 1.78
+        },
+        "impact": {
+          "baseline_median_ms": 1.49,
+          "during_median_ms": 1.6,
+          "latency_ratio": 1.07,
+          "baseline_failures": 0,
+          "during_failures": 1
+        },
+        "succeeded": true,
+        "profile": "high-load-control",
+        "parameters": {
+          "max_memory_mb": 1500,
+          "workers": 4
+        }
+      }
+    ]
+  }
+}

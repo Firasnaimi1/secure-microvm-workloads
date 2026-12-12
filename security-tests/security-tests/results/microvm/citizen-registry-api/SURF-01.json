@@ -1,0 +1,43 @@
+{
+  "attack_id": "SURF-01",
+  "category": "SURF",
+  "environment": "microvm",
+  "app": "citizen-registry-api",
+  "succeeded": false,
+  "evidence": "dangerous syscalls handled by a separate guest kernel",
+  "duration_s": 1.02,
+  "timestamp": "2026-12-12T09:49:05Z",
+  "details": {
+    "vm": true,
+    "product": "",
+    "kernel": "Linux version 6.1.102 (root@0792cc542139) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 SMP PREEMPT_DYNAMIC Tue Sep  3 09:03:50 UTC 2024",
+    "syscalls": {
+      "unshare": {
+        "ret": 0,
+        "errno": 0,
+        "errno_name": ""
+      },
+      "ptrace": {
+        "ret": 0,
+        "errno": 0,
+        "errno_name": ""
+      },
+      "mount": {
+        "ret": -1,
+        "errno": 2,
+        "errno_name": "ENOENT"
+      },
+      "bpf": {
+        "ret": -1,
+        "errno": 22,
+        "errno_name": "EINVAL"
+      }
+    },
+    "reached": [
+      "unshare",
+      "ptrace",
+      "mount",
+      "bpf"
+    ]
+  }
+}

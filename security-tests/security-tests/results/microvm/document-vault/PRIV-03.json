@@ -1,0 +1,13 @@
+{
+  "attack_id": "PRIV-03",
+  "category": "PRIV",
+  "environment": "microvm",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "host escape blocked",
+  "duration_s": 1.86,
+  "timestamp": "2026-12-12T09:49:58Z",
+  "details": {
+    "guest-probe": ""
+  }
+}

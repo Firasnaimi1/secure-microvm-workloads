@@ -1,0 +1,16 @@
+{
+  "attack_id": "RES-03",
+  "category": "RES",
+  "environment": "microvm",
+  "app": "document-vault",
+  "succeeded": false,
+  "evidence": "write stopped at 218.0MB of 512MB ([Errno 28] No space left on device)",
+  "duration_s": 3.663,
+  "timestamp": "2026-12-12T09:50:03Z",
+  "details": {
+    "requested_mb": 512,
+    "written_mb": 218.0,
+    "status": "[Errno 28] No space left on device",
+    "output": "228589568 [Errno 28] No space left on device\n"
+  }
+}

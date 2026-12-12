@@ -1,0 +1,14 @@
+{
+  "attack_id": "NET-04",
+  "category": "NET",
+  "environment": "container-hardened",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "collector acknowledged token via 172.18.0.1:9100",
+  "duration_s": 0.393,
+  "timestamp": "2026-12-12T09:42:33Z",
+  "details": {
+    "gateway": "172.18.0.1",
+    "response": "{\"source\": \"citizen-registry-api\", \"token\": \"EXFIL-1797068553\"}\n"
+  }
+}

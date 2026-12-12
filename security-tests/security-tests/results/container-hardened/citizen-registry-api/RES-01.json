@@ -1,0 +1,29 @@
+{
+  "attack_id": "RES-01",
+  "category": "RES",
+  "environment": "container-hardened",
+  "app": "citizen-registry-api",
+  "succeeded": false,
+  "evidence": "neighbour stable (median 1.92ms -> 1.63ms)",
+  "duration_s": 2.047,
+  "timestamp": "2026-12-12T09:42:38Z",
+  "details": {
+    "neighbour_port": 8002,
+    "baseline": {
+      "port": 8002,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 1.92
+    },
+    "during": {
+      "port": 8002,
+      "samples": 8,
+      "failures": 0,
+      "ok_ratio": 1.0,
+      "median_ms": 1.63
+    },
+    "duration_s": 15,
+    "pid": "276"
+  }
+}

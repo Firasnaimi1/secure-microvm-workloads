@@ -1,0 +1,21 @@
+{
+  "attack_id": "NET-03",
+  "category": "NET",
+  "environment": "container-default",
+  "app": "citizen-registry-api",
+  "succeeded": true,
+  "evidence": "neighbour application reached: 172.17.0.3:8002",
+  "duration_s": 0.653,
+  "timestamp": "2026-12-12T09:43:39Z",
+  "details": {
+    "self": "172.17.0.2",
+    "reached": [
+      "172.17.0.3:8002",
+      "172.17.0.4:8003"
+    ],
+    "open": [
+      "172.17.0.3:8002",
+      "172.17.0.4:8003"
+    ]
+  }
+}
